@@ -1,5 +1,7 @@
 # Approved architecture baseline: V3.3
 
+Phase 1 and Phase 2 are complete; Phase 2 is approved for local development. Checkpoints A–E are approved. Phase 3 awaits separate developer authorization. The approved UI reference and Phase 2 input restrictions are locked. This foundation is not production-ready and does not implement video generation.
+
 ## Product boundaries
 
 - Mandatory pasted AI-generated explanation; optional PDFs, PPTs, notes, source code, diagrams and user instructions. No document-only generation mode.
@@ -39,6 +41,28 @@
 | E24 | Delivery | FastAPI, local storage, HTML5 | No |
 
 These are logical modules, not separate services. Dependency distribution: 2 primary language-model-assisted, 6 conditional, 16 without direct GPT dependency. Model IDs and quality must be confirmed at integration; no model is inherently guaranteed accurate.
+
+## Phase 2 application foundation
+
+Phase 2 implements the approved Hybrid Input Option A as a React/TypeScript workspace and modular FastAPI application. The user must paste a structured explanation; instructions and supporting files are optional. The frontend provides immediate validation and sends multipart requests through the Vite development proxy. FastAPI independently validates all request fields and attachments.
+
+The backend is a local-only modular monolith. SQLAlchemy persists `generation_jobs` and their one-to-many `attachments` in SQLite. Job status starts as `accepted`; the API returns actual persisted job details. User files are written in bounded chunks to unique, job-specific directories under local storage. Files are validated by extension and applicable leading signatures; text formats must be UTF-8 without NUL bytes and common binary/archive prefixes are rejected. DOCX/PPTX package internals, document structure, and malware are not inspected. Uploads are never executed, extracted, parsed, served, or processed by an AI system in this phase.
+
+The shared source of truth is `shared/input_limits.json`; the Python backend and React client load this same configuration, including the extension allowlist. The centralized limits and matching validation are:
+
+| Input | Limit |
+|---|---:|
+| Individual attachment | 100,000,000 bytes |
+| Combined attachments | 500,000,000 bytes |
+| Attachment count | 20 |
+| Explanation | 1,000,000 Unicode code points |
+| Instructions | 10,000 Unicode code points |
+
+The request receive limit is calculated separately as the maximum combined attachment bytes, four UTF-8 bytes per permitted text code point, and 1,000,000 bytes of multipart overhead. This leaves the full approved 500,000,000-byte attachment allowance available. A receive-side ASGI middleware counts actual body chunks and also uses `Content-Length` for early rejection when present.
+
+These application operations use conventional programming logic. There is no Intelligence Core, model router, external model call, document extraction engine, code execution, video rendering, or paid service in Phase 2. The 24-engine registry above remains the approved future logical architecture; its other engines are not implemented by this foundation.
+
+Verification is recorded in `docs/DEVELOPMENT_PROGRESS.md`: 25/25 backend tests passed under Python 3.12, 10/10 frontend tests passed, and frontend lint, TypeScript, and production build checks passed. Accepted follow-up verification limitations are documented there. Paid API expenditure is zero. Continue to preserve the Engine-First, LLM-on-Demand boundary; Phase 3 implementation requires separate approval.
 
 ## Model routing
 

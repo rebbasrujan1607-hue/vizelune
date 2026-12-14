@@ -1,0 +1,114 @@
+# Development progress
+
+## Project status
+
+- Phase 1 — completed.
+- Phase 2 — completed and approved for local development.
+- Checkpoints A, B, C, D, and E — approved.
+- Architecture baseline — Vizelune V3.3, Engine-First, LLM-on-Demand.
+- Approved UI reference — locked at `docs/design/vizelune_explanation_video_workspace.png`.
+- Approved input restrictions and file extension allowlist — locked in `shared/input_limits.json`.
+- Phase 3 — awaiting separate developer authorization. No Phase 3 implementation has started.
+- Paid API expenditure — zero; no external AI services or API keys were used.
+
+This project is approved for local development, not described as production-ready.
+
+## Checkpoint implementation
+
+- Checkpoint A: requirements and implementation plan approved.
+- Checkpoint B: approved React interface implemented and developer-approved.
+- Checkpoint C: modular FastAPI backend, SQLite persistence, local secure file storage, request management, and frontend integration implemented and reviewed.
+- Checkpoint D: comprehensive verification completed; Python 3.12 restored and verified.
+- Checkpoint E: final developer approval granted; Phase 2 closed.
+
+The V3.3 24-engine registry and mandatory future paid API checkpoint are preserved. Phase 2 implements only the approved input and request-acceptance foundation: it does not generate videos or process documents.
+
+## Official development environment
+
+- Official Python: 3.12.16 in `.venv312`; interpreter used for backend verification was `/opt/homebrew/bin/python3.12`.
+- The existing `.venv` on Python 3.14.3 is preserved as a comparison environment and is not the official project environment.
+- Python packages installed in `.venv312`: FastAPI 0.168.0, Uvicorn 0.57.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, python-multipart 0.0.34, Pytest 9.2.0, HTTPX 0.29.0, Starlette 1.10.0. The full resolved environment is pinned in `requirements.lock`; `pip check` reported no broken requirements.
+- Frontend verification: Node.js 26.13.1, npm 11.20.0, React/ReactDOM 19.3.1, Vite 8.4.3, TypeScript 6.0.3, Vitest 5.1.2, ESLint 10.17.0, React Testing Library 16.3.3, and jsdom 31.3.0. `frontend/package-lock.json` pins the dependency tree.
+
+Recreate the official backend environment from the repository root with Python 3.12:
+
+```sh
+python3.12 --version
+python3.12 -m venv .venv312
+.venv312/bin/python -m pip install -r requirements.lock
+```
+
+Install the frontend dependencies reproducibly with `cd frontend && npm ci`.
+
+## Final verification results
+
+| Check | Result |
+|---|---|
+| Backend Pytest, Python 3.12.16 | 25 passed, 0 failed, 0 skipped |
+| Backend comparison, Python 3.14.3 | 25 passed, 0 failed, 0 skipped |
+| Frontend Vitest | 10 passed, 0 failed, 0 skipped |
+| ESLint | Passed |
+| TypeScript validation and frontend production build | Passed |
+| Python compilation (`compileall`) | Passed |
+| Python dependency consistency (`pip check`) | Passed |
+| Git whitespace check (`git diff --check`) | Passed |
+
+The backend suite covers health, accepted submissions, validation boundaries, supported extension categories, attachment metadata and relationships, failure cleanup, request-body limits with and without `Content-Length`, concurrent requests, and job retrieval. Frontend tests cover rendering, counters, limits, attachment selection/removal, multipart submission, backend errors, input retention, and status retrieval.
+
+Live verification confirmed explanation-only browser submission through Vite to FastAPI, display of the actual accepted job ID, backend-unavailable handling without losing form values, API retrieval, and retrieval after backend restart. Multi-attachment API and frontend multipart behavior were tested separately.
+
+## Accepted verification limitations and backlog
+
+These limits were accepted for Phase 2 closure; they are not reported as completed tests:
+
+- Live browser-based multi-file selection and submission remain unverified; API integration and frontend multipart behavior passed separately.
+- Dedicated mobile, tablet, and 1,448-pixel browser viewport verification remains pending. Available browser inspection was at approximately 895 and 1,070 pixels; responsive CSS was reviewed.
+- Actual 100,000,000-byte individual and 500,000,000-byte combined uploads were not tested. A 10,000,000-byte upload passed with 256 KiB file chunks and a Python-allocation peak below 10 MB; reduced-limit boundary tests were used.
+- Maximum-explanation-length performance was microbenchmarked in Node, not measured in a full browser. For one million code points, counter spot checks measured 5.73 ms for character count and 8.73 ms for word count.
+- The Starlette TestClient deprecation warning recommending `httpx2` remains. HTTPX 0.29.0 is retained as approved; `httpx2` was not installed.
+- File signature checks reject known mismatches and recognizable executable/archive signatures but are not malware scanning.
+
+Live local API timing over five warm small-payload requests measured POST median 1.29 ms (maximum 20.59 ms) and GET median 1.19 ms (maximum 4.82 ms). These are local spot checks, not production performance guarantees.
+
+## Input restrictions and files
+
+The explanation is mandatory; attachments and instructions are optional. Text limits count Unicode code points; byte limits use decimal MB. Frontend and backend share `shared/input_limits.json`.
+
+| Input | Limit |
+|---|---:|
+| Explanation | 1,000,000 code points |
+| Additional instructions | 10,000 code points |
+| Individual attachment | 100,000,000 bytes |
+| Combined attachments | 500,000,000 bytes |
+| Attachments | 0–20 |
+
+The case-insensitive allowlist is `.pdf`, `.ppt`, `.pptx`, `.doc`, `.docx`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.txt`, `.md`, `.rtf`, `.csv`, `.json`, `.py`, `.java`, `.c`, `.cpp`, `.h`, `.hpp`, `.js`, `.jsx`, `.ts`, `.tsx`, `.html`, `.css`, `.sql`, `.go`, `.rs`, `.cs`, `.kt`, `.r`, `.m`, `.ipynb`, `.xml`, `.yaml`, and `.yml`. Executables, SVGs, and standalone archives are excluded. Files are accepted and stored only; extraction, OCR, rendering, execution, and AI interpretation are out of scope.
+
+## Startup and test commands
+
+From the repository root, start the backend:
+
+```sh
+.venv312/bin/python -m uvicorn backend.app.main:app --reload
+```
+
+In a second terminal, start the frontend:
+
+```sh
+cd frontend
+npm run dev
+```
+
+Run verification:
+
+```sh
+.venv312/bin/python -m pytest -q
+cd frontend
+npm test
+npm run lint
+npm run build
+```
+
+## Approval and next phase
+
+Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is the proposed next phase, awaiting separate developer authorization. Do not begin Phase 3 until that authorization is given. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.

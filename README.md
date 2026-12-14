@@ -1,43 +1,108 @@
 # Vizelune
 
-See. Understand. Beyond.
+**See. Understand. Beyond.**
 
-An engine-first, LLM-on-demand audiovisual explanation platform. A pasted structured AI explanation is mandatory; reference documents and user instructions are optional. The system chooses appropriate visualization techniques, verifies supported technical behavior, and produces a complete narrated video.
+Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory pasted structured explanation into a visual explanation video. The Phase 2 foundation provides the approved workspace, local request acceptance, safe attachment storage, and persisted job status. Video generation and document processing are not implemented.
 
-## Phase 1: local foundation
+## Current phase
 
-This starter contains a minimal FastAPI health endpoint, a test and architecture decisions. It does not generate videos or call AI APIs yet.
+**Phase 2 — completed and approved for local development.** Phase 1 is complete. Checkpoints A, B, C, D, and E are approved. The React workspace submits to FastAPI. SQLite stores the accepted job and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 3 requires separate developer authorization.
 
-Prerequisites: Python 3.12 (approved baseline), Node.js LTS, Git, VS Code. SQLite ships with Python. Install other tools when needed. From the repository root:
+See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
-### macOS/Linux
+## Requirements
+
+- Python 3.12. The official verified interpreter is 3.12.16 in `.venv312` (`/opt/homebrew/bin/python3.12` on the verification machine). The pre-existing Python 3.14 `.venv` is preserved and Git-ignored.
+- Node.js compatible with the installed Vite version (Node 22.12+ recommended).
+- SQLite, included with Python.
+
+## Setup
+
+From the repository root on macOS/Linux:
 
 ```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pytest -q
-python -m uvicorn backend.app.main:app --reload
+python3.12 --version  # verified: Python 3.12.16
+python3.12 -m venv .venv312
+.venv312/bin/python -m pip install -r requirements.lock
+cd frontend
+npm ci
 ```
 
-### Windows PowerShell
+The local database and uploads are created under `storage/` on first backend startup. They are ignored by Git. Configuration can be supplied through process environment variables:
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload
+- `VIZELUNE_STORAGE_DIR` — local storage root (default: repository `storage/`).
+- `VIZELUNE_DATABASE_URL` — SQLite URL (default: `storage/vizelune.sqlite3`).
+
+`ENABLE_PAID_APIS` remains false. No API keys are used.
+
+`requirements.lock` pins the fully verified Python dependency set; `requirements.txt` records the supported direct dependency ranges. `frontend/package-lock.json` pins the verified frontend dependency tree. The verified backend versions are FastAPI 0.168.0, Uvicorn 0.57.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, python-multipart 0.0.34, Pytest 9.2.0, HTTPX 0.29.0, and Starlette 1.10.0. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for the complete environment and verification record.
+
+## Start the application
+
+Start the backend in one terminal from the repository root:
+
+```sh
+.venv312/bin/python -m uvicorn backend.app.main:app --reload
 ```
 
-Visit http://127.0.0.1:8000/health and http://127.0.0.1:8000/docs.
+Start the frontend in another terminal:
 
-## Next milestones
+```sh
+cd frontend
+npm run dev
+```
 
-- [ ] Verify local tools and runtime versions.
-- [ ] Create private GitHub repository and push foundation.
-- [ ] Initialize React + TypeScript + Vite frontend.
-- [ ] Establish scene contracts and local rendering proof of concept.
-- [ ] Validate cross-domain technical experiments (Java and Digital Electronics are examples only).
-- [ ] Obtain explicit budget approval before paid API integration.
+Open the Vite URL printed in the terminal (normally http://127.0.0.1:5173). Vite proxies `/api` and `/health` to FastAPI at http://127.0.0.1:8000. The API is configured for local development only.
 
-See [architecture](docs/ARCHITECTURE.md) and [API checkpoint](docs/API_CHECKPOINT.md).
+## Input rules
+
+The pasted explanation is mandatory; supporting files and instructions are optional. Text limits count Unicode code points. File-size limits use decimal bytes.
+
+The frontend and backend both read the approved limits and extension allowlist from `shared/input_limits.json`.
+
+| Input | Limit |
+|---|---:|
+| Explanation | 1,000,000 code points |
+| Additional instructions | 10,000 code points |
+| One attachment | 100,000,000 bytes (100 MB) |
+| All attachments | 500,000,000 bytes (500 MB) |
+| Attachment count | 20 |
+
+Allowed extensions are `.pdf`, `.ppt`, `.pptx`, `.doc`, `.docx`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.txt`, `.md`, `.rtf`, `.csv`, `.json`, `.py`, `.java`, `.c`, `.cpp`, `.h`, `.hpp`, `.js`, `.jsx`, `.ts`, `.tsx`, `.html`, `.css`, `.sql`, `.go`, `.rs`, `.cs`, `.kt`, `.r`, `.m`, `.ipynb`, `.xml`, `.yaml`, and `.yml`. Extensions are case-insensitive. Executables, SVG files, and standalone archives are rejected. Files are accepted and stored only; uploaded code is never executed and uploaded HTML/JavaScript is never served as active content.
+
+## API
+
+- `GET /health` — health check.
+- `POST /api/v1/jobs` — multipart fields `explanation`, optional `instructions`, and repeated optional `files`; returns HTTP 201 with a UUID and `status: accepted` after files and job metadata are persisted.
+- `GET /api/v1/jobs/{job_id}` — returns the persisted status, UTC timestamps, attachment metadata, and `generation_available: false`.
+
+Errors use `{"error":{"code":"...","message":"..."}}`. The API does not return local filesystem paths or expose stored files over HTTP.
+
+## Tests and checks
+
+From the repository root:
+
+```sh
+.venv312/bin/python -m pytest -q
+cd frontend
+npm test
+npm run lint
+npm run build
+```
+
+The backend tests use temporary SQLite databases and upload directories. The frontend tests cover rendering, Unicode counters, multipart API submission/status retrieval, attachment handling, and unsupported types.
+
+## Current limitations
+
+- Jobs are accepted and persisted with status `accepted`; no worker, generation progress, or video rendering exists.
+- Documents are not parsed, extracted, indexed, or interpreted.
+- Storage is local to this checkout and has no authentication or multi-user access controls. Keep the development server local.
+- Local request-size limits are enforced while the ASGI server receives the body; the frontend also enforces the same approved input restrictions.
+- `docs/API_CHECKPOINT.md` remains the required approval gate before any future paid API integration.
+- The accepted Checkpoint D verification backlog is recorded in `docs/DEVELOPMENT_PROGRESS.md`: browser-based multi-file submission; dedicated mobile, tablet, and 1,448-pixel viewport checks; actual 100 MB and 500 MB uploads; maximum-length browser performance; and the retained Starlette TestClient warning. File signatures are not malware detection.
+
+## Development progress
+
+- Phase 1: completed.
+- Phase 2: completed and approved for local development; Checkpoints A–E approved.
+- Phase 3: awaiting separate developer authorization; no Phase 3 implementation has started.

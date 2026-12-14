@@ -1,0 +1,13 @@
+{
+  "individualFileBytes": 100000000,
+  "totalAttachmentBytes": 500000000,
+  "maxAttachments": 20,
+  "explanationCodePoints": 1000000,
+  "instructionsCodePoints": 10000,
+  "allowedExtensions": [
+    "pdf", "ppt", "pptx", "doc", "docx", "png", "jpg", "jpeg", "webp", "bmp",
+    "txt", "md", "rtf", "csv", "json", "py", "java", "c", "cpp", "h", "hpp",
+    "js", "jsx", "ts", "tsx", "html", "css", "sql", "go", "rs", "cs", "kt",
+    "r", "m", "ipynb", "xml", "yaml", "yml"
+  ]
+}
