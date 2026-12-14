@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+# Node
+node_modules/
+dist/
+# Local user content and generated data
+storage/
+*.db
+*.db-shm
+*.db-wal
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
