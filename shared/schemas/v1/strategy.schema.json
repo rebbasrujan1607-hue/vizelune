@@ -1,0 +1,562 @@
+{
+  "$defs": {
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_objectives": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Minimum Objectives",
+          "type": "integer"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "required"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "ImageLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "image",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "asset_id"
+      ],
+      "title": "ImageLocation",
+      "type": "object"
+    },
+    "Lines": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "lines",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 1,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "Lines",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "page",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Slide": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "slide",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Slide",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "image": "#/$defs/ImageLocation",
+                  "lines": "#/$defs/Lines",
+                  "page": "#/$defs/Page",
+                  "slide": "#/$defs/Slide",
+                  "text_range": "#/$defs/TextRange"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/TextRange"
+                },
+                {
+                  "$ref": "#/$defs/Page"
+                },
+                {
+                  "$ref": "#/$defs/Slide"
+                },
+                {
+                  "$ref": "#/$defs/Lines"
+                },
+                {
+                  "$ref": "#/$defs/ImageLocation"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "source_id": {
+          "maxLength": 80,
+          "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "TeachingStep": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "content_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Content Requirements",
+          "type": "array"
+        },
+        "methods": {
+          "items": {
+            "enum": [
+              "text",
+              "code_first",
+              "code_walkthrough",
+              "execution_trace",
+              "functional_simulation",
+              "mathematical_reasoning",
+              "animation",
+              "diagram",
+              "flowchart",
+              "mind_map",
+              "graph",
+              "comparison_table",
+              "source_illustration"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Methods",
+          "type": "array"
+        },
+        "prerequisite_step_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^step_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Prerequisite Step Ids",
+          "type": "array"
+        },
+        "purpose": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "step_id": {
+          "maxLength": 80,
+          "pattern": "^step_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Step Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id",
+        "purpose",
+        "concept_ids",
+        "methods"
+      ],
+      "title": "TeachingStep",
+      "type": "object"
+    },
+    "TextRange": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "text_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "TextRange",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:strategy",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concept_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Concept Ids",
+      "type": "array"
+    },
+    "constraints": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "engine_requirements": {
+      "items": {
+        "enum": [
+          "concept_specification",
+          "scene_planning",
+          "math_calculation",
+          "code_trace",
+          "simulation_specification",
+          "diagram_specification",
+          "graph_specification",
+          "animation_specification",
+          "narration_specification",
+          "subtitle_specification",
+          "timeline_specification",
+          "validation_report",
+          "correction_specification",
+          "delivery_metadata",
+          "hybrid_input",
+          "source_inventory",
+          "knowledge_index",
+          "knowledge_reasoning",
+          "enrichment_plan",
+          "orchestration_plan",
+          "code_analysis",
+          "mind_map_specification",
+          "source_asset_specification",
+          "screen_content",
+          "composition_specification",
+          "render_manifest"
+        ],
+        "type": "string"
+      },
+      "title": "Engine Requirements",
+      "type": "array"
+    },
+    "explanation_requirements": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Explanation Requirements",
+      "type": "array"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "fallback_strategy_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^str_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Fallback Strategy Ids",
+      "type": "array"
+    },
+    "instruction_references": {
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "title": "Instruction References",
+      "type": "array"
+    },
+    "learning_objectives": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^obj_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Learning Objectives",
+      "type": "array"
+    },
+    "methods": {
+      "items": {
+        "enum": [
+          "text",
+          "code_first",
+          "code_walkthrough",
+          "execution_trace",
+          "functional_simulation",
+          "mathematical_reasoning",
+          "animation",
+          "diagram",
+          "flowchart",
+          "mind_map",
+          "graph",
+          "comparison_table",
+          "source_illustration"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Methods",
+      "type": "array"
+    },
+    "prerequisite_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Prerequisite Ids",
+      "type": "array"
+    },
+    "rationale": {
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "sequence": {
+      "items": {
+        "$ref": "#/$defs/TeachingStep"
+      },
+      "minItems": 1,
+      "title": "Sequence",
+      "type": "array"
+    },
+    "strategy_id": {
+      "maxLength": 80,
+      "pattern": "^str_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Strategy Id",
+      "type": "string"
+    },
+    "visualization_requirements": {
+      "items": {
+        "enum": [
+          "concept_specification",
+          "scene_planning",
+          "math_calculation",
+          "code_trace",
+          "simulation_specification",
+          "diagram_specification",
+          "graph_specification",
+          "animation_specification",
+          "narration_specification",
+          "subtitle_specification",
+          "timeline_specification",
+          "validation_report",
+          "correction_specification",
+          "delivery_metadata",
+          "hybrid_input",
+          "source_inventory",
+          "knowledge_index",
+          "knowledge_reasoning",
+          "enrichment_plan",
+          "orchestration_plan",
+          "code_analysis",
+          "mind_map_specification",
+          "source_asset_specification",
+          "screen_content",
+          "composition_specification",
+          "render_manifest"
+        ],
+        "type": "string"
+      },
+      "title": "Visualization Requirements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "strategy_id",
+    "concept_ids",
+    "learning_objectives",
+    "methods",
+    "rationale",
+    "explanation_requirements",
+    "sequence",
+    "coverage"
+  ],
+  "title": "ExplanationStrategy",
+  "type": "object"
+}

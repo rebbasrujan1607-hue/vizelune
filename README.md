@@ -6,9 +6,11 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 ## Current phase
 
-**Phase 2 — completed and approved for local development.** Phase 1 is complete. Checkpoints A, B, C, D, and E are approved. The React workspace submits to FastAPI. SQLite stores the accepted job and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 3 requires separate developer authorization.
+**Phase 3 — completed and approved.** Phase 1 is complete and Phase 2 is approved for local development. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 4 requires separate authorization.
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
+
+The versioned Phase 3 interchange models, schema export and validation boundaries are described in [contract overview](docs/contracts/OVERVIEW.md). They are local data contracts and are not connected to the live job API.
 
 ## Requirements
 
@@ -92,6 +94,14 @@ npm run build
 
 The backend tests use temporary SQLite databases and upload directories. The frontend tests cover rendering, Unicode counters, multipart API submission/status retrieval, attachment handling, and unsupported types.
 
+Check the generated contract schemas without changing them:
+
+```sh
+.venv312/bin/python -m backend.app.contracts.export_schemas --check
+```
+
+See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle validation and schema regeneration.
+
 ## Current limitations
 
 - Jobs are accepted and persisted with status `accepted`; no worker, generation progress, or video rendering exists.
@@ -105,4 +115,7 @@ The backend tests use temporary SQLite databases and upload directories. The fro
 
 - Phase 1: completed.
 - Phase 2: completed and approved for local development; Checkpoints A–E approved.
-- Phase 3: awaiting separate developer authorization; no Phase 3 implementation has started.
+- Phase 3: completed and approved; seven specification families, 14 schemas and five synthetic examples verified.
+- Phase 4: awaiting separate developer authorization.
+
+Future phases follow architecture approval, continuous implementation and comprehensive verification, then final review and closure.

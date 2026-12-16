@@ -1,0 +1,552 @@
+{
+  "contract_version": "1.0.0",
+  "bundle_id": "bundle_java_multithreading",
+  "job_id": "550e8400-e29b-41d4-a716-446655440000",
+  "lifecycle": "resolved",
+  "extensions": {
+    "vizelune.fixture": {
+      "schema_version": "1.0.0",
+      "values": {
+        "synthetic": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_id": "src_primary",
+      "kind": "primary",
+      "label": "Synthetic pasted explanation",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_resource",
+      "kind": "code",
+      "label": "Synthetic Java source",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_instructions",
+      "kind": "instructions",
+      "label": "Synthetic instructions: Explain the difference between creating and starting a thread.",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "concepts": [
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_java_multithreading_prerequisite",
+      "title": "Thread",
+      "description": "Prerequisite for Thread lifecycle.",
+      "coverage": {
+        "required": false
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_java_multithreading",
+      "title": "Thread lifecycle",
+      "description": "A Java thread can move between runnable, waiting and terminated states.",
+      "domain": {
+        "name": "Computer science"
+      },
+      "prerequisites": [
+        "con_java_multithreading_prerequisite"
+      ],
+      "learning_objectives": [
+        {
+          "objective_id": "obj_java_multithreading",
+          "description": "Identify thread states and transitions."
+        }
+      ],
+      "source_references": [
+        {
+          "source_id": "src_primary",
+          "locator": {
+            "kind": "text_range",
+            "start": 0,
+            "end": 20
+          }
+        },
+        {
+          "source_id": "src_resource",
+          "locator": {
+            "kind": "lines",
+            "start": 1,
+            "end": 2
+          }
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "importance": "core",
+      "programming": [
+        {
+          "language": "java",
+          "source": {
+            "source_id": "src_resource",
+            "locator": {
+              "kind": "lines",
+              "start": 1,
+              "end": 2
+            }
+          },
+          "purpose": "Describe thread startup."
+        }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "contract_version": "1.0.0",
+      "strategy_id": "str_java_multithreading",
+      "concept_ids": [
+        "con_java_multithreading"
+      ],
+      "learning_objectives": [
+        "obj_java_multithreading"
+      ],
+      "methods": [
+        "code_walkthrough",
+        "diagram",
+        "execution_trace"
+      ],
+      "rationale": "Combine complementary explanations of Thread lifecycle.",
+      "explanation_requirements": [
+        "Identify thread states and transitions."
+      ],
+      "sequence": [
+        {
+          "step_id": "step_java_multithreading",
+          "purpose": "Identify thread states and transitions.",
+          "concept_ids": [
+            "con_java_multithreading"
+          ],
+          "methods": [
+            "code_walkthrough",
+            "diagram",
+            "execution_trace"
+          ]
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "instruction_references": [
+        {
+          "source_id": "src_instructions"
+        }
+      ]
+    }
+  ],
+  "scene_plan": {
+    "contract_version": "1.0.0",
+    "plan_id": "plan_java_multithreading",
+    "job_id": "550e8400-e29b-41d4-a716-446655440000",
+    "lifecycle": "resolved",
+    "scenes": [
+      {
+        "contract_version": "1.0.0",
+        "scene_id": "scene_java_multithreading",
+        "concept_ids": [
+          "con_java_multithreading"
+        ],
+        "strategy_ids": [
+          "str_java_multithreading"
+        ],
+        "objective_ids": [
+          "obj_java_multithreading"
+        ],
+        "purpose": "Identify thread states and transitions.",
+        "content_requirements": [
+          "A Java thread can move between runnable, waiting and terminated states."
+        ],
+        "visual_requirements": [
+          {
+            "kind": "diagram",
+            "description": "State transitions for a worker thread."
+          }
+        ],
+        "narration": {
+          "language": "en",
+          "content_requirements": [
+            "A Java thread can move between runnable, waiting and terminated states."
+          ]
+        },
+        "contributions": [
+          {
+            "contribution_id": "contrib_java_multithreading_primary",
+            "engine_id": "E09",
+            "capability": "code_trace",
+            "output_kind": "asset"
+          },
+          {
+            "contribution_id": "contrib_java_multithreading_visual",
+            "engine_id": "E14",
+            "capability": "diagram_specification",
+            "output_kind": "asset"
+          }
+        ],
+        "timing": {
+          "policy": "content_driven",
+          "planned_estimate_us": 3000000
+        },
+        "validation_requirements": [
+          {
+            "category": "concept_coverage",
+            "criterion": "Identify thread states and transitions."
+          }
+        ],
+        "lifecycle": "resolved"
+      }
+    ]
+  },
+  "engine_requests": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_java_multithreading_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E09",
+      "capability": "code_trace",
+      "scene_ids": [
+        "scene_java_multithreading"
+      ],
+      "concept_ids": [
+        "con_java_multithreading"
+      ],
+      "payload": {
+        "kind": "code",
+        "code": {
+          "language": "java",
+          "text": "Thread worker = new Thread(() -> work());\nworker.start();",
+          "purpose": "Illustrate starting a worker."
+        },
+        "requested_observations": [
+          "Distinguish creation from start."
+        ]
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_java_multithreading"
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_java_multithreading_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E14",
+      "capability": "diagram_specification",
+      "scene_ids": [
+        "scene_java_multithreading"
+      ],
+      "concept_ids": [
+        "con_java_multithreading"
+      ],
+      "payload": {
+        "kind": "visual",
+        "representation": "diagram",
+        "description": "State transitions for a worker thread."
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_java_multithreading"
+    }
+  ],
+  "engine_responses": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_java_multithreading_primary",
+      "engine_id": "E09",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_java_multithreading_primary"
+        ]
+      },
+      "asset_ids": [
+        "asset_java_multithreading_primary"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_java_multithreading_visual",
+      "engine_id": "E14",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_java_multithreading_visual"
+        ]
+      },
+      "asset_ids": [
+        "asset_java_multithreading_visual"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    }
+  ],
+  "assets": [
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_java_multithreading_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_java_multithreading",
+      "category": "diagram",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E14",
+      "producing_request_id": "req_java_multithreading_visual",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_java_multithreading_visual"
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_java_multithreading_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_java_multithreading",
+      "category": "structured_trace",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E09",
+      "producing_request_id": "req_java_multithreading_primary",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_java_multithreading_primary"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "contract_version": "1.0.0",
+      "timeline_id": "timeline_java_multithreading",
+      "scene_plan_id": "plan_java_multithreading",
+      "state": "resolved",
+      "anchors": [
+        {
+          "anchor_id": "anchor_java_multithreading",
+          "position": {
+            "kind": "absolute",
+            "time_us": 0
+          }
+        }
+      ],
+      "scene_bounds": [
+        {
+          "scene_id": "scene_java_multithreading",
+          "start_us": 0,
+          "end_us": 3000000
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "track_java_multithreading_visual",
+          "kind": "visual",
+          "events": [
+            {
+              "event_id": "event_java_multithreading_visual",
+              "scene_id": "scene_java_multithreading",
+              "asset_id": "asset_java_multithreading_visual",
+              "content": {
+                "kind": "visual",
+                "description": "State transitions for a worker thread."
+              },
+              "start": {
+                "kind": "relative",
+                "anchor_id": "anchor_java_multithreading",
+                "offset_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_java_multithreading_text",
+          "kind": "on_screen_text",
+          "events": [
+            {
+              "event_id": "event_java_multithreading_text",
+              "scene_id": "scene_java_multithreading",
+              "content": {
+                "kind": "on_screen_text",
+                "description": "Objective caption",
+                "text": "Identify thread states and transitions."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_code",
+          "kind": "code_highlight",
+          "events": [
+            {
+              "event_id": "event_start",
+              "scene_id": "scene_java_multithreading",
+              "content": {
+                "kind": "code_highlight",
+                "description": "Highlight worker.start()."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 1000000
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_requests": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_java_multithreading_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_java_multithreading"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Identify thread states and transitions."
+        }
+      ],
+      "trace_id": "trace_java_multithreading"
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_java_multithreading_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_java_multithreading"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Identify thread states and transitions."
+        }
+      ],
+      "trace_id": "trace_java_multithreading",
+      "after_correction_id": "corr_java_multithreading"
+    }
+  ],
+  "validation_results": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_java_multithreading_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_java_multithreading"
+      },
+      "category": "concept_coverage",
+      "state": "failed",
+      "issues": [
+        {
+          "issue_id": "issue_java_multithreading",
+          "category": "concept_coverage",
+          "severity": "warning",
+          "description": "Synthetic finding: the objective needs an explicit explanation.",
+          "affected": [
+            {
+              "kind": "scene",
+              "id": "scene_java_multithreading"
+            }
+          ],
+          "recommended_change": "State the learning objective explicitly."
+        }
+      ]
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_java_multithreading_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_java_multithreading"
+      },
+      "category": "concept_coverage",
+      "state": "passed",
+      "evidence": [
+        {
+          "description": "Synthetic follow-up evidence for contract testing.",
+          "source": {
+            "source_id": "src_primary",
+            "locator": {
+              "kind": "text_range",
+              "start": 0,
+              "end": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_java_multithreading",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_java_multithreading"
+      },
+      "issue_ids": [
+        "issue_java_multithreading"
+      ],
+      "requested_change": "State the learning objective explicitly.",
+      "attempt": 1,
+      "max_attempts": 2
+    }
+  ],
+  "correction_results": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_java_multithreading",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "status": "resolved",
+      "affected": [
+        {
+          "kind": "scene",
+          "id": "scene_java_multithreading"
+        }
+      ],
+      "followup_validation_id": "val_java_multithreading_followup"
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "contract_version": "1.0.0",
+  "bundle_id": "bundle_scientific_process",
+  "job_id": "550e8400-e29b-41d4-a716-446655440000",
+  "lifecycle": "resolved",
+  "extensions": {
+    "vizelune.fixture": {
+      "schema_version": "1.0.0",
+      "values": {
+        "synthetic": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_id": "src_primary",
+      "kind": "primary",
+      "label": "Synthetic pasted explanation",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_resource",
+      "kind": "document",
+      "label": "Synthetic water cycle notes",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_instructions",
+      "kind": "instructions",
+      "label": "Synthetic instructions: Use everyday language for a beginner.",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "concepts": [
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_scientific_process_prerequisite",
+      "title": "States of matter",
+      "description": "Prerequisite for Evaporation in the water cycle.",
+      "coverage": {
+        "required": false
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_scientific_process",
+      "title": "Evaporation in the water cycle",
+      "description": "Liquid water changes to vapor at the surface.",
+      "domain": {
+        "name": "Earth science"
+      },
+      "prerequisites": [
+        "con_scientific_process_prerequisite"
+      ],
+      "learning_objectives": [
+        {
+          "objective_id": "obj_scientific_process",
+          "description": "Describe evaporation and condensation."
+        }
+      ],
+      "source_references": [
+        {
+          "source_id": "src_primary",
+          "locator": {
+            "kind": "text_range",
+            "start": 0,
+            "end": 20
+          }
+        },
+        {
+          "source_id": "src_resource",
+          "locator": {
+            "kind": "page",
+            "number": 1
+          }
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "importance": "core"
+    }
+  ],
+  "strategies": [
+    {
+      "contract_version": "1.0.0",
+      "strategy_id": "str_scientific_process",
+      "concept_ids": [
+        "con_scientific_process"
+      ],
+      "learning_objectives": [
+        "obj_scientific_process"
+      ],
+      "methods": [
+        "text",
+        "diagram",
+        "source_illustration"
+      ],
+      "rationale": "Combine complementary explanations of Evaporation in the water cycle.",
+      "explanation_requirements": [
+        "Describe evaporation and condensation."
+      ],
+      "sequence": [
+        {
+          "step_id": "step_scientific_process",
+          "purpose": "Describe evaporation and condensation.",
+          "concept_ids": [
+            "con_scientific_process"
+          ],
+          "methods": [
+            "text",
+            "diagram",
+            "source_illustration"
+          ]
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "instruction_references": [
+        {
+          "source_id": "src_instructions"
+        }
+      ]
+    }
+  ],
+  "scene_plan": {
+    "contract_version": "1.0.0",
+    "plan_id": "plan_scientific_process",
+    "job_id": "550e8400-e29b-41d4-a716-446655440000",
+    "lifecycle": "resolved",
+    "scenes": [
+      {
+        "contract_version": "1.0.0",
+        "scene_id": "scene_scientific_process",
+        "concept_ids": [
+          "con_scientific_process"
+        ],
+        "strategy_ids": [
+          "str_scientific_process"
+        ],
+        "objective_ids": [
+          "obj_scientific_process"
+        ],
+        "purpose": "Describe evaporation and condensation.",
+        "content_requirements": [
+          "Liquid water changes to vapor at the surface."
+        ],
+        "visual_requirements": [
+          {
+            "kind": "diagram",
+            "description": "Water vapor rises and condenses into droplets."
+          }
+        ],
+        "narration": {
+          "language": "en",
+          "content_requirements": [
+            "Liquid water changes to vapor at the surface."
+          ]
+        },
+        "contributions": [
+          {
+            "contribution_id": "contrib_scientific_process_primary",
+            "engine_id": "E17",
+            "capability": "narration_specification",
+            "output_kind": "asset"
+          },
+          {
+            "contribution_id": "contrib_scientific_process_visual",
+            "engine_id": "E14",
+            "capability": "diagram_specification",
+            "output_kind": "asset"
+          }
+        ],
+        "timing": {
+          "policy": "content_driven",
+          "planned_estimate_us": 3000000
+        },
+        "validation_requirements": [
+          {
+            "category": "concept_coverage",
+            "criterion": "Describe evaporation and condensation."
+          }
+        ],
+        "lifecycle": "resolved"
+      }
+    ]
+  },
+  "engine_requests": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_scientific_process_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E17",
+      "capability": "narration_specification",
+      "scene_ids": [
+        "scene_scientific_process"
+      ],
+      "concept_ids": [
+        "con_scientific_process"
+      ],
+      "payload": {
+        "kind": "narration",
+        "language": "en",
+        "content": "Energy from sunlight helps liquid water evaporate."
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_scientific_process"
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_scientific_process_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E14",
+      "capability": "diagram_specification",
+      "scene_ids": [
+        "scene_scientific_process"
+      ],
+      "concept_ids": [
+        "con_scientific_process"
+      ],
+      "payload": {
+        "kind": "visual",
+        "representation": "diagram",
+        "description": "Water vapor rises and condenses into droplets."
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_scientific_process"
+    }
+  ],
+  "engine_responses": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_scientific_process_primary",
+      "engine_id": "E17",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_scientific_process_primary"
+        ]
+      },
+      "asset_ids": [
+        "asset_scientific_process_primary"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_scientific_process_visual",
+      "engine_id": "E14",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_scientific_process_visual"
+        ]
+      },
+      "asset_ids": [
+        "asset_scientific_process_visual"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    }
+  ],
+  "assets": [
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_scientific_process_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_scientific_process",
+      "category": "diagram",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E14",
+      "producing_request_id": "req_scientific_process_visual",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_scientific_process_visual"
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_scientific_process_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_scientific_process",
+      "category": "narration_audio",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E17",
+      "producing_request_id": "req_scientific_process_primary",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_scientific_process_primary"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "contract_version": "1.0.0",
+      "timeline_id": "timeline_scientific_process",
+      "scene_plan_id": "plan_scientific_process",
+      "state": "resolved",
+      "anchors": [
+        {
+          "anchor_id": "anchor_scientific_process",
+          "position": {
+            "kind": "absolute",
+            "time_us": 0
+          }
+        }
+      ],
+      "scene_bounds": [
+        {
+          "scene_id": "scene_scientific_process",
+          "start_us": 0,
+          "end_us": 3000000
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "track_scientific_process_visual",
+          "kind": "visual",
+          "events": [
+            {
+              "event_id": "event_scientific_process_visual",
+              "scene_id": "scene_scientific_process",
+              "asset_id": "asset_scientific_process_visual",
+              "content": {
+                "kind": "visual",
+                "description": "Water vapor rises and condenses into droplets."
+              },
+              "start": {
+                "kind": "relative",
+                "anchor_id": "anchor_scientific_process",
+                "offset_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_scientific_process_text",
+          "kind": "on_screen_text",
+          "events": [
+            {
+              "event_id": "event_scientific_process_text",
+              "scene_id": "scene_scientific_process",
+              "content": {
+                "kind": "on_screen_text",
+                "description": "Objective caption",
+                "text": "Describe evaporation and condensation."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_voice",
+          "kind": "narration",
+          "events": [
+            {
+              "event_id": "event_voice",
+              "scene_id": "scene_scientific_process",
+              "asset_id": "asset_scientific_process_primary",
+              "content": {
+                "kind": "narration",
+                "description": "Synthetic narration placement."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_requests": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_scientific_process_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_scientific_process"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Describe evaporation and condensation."
+        }
+      ],
+      "trace_id": "trace_scientific_process"
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_scientific_process_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_scientific_process"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Describe evaporation and condensation."
+        }
+      ],
+      "trace_id": "trace_scientific_process",
+      "after_correction_id": "corr_scientific_process"
+    }
+  ],
+  "validation_results": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_scientific_process_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_scientific_process"
+      },
+      "category": "concept_coverage",
+      "state": "failed",
+      "issues": [
+        {
+          "issue_id": "issue_scientific_process",
+          "category": "concept_coverage",
+          "severity": "warning",
+          "description": "Synthetic finding: the objective needs an explicit explanation.",
+          "affected": [
+            {
+              "kind": "scene",
+              "id": "scene_scientific_process"
+            }
+          ],
+          "recommended_change": "State the learning objective explicitly."
+        }
+      ]
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_scientific_process_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_scientific_process"
+      },
+      "category": "concept_coverage",
+      "state": "passed",
+      "evidence": [
+        {
+          "description": "Synthetic follow-up evidence for contract testing.",
+          "source": {
+            "source_id": "src_primary",
+            "locator": {
+              "kind": "text_range",
+              "start": 0,
+              "end": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_scientific_process",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_scientific_process"
+      },
+      "issue_ids": [
+        "issue_scientific_process"
+      ],
+      "requested_change": "State the learning objective explicitly.",
+      "attempt": 1,
+      "max_attempts": 2
+    }
+  ],
+  "correction_results": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_scientific_process",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "status": "resolved",
+      "affected": [
+        {
+          "kind": "scene",
+          "id": "scene_scientific_process"
+        }
+      ],
+      "followup_validation_id": "val_scientific_process_followup"
+    }
+  ]
+}

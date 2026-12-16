@@ -1,0 +1,589 @@
+{
+  "contract_version": "1.0.0",
+  "bundle_id": "bundle_digital_counter",
+  "job_id": "550e8400-e29b-41d4-a716-446655440000",
+  "lifecycle": "resolved",
+  "extensions": {
+    "vizelune.fixture": {
+      "schema_version": "1.0.0",
+      "values": {
+        "synthetic": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_id": "src_primary",
+      "kind": "primary",
+      "label": "Synthetic pasted explanation",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_resource",
+      "kind": "document",
+      "label": "Synthetic counter notes",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_instructions",
+      "kind": "instructions",
+      "label": "Synthetic instructions: Show the rising edge before each state change.",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "concepts": [
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_digital_counter_prerequisite",
+      "title": "Clock edge",
+      "description": "Prerequisite for Two-bit synchronous counter.",
+      "coverage": {
+        "required": false
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_digital_counter",
+      "title": "Two-bit synchronous counter",
+      "description": "A two-bit counter advances on each active clock edge.",
+      "domain": {
+        "name": "Digital electronics"
+      },
+      "prerequisites": [
+        "con_digital_counter_prerequisite"
+      ],
+      "learning_objectives": [
+        {
+          "objective_id": "obj_digital_counter",
+          "description": "Trace the four counter states."
+        }
+      ],
+      "source_references": [
+        {
+          "source_id": "src_primary",
+          "locator": {
+            "kind": "text_range",
+            "start": 0,
+            "end": 20
+          }
+        },
+        {
+          "source_id": "src_resource",
+          "locator": {
+            "kind": "page",
+            "number": 1
+          }
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "importance": "core"
+    }
+  ],
+  "strategies": [
+    {
+      "contract_version": "1.0.0",
+      "strategy_id": "str_digital_counter",
+      "concept_ids": [
+        "con_digital_counter"
+      ],
+      "learning_objectives": [
+        "obj_digital_counter"
+      ],
+      "methods": [
+        "functional_simulation",
+        "diagram"
+      ],
+      "rationale": "Combine complementary explanations of Two-bit synchronous counter.",
+      "explanation_requirements": [
+        "Trace the four counter states."
+      ],
+      "sequence": [
+        {
+          "step_id": "step_digital_counter",
+          "purpose": "Trace the four counter states.",
+          "concept_ids": [
+            "con_digital_counter"
+          ],
+          "methods": [
+            "functional_simulation",
+            "diagram"
+          ]
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "instruction_references": [
+        {
+          "source_id": "src_instructions"
+        }
+      ]
+    }
+  ],
+  "scene_plan": {
+    "contract_version": "1.0.0",
+    "plan_id": "plan_digital_counter",
+    "job_id": "550e8400-e29b-41d4-a716-446655440000",
+    "lifecycle": "resolved",
+    "scenes": [
+      {
+        "contract_version": "1.0.0",
+        "scene_id": "scene_digital_counter",
+        "concept_ids": [
+          "con_digital_counter"
+        ],
+        "strategy_ids": [
+          "str_digital_counter"
+        ],
+        "objective_ids": [
+          "obj_digital_counter"
+        ],
+        "purpose": "Trace the four counter states.",
+        "content_requirements": [
+          "A two-bit counter advances on each active clock edge."
+        ],
+        "visual_requirements": [
+          {
+            "kind": "diagram",
+            "description": "State cycle 00, 01, 10, 11, then 00."
+          }
+        ],
+        "narration": {
+          "language": "en",
+          "content_requirements": [
+            "A two-bit counter advances on each active clock edge."
+          ]
+        },
+        "contributions": [
+          {
+            "contribution_id": "contrib_digital_counter_primary",
+            "engine_id": "E10",
+            "capability": "simulation_specification",
+            "output_kind": "specification"
+          },
+          {
+            "contribution_id": "contrib_digital_counter_visual",
+            "engine_id": "E14",
+            "capability": "diagram_specification",
+            "output_kind": "asset"
+          }
+        ],
+        "timing": {
+          "policy": "content_driven",
+          "planned_estimate_us": 3000000
+        },
+        "validation_requirements": [
+          {
+            "category": "concept_coverage",
+            "criterion": "Trace the four counter states."
+          }
+        ],
+        "lifecycle": "resolved"
+      }
+    ]
+  },
+  "engine_requests": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_digital_counter_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E10",
+      "capability": "simulation_specification",
+      "scene_ids": [
+        "scene_digital_counter"
+      ],
+      "concept_ids": [
+        "con_digital_counter"
+      ],
+      "payload": {
+        "kind": "simulation",
+        "states": [
+          "zero",
+          "one",
+          "two",
+          "three"
+        ],
+        "signals": [
+          "clock"
+        ],
+        "transitions": [
+          {
+            "from_state": "zero",
+            "to_state": "one",
+            "condition": "Rising clock edge"
+          },
+          {
+            "from_state": "one",
+            "to_state": "two",
+            "condition": "Rising clock edge"
+          },
+          {
+            "from_state": "two",
+            "to_state": "three",
+            "condition": "Rising clock edge"
+          },
+          {
+            "from_state": "three",
+            "to_state": "zero",
+            "condition": "Rising clock edge"
+          }
+        ]
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "specification",
+      "trace_id": "trace_digital_counter"
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_digital_counter_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E14",
+      "capability": "diagram_specification",
+      "scene_ids": [
+        "scene_digital_counter"
+      ],
+      "concept_ids": [
+        "con_digital_counter"
+      ],
+      "payload": {
+        "kind": "visual",
+        "representation": "diagram",
+        "description": "State cycle 00, 01, 10, 11, then 00."
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_digital_counter"
+    }
+  ],
+  "engine_responses": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_digital_counter_primary",
+      "engine_id": "E10",
+      "status": "succeeded",
+      "output": {
+        "kind": "specification",
+        "targets": [
+          {
+            "kind": "scene",
+            "id": "scene_digital_counter"
+          }
+        ]
+      },
+      "asset_ids": [],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_digital_counter_visual",
+      "engine_id": "E14",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_digital_counter_visual"
+        ]
+      },
+      "asset_ids": [
+        "asset_digital_counter_visual"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    }
+  ],
+  "assets": [
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_digital_counter_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_digital_counter",
+      "category": "diagram",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E14",
+      "producing_request_id": "req_digital_counter_visual",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_digital_counter_visual"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "contract_version": "1.0.0",
+      "timeline_id": "timeline_digital_counter",
+      "scene_plan_id": "plan_digital_counter",
+      "state": "resolved",
+      "anchors": [
+        {
+          "anchor_id": "anchor_digital_counter",
+          "position": {
+            "kind": "absolute",
+            "time_us": 0
+          }
+        }
+      ],
+      "scene_bounds": [
+        {
+          "scene_id": "scene_digital_counter",
+          "start_us": 0,
+          "end_us": 3000000
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "track_digital_counter_visual",
+          "kind": "visual",
+          "events": [
+            {
+              "event_id": "event_digital_counter_visual",
+              "scene_id": "scene_digital_counter",
+              "asset_id": "asset_digital_counter_visual",
+              "content": {
+                "kind": "visual",
+                "description": "State cycle 00, 01, 10, 11, then 00."
+              },
+              "start": {
+                "kind": "relative",
+                "anchor_id": "anchor_digital_counter",
+                "offset_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_digital_counter_text",
+          "kind": "on_screen_text",
+          "events": [
+            {
+              "event_id": "event_digital_counter_text",
+              "scene_id": "scene_digital_counter",
+              "content": {
+                "kind": "on_screen_text",
+                "description": "Objective caption",
+                "text": "Trace the four counter states."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_clock",
+          "kind": "simulation",
+          "events": [
+            {
+              "event_id": "event_clock_0",
+              "scene_id": "scene_digital_counter",
+              "content": {
+                "kind": "simulation",
+                "description": "Rising edge enters state zero"
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 750000
+              }
+            },
+            {
+              "event_id": "event_clock_1",
+              "scene_id": "scene_digital_counter",
+              "content": {
+                "kind": "simulation",
+                "description": "Rising edge enters state one"
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 750000
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 1500000
+              }
+            },
+            {
+              "event_id": "event_clock_2",
+              "scene_id": "scene_digital_counter",
+              "content": {
+                "kind": "simulation",
+                "description": "Rising edge enters state two"
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 1500000
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2250000
+              }
+            },
+            {
+              "event_id": "event_clock_3",
+              "scene_id": "scene_digital_counter",
+              "content": {
+                "kind": "simulation",
+                "description": "Rising edge enters state three"
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 2250000
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_requests": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_digital_counter_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_digital_counter"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Trace the four counter states."
+        }
+      ],
+      "trace_id": "trace_digital_counter"
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_digital_counter_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_digital_counter"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Trace the four counter states."
+        }
+      ],
+      "trace_id": "trace_digital_counter",
+      "after_correction_id": "corr_digital_counter"
+    }
+  ],
+  "validation_results": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_digital_counter_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_digital_counter"
+      },
+      "category": "concept_coverage",
+      "state": "failed",
+      "issues": [
+        {
+          "issue_id": "issue_digital_counter",
+          "category": "concept_coverage",
+          "severity": "warning",
+          "description": "Synthetic finding: the objective needs an explicit explanation.",
+          "affected": [
+            {
+              "kind": "scene",
+              "id": "scene_digital_counter"
+            }
+          ],
+          "recommended_change": "State the learning objective explicitly."
+        }
+      ]
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_digital_counter_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_digital_counter"
+      },
+      "category": "concept_coverage",
+      "state": "passed",
+      "evidence": [
+        {
+          "description": "Synthetic follow-up evidence for contract testing.",
+          "source": {
+            "source_id": "src_primary",
+            "locator": {
+              "kind": "text_range",
+              "start": 0,
+              "end": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_digital_counter",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_digital_counter"
+      },
+      "issue_ids": [
+        "issue_digital_counter"
+      ],
+      "requested_change": "State the learning objective explicitly.",
+      "attempt": 1,
+      "max_attempts": 2
+    }
+  ],
+  "correction_results": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_digital_counter",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "status": "resolved",
+      "affected": [
+        {
+          "kind": "scene",
+          "id": "scene_digital_counter"
+        }
+      ],
+      "followup_validation_id": "val_digital_counter_followup"
+    }
+  ]
+}

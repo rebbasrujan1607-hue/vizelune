@@ -1,0 +1,492 @@
+{
+  "$defs": {
+    "AssetOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "asset",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "asset_ids"
+      ],
+      "title": "AssetOutput",
+      "type": "object"
+    },
+    "DecisionOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "decision",
+          "title": "Kind",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "rationale"
+      ],
+      "title": "DecisionOutput",
+      "type": "object"
+    },
+    "EngineError": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "Affected",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "invalid_request",
+            "unsupported_capability",
+            "missing_dependency",
+            "execution_failed",
+            "validation_failed"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "category",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "EngineError",
+      "type": "object"
+    },
+    "ExecutionMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "elapsed_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elapsed Us"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "title": "ExecutionMetadata",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "MetadataOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "metadata",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ],
+      "title": "MetadataOutput",
+      "type": "object"
+    },
+    "ReportOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^issue_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "report",
+          "title": "Kind",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "validation_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Validation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "summary"
+      ],
+      "title": "ReportOutput",
+      "type": "object"
+    },
+    "SpecificationOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "specification",
+          "title": "Kind",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "targets"
+      ],
+      "title": "SpecificationOutput",
+      "type": "object"
+    },
+    "TargetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "strategy",
+            "scene",
+            "asset",
+            "timeline",
+            "engine_output",
+            "issue"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "TargetRef",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:engine-response",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "asset_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Asset Ids",
+      "type": "array"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "engine_id": {
+      "enum": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "title": "Engine Id",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EngineError"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "execution_metadata": {
+      "$ref": "#/$defs/ExecutionMetadata"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "output": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "asset": "#/$defs/AssetOutput",
+              "decision": "#/$defs/DecisionOutput",
+              "metadata": "#/$defs/MetadataOutput",
+              "report": "#/$defs/ReportOutput",
+              "specification": "#/$defs/SpecificationOutput"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AssetOutput"
+            },
+            {
+              "$ref": "#/$defs/SpecificationOutput"
+            },
+            {
+              "$ref": "#/$defs/ReportOutput"
+            },
+            {
+              "$ref": "#/$defs/DecisionOutput"
+            },
+            {
+              "$ref": "#/$defs/MetadataOutput"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output"
+    },
+    "request_id": {
+      "maxLength": 80,
+      "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "running",
+        "succeeded",
+        "invalid_request",
+        "unsupported_capability",
+        "missing_dependency",
+        "execution_failed",
+        "validation_failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "validation_evidence": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Validation Evidence",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "request_id",
+    "engine_id",
+    "status"
+  ],
+  "title": "EngineResponse",
+  "type": "object"
+}

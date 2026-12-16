@@ -1,0 +1,517 @@
+{
+  "$defs": {
+    "AbsoluteTime": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "absolute",
+          "title": "Kind",
+          "type": "string"
+        },
+        "time_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Time Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "time_us"
+      ],
+      "title": "AbsoluteTime",
+      "type": "object"
+    },
+    "Anchor": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_id": {
+          "maxLength": 80,
+          "pattern": "^anchor_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "absolute": "#/$defs/AbsoluteTime",
+                  "relative": "#/$defs/RelativeTime"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AbsoluteTime"
+                },
+                {
+                  "$ref": "#/$defs/RelativeTime"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        }
+      },
+      "required": [
+        "anchor_id"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "EventContent": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "visual",
+            "narration",
+            "subtitle",
+            "animation",
+            "simulation",
+            "code_highlight",
+            "on_screen_text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "title": "EventContent",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "RelativeTime": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_id": {
+          "maxLength": 80,
+          "pattern": "^anchor_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "relative",
+          "title": "Kind",
+          "type": "string"
+        },
+        "offset_us": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "title": "Offset Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "anchor_id",
+        "offset_us"
+      ],
+      "title": "RelativeTime",
+      "type": "object"
+    },
+    "SceneBound": {
+      "additionalProperties": false,
+      "properties": {
+        "end_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "End Us",
+          "type": "integer"
+        },
+        "scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "start_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scene_id",
+        "start_us",
+        "end_us"
+      ],
+      "title": "SceneBound",
+      "type": "object"
+    },
+    "TimelineEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "content": {
+          "$ref": "#/$defs/EventContent"
+        },
+        "dependency_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^event_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Ids",
+          "type": "array"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "absolute": "#/$defs/AbsoluteTime",
+                  "relative": "#/$defs/RelativeTime"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AbsoluteTime"
+                },
+                {
+                  "$ref": "#/$defs/RelativeTime"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "event_id": {
+          "maxLength": 80,
+          "pattern": "^event_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "absolute": "#/$defs/AbsoluteTime",
+                  "relative": "#/$defs/RelativeTime"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AbsoluteTime"
+                },
+                {
+                  "$ref": "#/$defs/RelativeTime"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "event_id",
+        "scene_id",
+        "content"
+      ],
+      "title": "TimelineEvent",
+      "type": "object"
+    },
+    "Track": {
+      "additionalProperties": false,
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/$defs/TimelineEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "visual",
+            "narration",
+            "subtitle",
+            "animation",
+            "simulation",
+            "code_highlight",
+            "on_screen_text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "track_id": {
+          "maxLength": 80,
+          "pattern": "^track_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Track Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "track_id",
+        "kind"
+      ],
+      "title": "Track",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Us"
+        },
+        "from_scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "From Scene Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "cut",
+            "fade",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "to_scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "To Scene Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_scene_id",
+        "to_scene_id",
+        "kind"
+      ],
+      "title": "Transition",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:timeline",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "anchors": {
+      "items": {
+        "$ref": "#/$defs/Anchor"
+      },
+      "title": "Anchors",
+      "type": "array"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "measurement_asset_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Measurement Asset Ids",
+      "type": "array"
+    },
+    "scene_bounds": {
+      "items": {
+        "$ref": "#/$defs/SceneBound"
+      },
+      "title": "Scene Bounds",
+      "type": "array"
+    },
+    "scene_plan_id": {
+      "maxLength": 80,
+      "pattern": "^plan_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Scene Plan Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "planned",
+        "resolved",
+        "measured"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "timeline_id": {
+      "maxLength": 80,
+      "pattern": "^timeline_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Timeline Id",
+      "type": "string"
+    },
+    "tracks": {
+      "items": {
+        "$ref": "#/$defs/Track"
+      },
+      "title": "Tracks",
+      "type": "array"
+    },
+    "transitions": {
+      "items": {
+        "$ref": "#/$defs/Transition"
+      },
+      "title": "Transitions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "timeline_id",
+    "scene_plan_id",
+    "state"
+  ],
+  "title": "TimelineSpec",
+  "type": "object"
+}

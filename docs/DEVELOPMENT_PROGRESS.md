@@ -8,7 +8,8 @@
 - Architecture baseline — Vizelune V3.3, Engine-First, LLM-on-Demand.
 - Approved UI reference — locked at `docs/design/vizelune_explanation_video_workspace.png`.
 - Approved input restrictions and file extension allowlist — locked in `shared/input_limits.json`.
-- Phase 3 — awaiting separate developer authorization. No Phase 3 implementation has started.
+- Phase 3 — completed and approved for closure.
+- Phase 4 — awaiting separate developer authorization.
 - Paid API expenditure — zero; no external AI services or API keys were used.
 
 This project is approved for local development, not described as production-ready.
@@ -22,6 +23,16 @@ This project is approved for local development, not described as production-read
 - Checkpoint E: final developer approval granted; Phase 2 closed.
 
 The V3.3 24-engine registry and mandatory future paid API checkpoint are preserved. Phase 2 implements only the approved input and request-acceptance foundation: it does not generate videos or process documents.
+
+## Phase 3 implementation
+
+The seven contract families, bundle consistency checks, deterministic JSON Schema exports, and five synthetic cross-domain examples are implemented. The models describe future engine messages and timing without running engines, processing documents, rendering media, or changing the Phase 2 API or database. Contract version 1.0.0 is independent of architecture V3.3.
+
+The developer approved Phase 3 closure, including all seven families, contract version 1.0.0, 14 schemas, five synthetic examples and regression results. See [contract overview](contracts/OVERVIEW.md) and [specifications](contracts/SPECIFICATIONS.md). Paid API expenditure remains zero.
+
+Phase 3 verification on Python 3.12.16: **91 backend tests passed**, including **66 contract tests** and the existing 25 Phase 2 tests. All five synthetic bundles passed independent Draft 2020-12 validation, Pydantic round trips and bundle checks. All 14 exported schemas passed metaschema and drift checks. The frontend suite passed 10/10; ESLint, TypeScript, production build, Python compilation, dependency consistency and Git whitespace checks passed.
+
+The existing Starlette TestClient deprecation warning remains; HTTPX is retained. The approved test-only jsonschema 4.26.0 validator and its dependencies are pinned in the development lock. No engine execution or factual validation was performed.
 
 ## Official development environment
 
@@ -111,4 +122,12 @@ npm run build
 
 ## Approval and next phase
 
-Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is the proposed next phase, awaiting separate developer authorization. Do not begin Phase 3 until that authorization is given. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
+Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 requires separate authorization. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
+
+## Development process for future phases
+
+1. Architecture approval.
+2. Continuous implementation and comprehensive verification.
+3. Final review and closure.
+
+Avoid intermediate approval checkpoints for routine work within an approved scope.

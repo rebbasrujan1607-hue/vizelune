@@ -1,0 +1,620 @@
+{
+  "$defs": {
+    "Dimensions": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Height",
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "ImageLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "image",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "asset_id"
+      ],
+      "title": "ImageLocation",
+      "type": "object"
+    },
+    "Lines": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "lines",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 1,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "Lines",
+      "type": "object"
+    },
+    "MeasuredDuration": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Duration Us",
+          "type": "integer"
+        },
+        "evidence_asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Evidence Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "duration_us",
+        "evidence_asset_id"
+      ],
+      "title": "MeasuredDuration",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "page",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "derived_from": {
+          "items": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              },
+              {
+                "maxLength": 80,
+                "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Derived From",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "user_provided",
+            "derived",
+            "external",
+            "generated",
+            "synthetic"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "unverified",
+            "verified"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Slide": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "slide",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Slide",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "image": "#/$defs/ImageLocation",
+                  "lines": "#/$defs/Lines",
+                  "page": "#/$defs/Page",
+                  "slide": "#/$defs/Slide",
+                  "text_range": "#/$defs/TextRange"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/TextRange"
+                },
+                {
+                  "$ref": "#/$defs/Page"
+                },
+                {
+                  "$ref": "#/$defs/Slide"
+                },
+                {
+                  "$ref": "#/$defs/Lines"
+                },
+                {
+                  "$ref": "#/$defs/ImageLocation"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "source_id": {
+          "maxLength": 80,
+          "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "StorageReference": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "scheme": {
+          "const": "local_asset",
+          "default": "local_asset",
+          "title": "Scheme",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "StorageReference",
+      "type": "object"
+    },
+    "TextRange": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "text_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "TextRange",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:asset",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "maxLength": 80,
+      "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "image",
+        "diagram",
+        "graph",
+        "chart",
+        "animation",
+        "narration_audio",
+        "subtitles",
+        "code_display",
+        "mathematical_visualization",
+        "simulation_output",
+        "structured_trace",
+        "video_segment",
+        "mind_map",
+        "on_screen_text"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "content_type": {
+      "maxLength": 120,
+      "pattern": "^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$",
+      "title": "Content Type",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "dependency_asset_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Dependency Asset Ids",
+      "type": "array"
+    },
+    "dimensions": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Dimensions"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "duration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MeasuredDuration"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "media_format": {
+      "pattern": "^[a-z0-9][a-z0-9_+-]{0,31}$",
+      "title": "Media Format",
+      "type": "string"
+    },
+    "producing_engine_id": {
+      "anyOf": [
+        {
+          "enum": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20",
+            "E21",
+            "E22",
+            "E23",
+            "E24"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Producing Engine Id"
+    },
+    "producing_request_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Producing Request Id"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "scene_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scene Id"
+    },
+    "size_bytes": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Size Bytes"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "start_us": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Us"
+    },
+    "storage_reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StorageReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "validation_status": {
+      "default": "not_evaluated",
+      "enum": [
+        "not_evaluated",
+        "passed",
+        "failed",
+        "inconclusive",
+        "not_applicable"
+      ],
+      "title": "Validation Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "asset_id",
+    "job_id",
+    "category",
+    "provenance",
+    "media_format",
+    "content_type"
+  ],
+  "title": "AssetSpec",
+  "type": "object"
+}

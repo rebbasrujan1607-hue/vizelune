@@ -1,0 +1,507 @@
+{
+  "contract_version": "1.0.0",
+  "bundle_id": "bundle_mathematical_function",
+  "job_id": "550e8400-e29b-41d4-a716-446655440000",
+  "lifecycle": "resolved",
+  "extensions": {
+    "vizelune.fixture": {
+      "schema_version": "1.0.0",
+      "values": {
+        "synthetic": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_id": "src_primary",
+      "kind": "primary",
+      "label": "Synthetic pasted explanation",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_resource",
+      "kind": "document",
+      "label": "Synthetic mathematics notes",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_instructions",
+      "kind": "instructions",
+      "label": "Synthetic instructions: Show the derivative step by step.",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "concepts": [
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_mathematical_function_prerequisite",
+      "title": "Function",
+      "description": "Prerequisite for Derivative of a square.",
+      "coverage": {
+        "required": false
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_mathematical_function",
+      "title": "Derivative of a square",
+      "description": "The derivative of x squared gives the slope at each x.",
+      "domain": {
+        "name": "Mathematics"
+      },
+      "prerequisites": [
+        "con_mathematical_function_prerequisite"
+      ],
+      "learning_objectives": [
+        {
+          "objective_id": "obj_mathematical_function",
+          "description": "Relate the derivative 2x to tangent slope."
+        }
+      ],
+      "source_references": [
+        {
+          "source_id": "src_primary",
+          "locator": {
+            "kind": "text_range",
+            "start": 0,
+            "end": 20
+          }
+        },
+        {
+          "source_id": "src_resource",
+          "locator": {
+            "kind": "page",
+            "number": 1
+          }
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "importance": "core",
+      "mathematics": [
+        {
+          "expression_id": "square",
+          "notation": "latex",
+          "expression": "f(x)=x^2",
+          "symbols": {
+            "x": "Real input"
+          }
+        }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "contract_version": "1.0.0",
+      "strategy_id": "str_mathematical_function",
+      "concept_ids": [
+        "con_mathematical_function"
+      ],
+      "learning_objectives": [
+        "obj_mathematical_function"
+      ],
+      "methods": [
+        "mathematical_reasoning",
+        "graph"
+      ],
+      "rationale": "Combine complementary explanations of Derivative of a square.",
+      "explanation_requirements": [
+        "Relate the derivative 2x to tangent slope."
+      ],
+      "sequence": [
+        {
+          "step_id": "step_mathematical_function",
+          "purpose": "Relate the derivative 2x to tangent slope.",
+          "concept_ids": [
+            "con_mathematical_function"
+          ],
+          "methods": [
+            "mathematical_reasoning",
+            "graph"
+          ]
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "instruction_references": [
+        {
+          "source_id": "src_instructions"
+        }
+      ]
+    }
+  ],
+  "scene_plan": {
+    "contract_version": "1.0.0",
+    "plan_id": "plan_mathematical_function",
+    "job_id": "550e8400-e29b-41d4-a716-446655440000",
+    "lifecycle": "resolved",
+    "scenes": [
+      {
+        "contract_version": "1.0.0",
+        "scene_id": "scene_mathematical_function",
+        "concept_ids": [
+          "con_mathematical_function"
+        ],
+        "strategy_ids": [
+          "str_mathematical_function"
+        ],
+        "objective_ids": [
+          "obj_mathematical_function"
+        ],
+        "purpose": "Relate the derivative 2x to tangent slope.",
+        "content_requirements": [
+          "The derivative of x squared gives the slope at each x."
+        ],
+        "visual_requirements": [
+          {
+            "kind": "graph",
+            "description": "Plot x squared and tangent slopes."
+          }
+        ],
+        "narration": {
+          "language": "en",
+          "content_requirements": [
+            "The derivative of x squared gives the slope at each x."
+          ]
+        },
+        "contributions": [
+          {
+            "contribution_id": "contrib_mathematical_function_primary",
+            "engine_id": "E11",
+            "capability": "math_calculation",
+            "output_kind": "report"
+          },
+          {
+            "contribution_id": "contrib_mathematical_function_visual",
+            "engine_id": "E14",
+            "capability": "graph_specification",
+            "output_kind": "asset"
+          }
+        ],
+        "timing": {
+          "policy": "content_driven",
+          "planned_estimate_us": 3000000
+        },
+        "validation_requirements": [
+          {
+            "category": "concept_coverage",
+            "criterion": "Relate the derivative 2x to tangent slope."
+          }
+        ],
+        "lifecycle": "resolved"
+      }
+    ]
+  },
+  "engine_requests": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mathematical_function_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E11",
+      "capability": "math_calculation",
+      "scene_ids": [
+        "scene_mathematical_function"
+      ],
+      "concept_ids": [
+        "con_mathematical_function"
+      ],
+      "payload": {
+        "kind": "mathematics",
+        "expressions": [
+          {
+            "expression_id": "square",
+            "notation": "latex",
+            "expression": "f(x)=x^2",
+            "symbols": {
+              "x": "Real input"
+            }
+          }
+        ],
+        "requested_operations": [
+          "Differentiate with respect to x.",
+          "Evaluate slope at x = 2."
+        ]
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "report",
+      "trace_id": "trace_mathematical_function"
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mathematical_function_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E14",
+      "capability": "graph_specification",
+      "scene_ids": [
+        "scene_mathematical_function"
+      ],
+      "concept_ids": [
+        "con_mathematical_function"
+      ],
+      "payload": {
+        "kind": "visual",
+        "representation": "graph",
+        "description": "Plot x squared and tangent slopes."
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_mathematical_function"
+    }
+  ],
+  "engine_responses": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mathematical_function_primary",
+      "engine_id": "E11",
+      "status": "succeeded",
+      "output": {
+        "kind": "report",
+        "summary": "Synthetic derivative: 2x; slope at 2 is 4."
+      },
+      "asset_ids": [],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mathematical_function_visual",
+      "engine_id": "E14",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_mathematical_function_visual"
+        ]
+      },
+      "asset_ids": [
+        "asset_mathematical_function_visual"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    }
+  ],
+  "assets": [
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_mathematical_function_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_mathematical_function",
+      "category": "graph",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E14",
+      "producing_request_id": "req_mathematical_function_visual",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_mathematical_function_visual"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "contract_version": "1.0.0",
+      "timeline_id": "timeline_mathematical_function",
+      "scene_plan_id": "plan_mathematical_function",
+      "state": "resolved",
+      "anchors": [
+        {
+          "anchor_id": "anchor_mathematical_function",
+          "position": {
+            "kind": "absolute",
+            "time_us": 0
+          }
+        }
+      ],
+      "scene_bounds": [
+        {
+          "scene_id": "scene_mathematical_function",
+          "start_us": 0,
+          "end_us": 3000000
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "track_mathematical_function_visual",
+          "kind": "visual",
+          "events": [
+            {
+              "event_id": "event_mathematical_function_visual",
+              "scene_id": "scene_mathematical_function",
+              "asset_id": "asset_mathematical_function_visual",
+              "content": {
+                "kind": "visual",
+                "description": "Plot x squared and tangent slopes."
+              },
+              "start": {
+                "kind": "relative",
+                "anchor_id": "anchor_mathematical_function",
+                "offset_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_mathematical_function_text",
+          "kind": "on_screen_text",
+          "events": [
+            {
+              "event_id": "event_mathematical_function_text",
+              "scene_id": "scene_mathematical_function",
+              "content": {
+                "kind": "on_screen_text",
+                "description": "Objective caption",
+                "text": "Relate the derivative 2x to tangent slope."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_requests": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mathematical_function_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mathematical_function"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Relate the derivative 2x to tangent slope."
+        }
+      ],
+      "trace_id": "trace_mathematical_function"
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mathematical_function_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mathematical_function"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Relate the derivative 2x to tangent slope."
+        }
+      ],
+      "trace_id": "trace_mathematical_function",
+      "after_correction_id": "corr_mathematical_function"
+    }
+  ],
+  "validation_results": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mathematical_function_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mathematical_function"
+      },
+      "category": "concept_coverage",
+      "state": "failed",
+      "issues": [
+        {
+          "issue_id": "issue_mathematical_function",
+          "category": "concept_coverage",
+          "severity": "warning",
+          "description": "Synthetic finding: the objective needs an explicit explanation.",
+          "affected": [
+            {
+              "kind": "scene",
+              "id": "scene_mathematical_function"
+            }
+          ],
+          "recommended_change": "State the learning objective explicitly."
+        }
+      ]
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mathematical_function_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mathematical_function"
+      },
+      "category": "concept_coverage",
+      "state": "passed",
+      "evidence": [
+        {
+          "description": "Synthetic follow-up evidence for contract testing.",
+          "source": {
+            "source_id": "src_primary",
+            "locator": {
+              "kind": "text_range",
+              "start": 0,
+              "end": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_mathematical_function",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mathematical_function"
+      },
+      "issue_ids": [
+        "issue_mathematical_function"
+      ],
+      "requested_change": "State the learning objective explicitly.",
+      "attempt": 1,
+      "max_attempts": 2
+    }
+  ],
+  "correction_results": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_mathematical_function",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "status": "resolved",
+      "affected": [
+        {
+          "kind": "scene",
+          "id": "scene_mathematical_function"
+        }
+      ],
+      "followup_validation_id": "val_mathematical_function_followup"
+    }
+  ]
+}

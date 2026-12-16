@@ -1,6 +1,6 @@
 # Approved architecture baseline: V3.3
 
-Phase 1 and Phase 2 are complete; Phase 2 is approved for local development. Checkpoints A–E are approved. Phase 3 awaits separate developer authorization. The approved UI reference and Phase 2 input restrictions are locked. This foundation is not production-ready and does not implement video generation.
+Phase 1, Phase 2 and Phase 3 are complete. Phase 2 is approved for local development and its Checkpoints A–E are approved. Phase 3 contracts are approved for closure. The approved UI reference and Phase 2 input restrictions are locked. This foundation is not production-ready and does not implement video generation.
 
 ## Product boundaries
 
@@ -62,7 +62,13 @@ The request receive limit is calculated separately as the maximum combined attac
 
 These application operations use conventional programming logic. There is no Intelligence Core, model router, external model call, document extraction engine, code execution, video rendering, or paid service in Phase 2. The 24-engine registry above remains the approved future logical architecture; its other engines are not implemented by this foundation.
 
-Verification is recorded in `docs/DEVELOPMENT_PROGRESS.md`: 25/25 backend tests passed under Python 3.12, 10/10 frontend tests passed, and frontend lint, TypeScript, and production build checks passed. Accepted follow-up verification limitations are documented there. Paid API expenditure is zero. Continue to preserve the Engine-First, LLM-on-Demand boundary; Phase 3 implementation requires separate approval.
+Phase 2 verification and accepted follow-up limitations are recorded in `docs/DEVELOPMENT_PROGRESS.md`. Paid API expenditure is zero.
+
+## Phase 3 interchange contracts
+
+The seven specification families are local, versioned Pydantic models under `backend/app/contracts/`. They describe concepts, teaching strategies, scenes, engine messages, assets, timelines, and validation/correction records. A separate bundle validator checks references and lifecycle relationships. JSON Schema exports under `shared/schemas/v1/` describe structure; Python checks enforce relationships and other invariants. See [contract overview](contracts/OVERVIEW.md).
+
+Engine capability bindings describe permitted message types for the existing E01–E24 identities. They do not discover, select, schedule or execute engines. The Universal Scene Specification can describe multiple contributions. No Phase 3 contract is attached to the Phase 2 job API or database.
 
 ## Model routing
 

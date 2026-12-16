@@ -1,0 +1,545 @@
+{
+  "contract_version": "1.0.0",
+  "bundle_id": "bundle_mixed_resources",
+  "job_id": "550e8400-e29b-41d4-a716-446655440000",
+  "lifecycle": "resolved",
+  "extensions": {
+    "vizelune.fixture": {
+      "schema_version": "1.0.0",
+      "values": {
+        "synthetic": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "source_id": "src_primary",
+      "kind": "primary",
+      "label": "Synthetic pasted explanation",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_resource",
+      "kind": "document",
+      "label": "Synthetic panel notes",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "source_id": "src_image",
+      "kind": "image",
+      "label": "Synthetic panel image",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "asset_id": "asset_source_image"
+    },
+    {
+      "source_id": "src_instructions",
+      "kind": "instructions",
+      "label": "Synthetic instructions: Compare the supplied notes and image; label the energy flow.",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ],
+  "concepts": [
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_mixed_resources_prerequisite",
+      "title": "Electrical energy",
+      "description": "Prerequisite for Solar panel energy flow.",
+      "coverage": {
+        "required": false
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "concept_id": "con_mixed_resources",
+      "title": "Solar panel energy flow",
+      "description": "A panel converts sunlight into electrical energy for a load.",
+      "domain": {
+        "name": "Energy education"
+      },
+      "prerequisites": [
+        "con_mixed_resources_prerequisite"
+      ],
+      "learning_objectives": [
+        {
+          "objective_id": "obj_mixed_resources",
+          "description": "Follow energy from sunlight to the load."
+        }
+      ],
+      "source_references": [
+        {
+          "source_id": "src_primary",
+          "locator": {
+            "kind": "text_range",
+            "start": 0,
+            "end": 20
+          }
+        },
+        {
+          "source_id": "src_resource",
+          "locator": {
+            "kind": "page",
+            "number": 1
+          }
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "importance": "core"
+    }
+  ],
+  "strategies": [
+    {
+      "contract_version": "1.0.0",
+      "strategy_id": "str_mixed_resources",
+      "concept_ids": [
+        "con_mixed_resources"
+      ],
+      "learning_objectives": [
+        "obj_mixed_resources"
+      ],
+      "methods": [
+        "source_illustration",
+        "comparison_table",
+        "diagram"
+      ],
+      "rationale": "Combine complementary explanations of Solar panel energy flow.",
+      "explanation_requirements": [
+        "Follow energy from sunlight to the load."
+      ],
+      "sequence": [
+        {
+          "step_id": "step_mixed_resources",
+          "purpose": "Follow energy from sunlight to the load.",
+          "concept_ids": [
+            "con_mixed_resources"
+          ],
+          "methods": [
+            "source_illustration",
+            "comparison_table",
+            "diagram"
+          ]
+        }
+      ],
+      "coverage": {
+        "required": true,
+        "minimum_objectives": 1
+      },
+      "instruction_references": [
+        {
+          "source_id": "src_instructions"
+        }
+      ]
+    }
+  ],
+  "scene_plan": {
+    "contract_version": "1.0.0",
+    "plan_id": "plan_mixed_resources",
+    "job_id": "550e8400-e29b-41d4-a716-446655440000",
+    "lifecycle": "resolved",
+    "scenes": [
+      {
+        "contract_version": "1.0.0",
+        "scene_id": "scene_mixed_resources",
+        "concept_ids": [
+          "con_mixed_resources"
+        ],
+        "strategy_ids": [
+          "str_mixed_resources"
+        ],
+        "objective_ids": [
+          "obj_mixed_resources"
+        ],
+        "purpose": "Follow energy from sunlight to the load.",
+        "content_requirements": [
+          "A panel converts sunlight into electrical energy for a load."
+        ],
+        "visual_requirements": [
+          {
+            "kind": "diagram",
+            "description": "Compare the supplied panel image with an energy flow diagram."
+          }
+        ],
+        "narration": {
+          "language": "en",
+          "content_requirements": [
+            "A panel converts sunlight into electrical energy for a load."
+          ]
+        },
+        "contributions": [
+          {
+            "contribution_id": "contrib_mixed_resources_primary",
+            "engine_id": "E15",
+            "capability": "source_asset_specification",
+            "output_kind": "specification"
+          },
+          {
+            "contribution_id": "contrib_mixed_resources_visual",
+            "engine_id": "E14",
+            "capability": "diagram_specification",
+            "output_kind": "asset"
+          }
+        ],
+        "timing": {
+          "policy": "content_driven",
+          "planned_estimate_us": 3000000
+        },
+        "validation_requirements": [
+          {
+            "category": "concept_coverage",
+            "criterion": "Follow energy from sunlight to the load."
+          }
+        ],
+        "lifecycle": "resolved"
+      }
+    ]
+  },
+  "engine_requests": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mixed_resources_primary",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E15",
+      "capability": "source_asset_specification",
+      "scene_ids": [
+        "scene_mixed_resources"
+      ],
+      "concept_ids": [
+        "con_mixed_resources"
+      ],
+      "payload": {
+        "kind": "references",
+        "source_ids": [
+          "src_primary",
+          "src_resource",
+          "src_image"
+        ],
+        "requirements": [
+          "Use the supplied diagram as a reference without interpreting it automatically."
+        ]
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "specification",
+      "trace_id": "trace_mixed_resources"
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mixed_resources_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "engine_id": "E14",
+      "capability": "diagram_specification",
+      "scene_ids": [
+        "scene_mixed_resources"
+      ],
+      "concept_ids": [
+        "con_mixed_resources"
+      ],
+      "payload": {
+        "kind": "visual",
+        "representation": "diagram",
+        "description": "Compare the supplied panel image with an energy flow diagram."
+      },
+      "constraints": {
+        "max_attempts": 2
+      },
+      "output_kind": "asset",
+      "trace_id": "trace_mixed_resources"
+    }
+  ],
+  "engine_responses": [
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mixed_resources_primary",
+      "engine_id": "E15",
+      "status": "succeeded",
+      "output": {
+        "kind": "specification",
+        "targets": [
+          {
+            "kind": "scene",
+            "id": "scene_mixed_resources"
+          }
+        ]
+      },
+      "asset_ids": [],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "request_id": "req_mixed_resources_visual",
+      "engine_id": "E14",
+      "status": "succeeded",
+      "output": {
+        "kind": "asset",
+        "asset_ids": [
+          "asset_mixed_resources_visual"
+        ]
+      },
+      "asset_ids": [
+        "asset_mixed_resources_visual"
+      ],
+      "execution_metadata": {
+        "synthetic": true
+      }
+    }
+  ],
+  "assets": [
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_mixed_resources_visual",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "scene_id": "scene_mixed_resources",
+      "category": "diagram",
+      "provenance": {
+        "origin": "synthetic"
+      },
+      "producing_engine_id": "E14",
+      "producing_request_id": "req_mixed_resources_visual",
+      "media_format": "json",
+      "content_type": "application/json",
+      "storage_reference": {
+        "scheme": "local_asset",
+        "key": "asset_mixed_resources_visual"
+      }
+    },
+    {
+      "contract_version": "1.0.0",
+      "asset_id": "asset_source_image",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "category": "image",
+      "provenance": {
+        "origin": "user_provided",
+        "sources": [
+          {
+            "source_id": "src_image"
+          }
+        ]
+      },
+      "source_id": "src_image",
+      "media_format": "png",
+      "content_type": "image/png"
+    }
+  ],
+  "timelines": [
+    {
+      "contract_version": "1.0.0",
+      "timeline_id": "timeline_mixed_resources",
+      "scene_plan_id": "plan_mixed_resources",
+      "state": "resolved",
+      "anchors": [
+        {
+          "anchor_id": "anchor_mixed_resources",
+          "position": {
+            "kind": "absolute",
+            "time_us": 0
+          }
+        }
+      ],
+      "scene_bounds": [
+        {
+          "scene_id": "scene_mixed_resources",
+          "start_us": 0,
+          "end_us": 3000000
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "track_mixed_resources_visual",
+          "kind": "visual",
+          "events": [
+            {
+              "event_id": "event_mixed_resources_visual",
+              "scene_id": "scene_mixed_resources",
+              "asset_id": "asset_mixed_resources_visual",
+              "content": {
+                "kind": "visual",
+                "description": "Compare the supplied panel image with an energy flow diagram."
+              },
+              "start": {
+                "kind": "relative",
+                "anchor_id": "anchor_mixed_resources",
+                "offset_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 3000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_mixed_resources_text",
+          "kind": "on_screen_text",
+          "events": [
+            {
+              "event_id": "event_mixed_resources_text",
+              "scene_id": "scene_mixed_resources",
+              "content": {
+                "kind": "on_screen_text",
+                "description": "Objective caption",
+                "text": "Follow energy from sunlight to the load."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        },
+        {
+          "track_id": "track_source",
+          "kind": "visual",
+          "events": [
+            {
+              "event_id": "event_source",
+              "scene_id": "scene_mixed_resources",
+              "asset_id": "asset_source_image",
+              "content": {
+                "kind": "visual",
+                "description": "Place the synthetic source image reference."
+              },
+              "start": {
+                "kind": "absolute",
+                "time_us": 0
+              },
+              "end": {
+                "kind": "absolute",
+                "time_us": 2000000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "validation_requests": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mixed_resources_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mixed_resources"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Follow energy from sunlight to the load."
+        }
+      ],
+      "trace_id": "trace_mixed_resources"
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mixed_resources_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mixed_resources"
+      },
+      "category": "concept_coverage",
+      "criteria": [
+        {
+          "category": "concept_coverage",
+          "criterion": "Follow energy from sunlight to the load."
+        }
+      ],
+      "trace_id": "trace_mixed_resources",
+      "after_correction_id": "corr_mixed_resources"
+    }
+  ],
+  "validation_results": [
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mixed_resources_initial",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mixed_resources"
+      },
+      "category": "concept_coverage",
+      "state": "failed",
+      "issues": [
+        {
+          "issue_id": "issue_mixed_resources",
+          "category": "concept_coverage",
+          "severity": "warning",
+          "description": "Synthetic finding: the objective needs an explicit explanation.",
+          "affected": [
+            {
+              "kind": "scene",
+              "id": "scene_mixed_resources"
+            }
+          ],
+          "recommended_change": "State the learning objective explicitly."
+        }
+      ]
+    },
+    {
+      "contract_version": "1.0.0",
+      "validation_id": "val_mixed_resources_followup",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mixed_resources"
+      },
+      "category": "concept_coverage",
+      "state": "passed",
+      "evidence": [
+        {
+          "description": "Synthetic follow-up evidence for contract testing.",
+          "source": {
+            "source_id": "src_primary",
+            "locator": {
+              "kind": "text_range",
+              "start": 0,
+              "end": 20
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_mixed_resources",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "target": {
+        "kind": "scene",
+        "id": "scene_mixed_resources"
+      },
+      "issue_ids": [
+        "issue_mixed_resources"
+      ],
+      "requested_change": "State the learning objective explicitly.",
+      "attempt": 1,
+      "max_attempts": 2
+    }
+  ],
+  "correction_results": [
+    {
+      "contract_version": "1.0.0",
+      "correction_id": "corr_mixed_resources",
+      "job_id": "550e8400-e29b-41d4-a716-446655440000",
+      "status": "resolved",
+      "affected": [
+        {
+          "kind": "scene",
+          "id": "scene_mixed_resources"
+        }
+      ],
+      "followup_validation_id": "val_mixed_resources_followup"
+    }
+  ]
+}

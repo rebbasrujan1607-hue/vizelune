@@ -1,0 +1,692 @@
+{
+  "$defs": {
+    "Contribution": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "enum": [
+            "concept_specification",
+            "scene_planning",
+            "math_calculation",
+            "code_trace",
+            "simulation_specification",
+            "diagram_specification",
+            "graph_specification",
+            "animation_specification",
+            "narration_specification",
+            "subtitle_specification",
+            "timeline_specification",
+            "validation_report",
+            "correction_specification",
+            "delivery_metadata",
+            "hybrid_input",
+            "source_inventory",
+            "knowledge_index",
+            "knowledge_reasoning",
+            "enrichment_plan",
+            "orchestration_plan",
+            "code_analysis",
+            "mind_map_specification",
+            "source_asset_specification",
+            "screen_content",
+            "composition_specification",
+            "render_manifest"
+          ],
+          "title": "Capability",
+          "type": "string"
+        },
+        "contribution_id": {
+          "maxLength": 80,
+          "pattern": "^contrib_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Contribution Id",
+          "type": "string"
+        },
+        "dependency_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^contrib_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Ids",
+          "type": "array"
+        },
+        "engine_id": {
+          "enum": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20",
+            "E21",
+            "E22",
+            "E23",
+            "E24"
+          ],
+          "title": "Engine Id",
+          "type": "string"
+        },
+        "input_refs": {
+          "items": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              },
+              {
+                "maxLength": 80,
+                "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Input Refs",
+          "type": "array"
+        },
+        "output_kind": {
+          "enum": [
+            "specification",
+            "asset",
+            "report",
+            "decision",
+            "metadata"
+          ],
+          "title": "Output Kind",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contribution_id",
+        "engine_id",
+        "capability",
+        "output_kind"
+      ],
+      "title": "Contribution",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "factual_accuracy",
+            "mathematical_correctness",
+            "programming_correctness",
+            "simulation_correctness",
+            "concept_coverage",
+            "source_consistency",
+            "narration_quality",
+            "subtitle_consistency",
+            "visual_quality",
+            "timing_consistency",
+            "composition_quality"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "criterion": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Criterion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "criterion"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "NarrationRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "content_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Content Requirements",
+          "type": "array"
+        },
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "content_requirements"
+      ],
+      "title": "NarrationRequirement",
+      "type": "object"
+    },
+    "SceneSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "content_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Content Requirements",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "contributions": {
+          "items": {
+            "$ref": "#/$defs/Contribution"
+          },
+          "title": "Contributions",
+          "type": "array"
+        },
+        "dependency_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Ids",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "resolved"
+          ],
+          "title": "Lifecycle",
+          "type": "string"
+        },
+        "narration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NarrationRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objective_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^obj_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Objective Ids",
+          "type": "array"
+        },
+        "order": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order"
+        },
+        "purpose": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "source_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Source Asset Ids",
+          "type": "array"
+        },
+        "strategy_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^str_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Strategy Ids",
+          "type": "array"
+        },
+        "subtitles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SubtitleRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "timing": {
+          "$ref": "#/$defs/SceneTiming"
+        },
+        "validation_requirements": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Validation Requirements",
+          "type": "array"
+        },
+        "visual_requirements": {
+          "items": {
+            "$ref": "#/$defs/VisualRequirement"
+          },
+          "title": "Visual Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "scene_id",
+        "concept_ids",
+        "strategy_ids",
+        "objective_ids",
+        "purpose",
+        "content_requirements",
+        "timing",
+        "validation_requirements",
+        "lifecycle"
+      ],
+      "title": "SceneSpec",
+      "type": "object"
+    },
+    "SceneTiming": {
+      "additionalProperties": false,
+      "properties": {
+        "maximum_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Us"
+        },
+        "measured_duration_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured Duration Us"
+        },
+        "measurement_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measurement Asset Id"
+        },
+        "minimum_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Us"
+        },
+        "planned_estimate_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planned Estimate Us"
+        },
+        "policy": {
+          "const": "content_driven",
+          "default": "content_driven",
+          "title": "Policy",
+          "type": "string"
+        }
+      },
+      "title": "SceneTiming",
+      "type": "object"
+    },
+    "SubtitleRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "match_narration": {
+          "default": true,
+          "title": "Match Narration",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "language"
+      ],
+      "title": "SubtitleRequirement",
+      "type": "object"
+    },
+    "UnresolvedReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "strategy",
+            "scene",
+            "asset",
+            "source",
+            "objective",
+            "request",
+            "issue",
+            "timeline"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "reason"
+      ],
+      "title": "UnresolvedReference",
+      "type": "object"
+    },
+    "VisualRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "diagram",
+            "state_diagram",
+            "graph",
+            "chart",
+            "animation",
+            "source",
+            "text",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Source Asset Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "title": "VisualRequirement",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:scene-plan",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "constraints": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "lifecycle": {
+      "enum": [
+        "draft",
+        "resolved"
+      ],
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "plan_id": {
+      "maxLength": 80,
+      "pattern": "^plan_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneSpec"
+      },
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "unresolved_references": {
+      "items": {
+        "$ref": "#/$defs/UnresolvedReference"
+      },
+      "title": "Unresolved References",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "plan_id",
+    "job_id",
+    "lifecycle",
+    "scenes"
+  ],
+  "title": "ScenePlan",
+  "type": "object"
+}

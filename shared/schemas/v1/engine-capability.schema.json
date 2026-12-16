@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:engine-capability",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_input_types": {
+      "items": {
+        "enum": [
+          "references",
+          "mathematics",
+          "code",
+          "simulation",
+          "visual",
+          "narration",
+          "subtitles",
+          "timeline",
+          "validation",
+          "correction"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Accepted Input Types",
+      "type": "array"
+    },
+    "capability": {
+      "enum": [
+        "concept_specification",
+        "scene_planning",
+        "math_calculation",
+        "code_trace",
+        "simulation_specification",
+        "diagram_specification",
+        "graph_specification",
+        "animation_specification",
+        "narration_specification",
+        "subtitle_specification",
+        "timeline_specification",
+        "validation_report",
+        "correction_specification",
+        "delivery_metadata",
+        "hybrid_input",
+        "source_inventory",
+        "knowledge_index",
+        "knowledge_reasoning",
+        "enrichment_plan",
+        "orchestration_plan",
+        "code_analysis",
+        "mind_map_specification",
+        "source_asset_specification",
+        "screen_content",
+        "composition_specification",
+        "render_manifest"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "engine_id": {
+      "enum": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "title": "Engine Id",
+      "type": "string"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "prerequisites": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Prerequisites",
+      "type": "array"
+    },
+    "produced_output_types": {
+      "items": {
+        "enum": [
+          "specification",
+          "asset",
+          "report",
+          "decision",
+          "metadata"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Produced Output Types",
+      "type": "array"
+    },
+    "resource_requirements": {
+      "items": {
+        "maxLength": 100000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Resource Requirements",
+      "type": "array"
+    },
+    "supported_versions": {
+      "items": {
+        "const": "1.0.0",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Supported Versions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "engine_id",
+    "capability",
+    "description",
+    "accepted_input_types",
+    "produced_output_types",
+    "supported_versions"
+  ],
+  "title": "EngineCapability",
+  "type": "object"
+}

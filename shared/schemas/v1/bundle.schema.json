@@ -1,0 +1,4317 @@
+{
+  "$defs": {
+    "AbsoluteTime": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "absolute",
+          "title": "Kind",
+          "type": "string"
+        },
+        "time_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Time Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "time_us"
+      ],
+      "title": "AbsoluteTime",
+      "type": "object"
+    },
+    "Anchor": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_id": {
+          "maxLength": 80,
+          "pattern": "^anchor_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "absolute": "#/$defs/AbsoluteTime",
+                  "relative": "#/$defs/RelativeTime"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AbsoluteTime"
+                },
+                {
+                  "$ref": "#/$defs/RelativeTime"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        }
+      },
+      "required": [
+        "anchor_id"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "AssetOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "asset",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "asset_ids"
+      ],
+      "title": "AssetOutput",
+      "type": "object"
+    },
+    "AssetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "image",
+            "diagram",
+            "graph",
+            "chart",
+            "animation",
+            "narration_audio",
+            "subtitles",
+            "code_display",
+            "mathematical_visualization",
+            "simulation_output",
+            "structured_trace",
+            "video_segment",
+            "mind_map",
+            "on_screen_text"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "content_type": {
+          "maxLength": 120,
+          "pattern": "^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$",
+          "title": "Content Type",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "dependency_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Asset Ids",
+          "type": "array"
+        },
+        "dimensions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasuredDuration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "media_format": {
+          "pattern": "^[a-z0-9][a-z0-9_+-]{0,31}$",
+          "title": "Media Format",
+          "type": "string"
+        },
+        "producing_engine_id": {
+          "anyOf": [
+            {
+              "enum": [
+                "E01",
+                "E02",
+                "E03",
+                "E04",
+                "E05",
+                "E06",
+                "E07",
+                "E08",
+                "E09",
+                "E10",
+                "E11",
+                "E12",
+                "E13",
+                "E14",
+                "E15",
+                "E16",
+                "E17",
+                "E18",
+                "E19",
+                "E20",
+                "E21",
+                "E22",
+                "E23",
+                "E24"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producing Engine Id"
+        },
+        "producing_request_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producing Request Id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "scene_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scene Id"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "start_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Us"
+        },
+        "storage_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StorageReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "validation_status": {
+          "default": "not_evaluated",
+          "enum": [
+            "not_evaluated",
+            "passed",
+            "failed",
+            "inconclusive",
+            "not_applicable"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "asset_id",
+        "job_id",
+        "category",
+        "provenance",
+        "media_format",
+        "content_type"
+      ],
+      "title": "AssetSpec",
+      "type": "object"
+    },
+    "CodeContent": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lines"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "purpose": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "required": [
+        "language",
+        "purpose"
+      ],
+      "title": "CodeContent",
+      "type": "object"
+    },
+    "CodePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/CodeContent"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/DataTable"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "kind": {
+          "const": "code",
+          "title": "Kind",
+          "type": "string"
+        },
+        "requested_observations": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Requested Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "code"
+      ],
+      "title": "CodePayload",
+      "type": "object"
+    },
+    "Column": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "Column",
+      "type": "object"
+    },
+    "ConceptExample": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "required": [
+        "description",
+        "provenance"
+      ],
+      "title": "ConceptExample",
+      "type": "object"
+    },
+    "ConceptSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_id": {
+          "maxLength": 80,
+          "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Concept Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "definitions": {
+          "items": {
+            "$ref": "#/$defs/Definition"
+          },
+          "title": "Definitions",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Domain"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "examples": {
+          "items": {
+            "$ref": "#/$defs/ConceptExample"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "explanatory_content": {
+          "items": {
+            "$ref": "#/$defs/ContentBlock"
+          },
+          "title": "Explanatory Content",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "importance": {
+          "default": "supporting",
+          "enum": [
+            "core",
+            "supporting",
+            "contextual"
+          ],
+          "title": "Importance",
+          "type": "string"
+        },
+        "learning_objectives": {
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "title": "Learning Objectives",
+          "type": "array"
+        },
+        "mathematics": {
+          "items": {
+            "$ref": "#/$defs/MathContent"
+          },
+          "title": "Mathematics",
+          "type": "array"
+        },
+        "prerequisites": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Prerequisites",
+          "type": "array"
+        },
+        "programming": {
+          "items": {
+            "$ref": "#/$defs/CodeContent"
+          },
+          "title": "Programming",
+          "type": "array"
+        },
+        "related_concepts": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Related Concepts",
+          "type": "array"
+        },
+        "resource_references": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Resource References",
+          "type": "array"
+        },
+        "source_references": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Source References",
+          "type": "array"
+        },
+        "structured_data": {
+          "items": {
+            "$ref": "#/$defs/DataTable"
+          },
+          "title": "Structured Data",
+          "type": "array"
+        },
+        "title": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "concept_id",
+        "title",
+        "description",
+        "coverage"
+      ],
+      "title": "ConceptSpec",
+      "type": "object"
+    },
+    "ContentBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "text": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "provenance"
+      ],
+      "title": "ContentBlock",
+      "type": "object"
+    },
+    "Contribution": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "enum": [
+            "concept_specification",
+            "scene_planning",
+            "math_calculation",
+            "code_trace",
+            "simulation_specification",
+            "diagram_specification",
+            "graph_specification",
+            "animation_specification",
+            "narration_specification",
+            "subtitle_specification",
+            "timeline_specification",
+            "validation_report",
+            "correction_specification",
+            "delivery_metadata",
+            "hybrid_input",
+            "source_inventory",
+            "knowledge_index",
+            "knowledge_reasoning",
+            "enrichment_plan",
+            "orchestration_plan",
+            "code_analysis",
+            "mind_map_specification",
+            "source_asset_specification",
+            "screen_content",
+            "composition_specification",
+            "render_manifest"
+          ],
+          "title": "Capability",
+          "type": "string"
+        },
+        "contribution_id": {
+          "maxLength": 80,
+          "pattern": "^contrib_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Contribution Id",
+          "type": "string"
+        },
+        "dependency_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^contrib_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Ids",
+          "type": "array"
+        },
+        "engine_id": {
+          "enum": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20",
+            "E21",
+            "E22",
+            "E23",
+            "E24"
+          ],
+          "title": "Engine Id",
+          "type": "string"
+        },
+        "input_refs": {
+          "items": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              },
+              {
+                "maxLength": 80,
+                "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Input Refs",
+          "type": "array"
+        },
+        "output_kind": {
+          "enum": [
+            "specification",
+            "asset",
+            "report",
+            "decision",
+            "metadata"
+          ],
+          "title": "Output Kind",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "contribution_id",
+        "engine_id",
+        "capability",
+        "output_kind"
+      ],
+      "title": "Contribution",
+      "type": "object"
+    },
+    "CorrectionPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^issue_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "correction",
+          "title": "Kind",
+          "type": "string"
+        },
+        "requested_change": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Requested Change",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "issue_ids",
+        "requested_change"
+      ],
+      "title": "CorrectionPayload",
+      "type": "object"
+    },
+    "CorrectionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "constraints": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correction_id": {
+          "maxLength": 80,
+          "pattern": "^corr_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "issue_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^issue_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "max_attempts": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "previous_correction_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^corr_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Correction Id"
+        },
+        "requested_change": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Requested Change",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef"
+        }
+      },
+      "required": [
+        "contract_version",
+        "correction_id",
+        "job_id",
+        "target",
+        "issue_ids",
+        "requested_change",
+        "attempt",
+        "max_attempts"
+      ],
+      "title": "CorrectionRequest",
+      "type": "object"
+    },
+    "CorrectionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "minItems": 1,
+          "title": "Affected",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correction_id": {
+          "maxLength": 80,
+          "pattern": "^corr_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Correction Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "followup_validation_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Followup Validation Id"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "replacements": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "Replacements",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "requested",
+            "applied",
+            "rejected",
+            "failed",
+            "unresolved",
+            "resolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "correction_id",
+        "job_id",
+        "status",
+        "affected"
+      ],
+      "title": "CorrectionResult",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum_objectives": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Minimum Objectives",
+          "type": "integer"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "required"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "factual_accuracy",
+            "mathematical_correctness",
+            "programming_correctness",
+            "simulation_correctness",
+            "concept_coverage",
+            "source_consistency",
+            "narration_quality",
+            "subtitle_consistency",
+            "visual_quality",
+            "timing_consistency",
+            "composition_quality"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "criterion": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Criterion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "criterion"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "DataTable": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "dataset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "columns",
+        "rows"
+      ],
+      "title": "DataTable",
+      "type": "object"
+    },
+    "DecisionOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "decision",
+          "title": "Kind",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "rationale"
+      ],
+      "title": "DecisionOutput",
+      "type": "object"
+    },
+    "Definition": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "term": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Term",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "term",
+        "text",
+        "provenance"
+      ],
+      "title": "Definition",
+      "type": "object"
+    },
+    "DetectedIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "minItems": 1,
+          "title": "Affected",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "factual_accuracy",
+            "mathematical_correctness",
+            "programming_correctness",
+            "simulation_correctness",
+            "concept_coverage",
+            "source_consistency",
+            "narration_quality",
+            "subtitle_consistency",
+            "visual_quality",
+            "timing_consistency",
+            "composition_quality"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "issue_id": {
+          "maxLength": 80,
+          "pattern": "^issue_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "recommended_change": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Change"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "category",
+        "severity",
+        "description",
+        "affected"
+      ],
+      "title": "DetectedIssue",
+      "type": "object"
+    },
+    "Dimensions": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Height",
+          "type": "integer"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "Domain": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Domain",
+      "type": "object"
+    },
+    "EngineError": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "Affected",
+          "type": "array"
+        },
+        "category": {
+          "enum": [
+            "invalid_request",
+            "unsupported_capability",
+            "missing_dependency",
+            "execution_failed",
+            "validation_failed"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "category",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "title": "EngineError",
+      "type": "object"
+    },
+    "EngineRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "enum": [
+            "concept_specification",
+            "scene_planning",
+            "math_calculation",
+            "code_trace",
+            "simulation_specification",
+            "diagram_specification",
+            "graph_specification",
+            "animation_specification",
+            "narration_specification",
+            "subtitle_specification",
+            "timeline_specification",
+            "validation_report",
+            "correction_specification",
+            "delivery_metadata",
+            "hybrid_input",
+            "source_inventory",
+            "knowledge_index",
+            "knowledge_reasoning",
+            "enrichment_plan",
+            "orchestration_plan",
+            "code_analysis",
+            "mind_map_specification",
+            "source_asset_specification",
+            "screen_content",
+            "composition_specification",
+            "render_manifest"
+          ],
+          "title": "Capability",
+          "type": "string"
+        },
+        "concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "constraints": {
+          "$ref": "#/$defs/ExecutionConstraints"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "dependency_request_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Request Ids",
+          "type": "array"
+        },
+        "engine_id": {
+          "enum": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20",
+            "E21",
+            "E22",
+            "E23",
+            "E24"
+          ],
+          "title": "Engine Id",
+          "type": "string"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "input_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Input Asset Ids",
+          "type": "array"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "output_kind": {
+          "enum": [
+            "specification",
+            "asset",
+            "report",
+            "decision",
+            "metadata"
+          ],
+          "title": "Output Kind",
+          "type": "string"
+        },
+        "payload": {
+          "discriminator": {
+            "mapping": {
+              "code": "#/$defs/CodePayload",
+              "correction": "#/$defs/CorrectionPayload",
+              "mathematics": "#/$defs/MathPayload",
+              "narration": "#/$defs/NarrationPayload",
+              "references": "#/$defs/ReferencePayload",
+              "simulation": "#/$defs/SimulationPayload",
+              "subtitles": "#/$defs/SubtitlePayload",
+              "timeline": "#/$defs/TimelinePayload",
+              "validation": "#/$defs/ValidationPayload",
+              "visual": "#/$defs/VisualPayload"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReferencePayload"
+            },
+            {
+              "$ref": "#/$defs/MathPayload"
+            },
+            {
+              "$ref": "#/$defs/CodePayload"
+            },
+            {
+              "$ref": "#/$defs/SimulationPayload"
+            },
+            {
+              "$ref": "#/$defs/VisualPayload"
+            },
+            {
+              "$ref": "#/$defs/NarrationPayload"
+            },
+            {
+              "$ref": "#/$defs/SubtitlePayload"
+            },
+            {
+              "$ref": "#/$defs/TimelinePayload"
+            },
+            {
+              "$ref": "#/$defs/ValidationPayload"
+            },
+            {
+              "$ref": "#/$defs/CorrectionPayload"
+            }
+          ],
+          "title": "Payload"
+        },
+        "request_id": {
+          "maxLength": 80,
+          "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Scene Ids",
+          "type": "array"
+        },
+        "trace_id": {
+          "maxLength": 80,
+          "pattern": "^trace_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Trace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "job_id",
+        "engine_id",
+        "capability",
+        "payload",
+        "constraints",
+        "output_kind",
+        "trace_id"
+      ],
+      "title": "EngineRequest",
+      "type": "object"
+    },
+    "EngineResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "engine_id": {
+          "enum": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20",
+            "E21",
+            "E22",
+            "E23",
+            "E24"
+          ],
+          "title": "Engine Id",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "execution_metadata": {
+          "$ref": "#/$defs/ExecutionMetadata"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "asset": "#/$defs/AssetOutput",
+                  "decision": "#/$defs/DecisionOutput",
+                  "metadata": "#/$defs/MetadataOutput",
+                  "report": "#/$defs/ReportOutput",
+                  "specification": "#/$defs/SpecificationOutput"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AssetOutput"
+                },
+                {
+                  "$ref": "#/$defs/SpecificationOutput"
+                },
+                {
+                  "$ref": "#/$defs/ReportOutput"
+                },
+                {
+                  "$ref": "#/$defs/DecisionOutput"
+                },
+                {
+                  "$ref": "#/$defs/MetadataOutput"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output"
+        },
+        "request_id": {
+          "maxLength": 80,
+          "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "succeeded",
+            "invalid_request",
+            "unsupported_capability",
+            "missing_dependency",
+            "execution_failed",
+            "validation_failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "validation_evidence": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Validation Evidence",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "request_id",
+        "engine_id",
+        "status"
+      ],
+      "title": "EngineResponse",
+      "type": "object"
+    },
+    "EventContent": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "visual",
+            "narration",
+            "subtitle",
+            "animation",
+            "simulation",
+            "code_highlight",
+            "on_screen_text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "title": "EventContent",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExecutionConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "resource_notes": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Resource Notes",
+          "type": "array"
+        },
+        "timeout_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Us"
+        }
+      },
+      "title": "ExecutionConstraints",
+      "type": "object"
+    },
+    "ExecutionMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "elapsed_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elapsed Us"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "title": "ExecutionMetadata",
+      "type": "object"
+    },
+    "ExplanationStrategy": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "engine_requirements": {
+          "items": {
+            "enum": [
+              "concept_specification",
+              "scene_planning",
+              "math_calculation",
+              "code_trace",
+              "simulation_specification",
+              "diagram_specification",
+              "graph_specification",
+              "animation_specification",
+              "narration_specification",
+              "subtitle_specification",
+              "timeline_specification",
+              "validation_report",
+              "correction_specification",
+              "delivery_metadata",
+              "hybrid_input",
+              "source_inventory",
+              "knowledge_index",
+              "knowledge_reasoning",
+              "enrichment_plan",
+              "orchestration_plan",
+              "code_analysis",
+              "mind_map_specification",
+              "source_asset_specification",
+              "screen_content",
+              "composition_specification",
+              "render_manifest"
+            ],
+            "type": "string"
+          },
+          "title": "Engine Requirements",
+          "type": "array"
+        },
+        "explanation_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Explanation Requirements",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "fallback_strategy_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^str_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Fallback Strategy Ids",
+          "type": "array"
+        },
+        "instruction_references": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Instruction References",
+          "type": "array"
+        },
+        "learning_objectives": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^obj_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Learning Objectives",
+          "type": "array"
+        },
+        "methods": {
+          "items": {
+            "enum": [
+              "text",
+              "code_first",
+              "code_walkthrough",
+              "execution_trace",
+              "functional_simulation",
+              "mathematical_reasoning",
+              "animation",
+              "diagram",
+              "flowchart",
+              "mind_map",
+              "graph",
+              "comparison_table",
+              "source_illustration"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Methods",
+          "type": "array"
+        },
+        "prerequisite_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Prerequisite Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "sequence": {
+          "items": {
+            "$ref": "#/$defs/TeachingStep"
+          },
+          "minItems": 1,
+          "title": "Sequence",
+          "type": "array"
+        },
+        "strategy_id": {
+          "maxLength": 80,
+          "pattern": "^str_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Strategy Id",
+          "type": "string"
+        },
+        "visualization_requirements": {
+          "items": {
+            "enum": [
+              "concept_specification",
+              "scene_planning",
+              "math_calculation",
+              "code_trace",
+              "simulation_specification",
+              "diagram_specification",
+              "graph_specification",
+              "animation_specification",
+              "narration_specification",
+              "subtitle_specification",
+              "timeline_specification",
+              "validation_report",
+              "correction_specification",
+              "delivery_metadata",
+              "hybrid_input",
+              "source_inventory",
+              "knowledge_index",
+              "knowledge_reasoning",
+              "enrichment_plan",
+              "orchestration_plan",
+              "code_analysis",
+              "mind_map_specification",
+              "source_asset_specification",
+              "screen_content",
+              "composition_specification",
+              "render_manifest"
+            ],
+            "type": "string"
+          },
+          "title": "Visualization Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "strategy_id",
+        "concept_ids",
+        "learning_objectives",
+        "methods",
+        "rationale",
+        "explanation_requirements",
+        "sequence",
+        "coverage"
+      ],
+      "title": "ExplanationStrategy",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "ImageLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "image",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "asset_id"
+      ],
+      "title": "ImageLocation",
+      "type": "object"
+    },
+    "Lines": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "lines",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 1,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "Lines",
+      "type": "object"
+    },
+    "MathContent": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "expression_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Expression Id",
+          "type": "string"
+        },
+        "notation": {
+          "enum": [
+            "latex",
+            "text"
+          ],
+          "title": "Notation",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symbols": {
+          "additionalProperties": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Symbols",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expression_id",
+        "notation",
+        "expression"
+      ],
+      "title": "MathContent",
+      "type": "object"
+    },
+    "MathPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "expressions": {
+          "items": {
+            "$ref": "#/$defs/MathContent"
+          },
+          "minItems": 1,
+          "title": "Expressions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "mathematics",
+          "title": "Kind",
+          "type": "string"
+        },
+        "requested_operations": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Requested Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "expressions",
+        "requested_operations"
+      ],
+      "title": "MathPayload",
+      "type": "object"
+    },
+    "MeasuredDuration": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Duration Us",
+          "type": "integer"
+        },
+        "evidence_asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Evidence Asset Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "duration_us",
+        "evidence_asset_id"
+      ],
+      "title": "MeasuredDuration",
+      "type": "object"
+    },
+    "MetadataOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "metadata",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "label"
+      ],
+      "title": "MetadataOutput",
+      "type": "object"
+    },
+    "NarrationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "kind": {
+          "const": "narration",
+          "title": "Kind",
+          "type": "string"
+        },
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "language",
+        "content"
+      ],
+      "title": "NarrationPayload",
+      "type": "object"
+    },
+    "NarrationRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "content_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Content Requirements",
+          "type": "array"
+        },
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "content_requirements"
+      ],
+      "title": "NarrationRequirement",
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "objective_id": {
+          "maxLength": 80,
+          "pattern": "^obj_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "target_concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Target Concept Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objective_id",
+        "description"
+      ],
+      "title": "Objective",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "page",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "derived_from": {
+          "items": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              },
+              {
+                "maxLength": 80,
+                "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Derived From",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "user_provided",
+            "derived",
+            "external",
+            "generated",
+            "synthetic"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "unverified",
+            "verified"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ReferencePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "references",
+          "title": "Kind",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ReferencePayload",
+      "type": "object"
+    },
+    "RelativeTime": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_id": {
+          "maxLength": 80,
+          "pattern": "^anchor_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "relative",
+          "title": "Kind",
+          "type": "string"
+        },
+        "offset_us": {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "title": "Offset Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "anchor_id",
+        "offset_us"
+      ],
+      "title": "RelativeTime",
+      "type": "object"
+    },
+    "ReportOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^issue_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "report",
+          "title": "Kind",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "validation_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Validation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "summary"
+      ],
+      "title": "ReportOutput",
+      "type": "object"
+    },
+    "SceneBound": {
+      "additionalProperties": false,
+      "properties": {
+        "end_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "End Us",
+          "type": "integer"
+        },
+        "scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "start_us": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start Us",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scene_id",
+        "start_us",
+        "end_us"
+      ],
+      "title": "SceneBound",
+      "type": "object"
+    },
+    "ScenePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "constraints": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "lifecycle": {
+          "enum": [
+            "draft",
+            "resolved"
+          ],
+          "title": "Lifecycle",
+          "type": "string"
+        },
+        "plan_id": {
+          "maxLength": 80,
+          "pattern": "^plan_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "scenes": {
+          "items": {
+            "$ref": "#/$defs/SceneSpec"
+          },
+          "minItems": 1,
+          "title": "Scenes",
+          "type": "array"
+        },
+        "unresolved_references": {
+          "items": {
+            "$ref": "#/$defs/UnresolvedReference"
+          },
+          "title": "Unresolved References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "plan_id",
+        "job_id",
+        "lifecycle",
+        "scenes"
+      ],
+      "title": "ScenePlan",
+      "type": "object"
+    },
+    "SceneSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "content_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Content Requirements",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "contributions": {
+          "items": {
+            "$ref": "#/$defs/Contribution"
+          },
+          "title": "Contributions",
+          "type": "array"
+        },
+        "dependency_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Ids",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "resolved"
+          ],
+          "title": "Lifecycle",
+          "type": "string"
+        },
+        "narration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NarrationRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objective_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^obj_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Objective Ids",
+          "type": "array"
+        },
+        "order": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order"
+        },
+        "purpose": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "source_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Source Asset Ids",
+          "type": "array"
+        },
+        "strategy_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^str_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Strategy Ids",
+          "type": "array"
+        },
+        "subtitles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SubtitleRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "timing": {
+          "$ref": "#/$defs/SceneTiming"
+        },
+        "validation_requirements": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Validation Requirements",
+          "type": "array"
+        },
+        "visual_requirements": {
+          "items": {
+            "$ref": "#/$defs/VisualRequirement"
+          },
+          "title": "Visual Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "scene_id",
+        "concept_ids",
+        "strategy_ids",
+        "objective_ids",
+        "purpose",
+        "content_requirements",
+        "timing",
+        "validation_requirements",
+        "lifecycle"
+      ],
+      "title": "SceneSpec",
+      "type": "object"
+    },
+    "SceneTiming": {
+      "additionalProperties": false,
+      "properties": {
+        "maximum_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Us"
+        },
+        "measured_duration_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured Duration Us"
+        },
+        "measurement_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measurement Asset Id"
+        },
+        "minimum_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum Us"
+        },
+        "planned_estimate_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planned Estimate Us"
+        },
+        "policy": {
+          "const": "content_driven",
+          "default": "content_driven",
+          "title": "Policy",
+          "type": "string"
+        }
+      },
+      "title": "SceneTiming",
+      "type": "object"
+    },
+    "SimulationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "simulation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "signals": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "States",
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/StateTransition"
+          },
+          "title": "Transitions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "states"
+      ],
+      "title": "SimulationPayload",
+      "type": "object"
+    },
+    "Slide": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "slide",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Slide",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "attachment_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attachment Id"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "primary",
+            "document",
+            "image",
+            "code",
+            "enrichment",
+            "instructions"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 80,
+          "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "kind",
+        "label",
+        "job_id"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "image": "#/$defs/ImageLocation",
+                  "lines": "#/$defs/Lines",
+                  "page": "#/$defs/Page",
+                  "slide": "#/$defs/Slide",
+                  "text_range": "#/$defs/TextRange"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/TextRange"
+                },
+                {
+                  "$ref": "#/$defs/Page"
+                },
+                {
+                  "$ref": "#/$defs/Slide"
+                },
+                {
+                  "$ref": "#/$defs/Lines"
+                },
+                {
+                  "$ref": "#/$defs/ImageLocation"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "source_id": {
+          "maxLength": 80,
+          "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "SpecificationOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "specification",
+          "title": "Kind",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "targets"
+      ],
+      "title": "SpecificationOutput",
+      "type": "object"
+    },
+    "StateTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Condition",
+          "type": "string"
+        },
+        "from_state": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "From State",
+          "type": "string"
+        },
+        "to_state": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "To State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_state",
+        "to_state",
+        "condition"
+      ],
+      "title": "StateTransition",
+      "type": "object"
+    },
+    "StorageReference": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "scheme": {
+          "const": "local_asset",
+          "default": "local_asset",
+          "title": "Scheme",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "StorageReference",
+      "type": "object"
+    },
+    "SubtitlePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "subtitles",
+          "title": "Kind",
+          "type": "string"
+        },
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "narration_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narration Asset Id"
+        },
+        "text": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "language",
+        "text"
+      ],
+      "title": "SubtitlePayload",
+      "type": "object"
+    },
+    "SubtitleRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "match_narration": {
+          "default": true,
+          "title": "Match Narration",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "language"
+      ],
+      "title": "SubtitleRequirement",
+      "type": "object"
+    },
+    "TargetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "strategy",
+            "scene",
+            "asset",
+            "timeline",
+            "engine_output",
+            "issue"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "TargetRef",
+      "type": "object"
+    },
+    "TeachingStep": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Concept Ids",
+          "type": "array"
+        },
+        "content_requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Content Requirements",
+          "type": "array"
+        },
+        "methods": {
+          "items": {
+            "enum": [
+              "text",
+              "code_first",
+              "code_walkthrough",
+              "execution_trace",
+              "functional_simulation",
+              "mathematical_reasoning",
+              "animation",
+              "diagram",
+              "flowchart",
+              "mind_map",
+              "graph",
+              "comparison_table",
+              "source_illustration"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Methods",
+          "type": "array"
+        },
+        "prerequisite_step_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^step_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Prerequisite Step Ids",
+          "type": "array"
+        },
+        "purpose": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "step_id": {
+          "maxLength": 80,
+          "pattern": "^step_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Step Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id",
+        "purpose",
+        "concept_ids",
+        "methods"
+      ],
+      "title": "TeachingStep",
+      "type": "object"
+    },
+    "TextRange": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "text_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "TextRange",
+      "type": "object"
+    },
+    "TimelineEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "content": {
+          "$ref": "#/$defs/EventContent"
+        },
+        "dependency_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^event_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Dependency Ids",
+          "type": "array"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "absolute": "#/$defs/AbsoluteTime",
+                  "relative": "#/$defs/RelativeTime"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AbsoluteTime"
+                },
+                {
+                  "$ref": "#/$defs/RelativeTime"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "event_id": {
+          "maxLength": 80,
+          "pattern": "^event_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "absolute": "#/$defs/AbsoluteTime",
+                  "relative": "#/$defs/RelativeTime"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/AbsoluteTime"
+                },
+                {
+                  "$ref": "#/$defs/RelativeTime"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "event_id",
+        "scene_id",
+        "content"
+      ],
+      "title": "TimelineEvent",
+      "type": "object"
+    },
+    "TimelinePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "timeline",
+          "title": "Kind",
+          "type": "string"
+        },
+        "timeline_id": {
+          "maxLength": 80,
+          "pattern": "^timeline_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Timeline Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "timeline_id"
+      ],
+      "title": "TimelinePayload",
+      "type": "object"
+    },
+    "TimelineSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "items": {
+            "$ref": "#/$defs/Anchor"
+          },
+          "title": "Anchors",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "measurement_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Measurement Asset Ids",
+          "type": "array"
+        },
+        "scene_bounds": {
+          "items": {
+            "$ref": "#/$defs/SceneBound"
+          },
+          "title": "Scene Bounds",
+          "type": "array"
+        },
+        "scene_plan_id": {
+          "maxLength": 80,
+          "pattern": "^plan_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Scene Plan Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "planned",
+            "resolved",
+            "measured"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "timeline_id": {
+          "maxLength": 80,
+          "pattern": "^timeline_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Timeline Id",
+          "type": "string"
+        },
+        "tracks": {
+          "items": {
+            "$ref": "#/$defs/Track"
+          },
+          "title": "Tracks",
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/Transition"
+          },
+          "title": "Transitions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "timeline_id",
+        "scene_plan_id",
+        "state"
+      ],
+      "title": "TimelineSpec",
+      "type": "object"
+    },
+    "Track": {
+      "additionalProperties": false,
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/$defs/TimelineEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "visual",
+            "narration",
+            "subtitle",
+            "animation",
+            "simulation",
+            "code_highlight",
+            "on_screen_text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "track_id": {
+          "maxLength": 80,
+          "pattern": "^track_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Track Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "track_id",
+        "kind"
+      ],
+      "title": "Track",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Us"
+        },
+        "from_scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "From Scene Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "cut",
+            "fade",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "to_scene_id": {
+          "maxLength": 80,
+          "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "To Scene Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_scene_id",
+        "to_scene_id",
+        "kind"
+      ],
+      "title": "Transition",
+      "type": "object"
+    },
+    "UnresolvedReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "strategy",
+            "scene",
+            "asset",
+            "source",
+            "objective",
+            "request",
+            "issue",
+            "timeline"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "reason"
+      ],
+      "title": "UnresolvedReference",
+      "type": "object"
+    },
+    "ValidationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "kind": {
+          "const": "validation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "criteria"
+      ],
+      "title": "ValidationPayload",
+      "type": "object"
+    },
+    "ValidationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "after_correction_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^corr_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Correction Id"
+        },
+        "category": {
+          "enum": [
+            "factual_accuracy",
+            "mathematical_correctness",
+            "programming_correctness",
+            "simulation_correctness",
+            "concept_coverage",
+            "source_consistency",
+            "narration_quality",
+            "subtitle_consistency",
+            "visual_quality",
+            "timing_consistency",
+            "composition_quality"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "constraints": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "supporting_evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Supporting Evidence",
+          "type": "array"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef"
+        },
+        "trace_id": {
+          "maxLength": 80,
+          "pattern": "^trace_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "validation_id": {
+          "maxLength": 80,
+          "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Validation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "validation_id",
+        "job_id",
+        "target",
+        "category",
+        "criteria",
+        "trace_id"
+      ],
+      "title": "ValidationRequest",
+      "type": "object"
+    },
+    "ValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "factual_accuracy",
+            "mathematical_correctness",
+            "programming_correctness",
+            "simulation_correctness",
+            "concept_coverage",
+            "source_consistency",
+            "narration_quality",
+            "subtitle_consistency",
+            "visual_quality",
+            "timing_consistency",
+            "composition_quality"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "contract_version": {
+          "const": "1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "extensions": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+              "$ref": "#/$defs/Extension"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 100
+          },
+          "title": "Extensions",
+          "type": "object"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/DetectedIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "state": {
+          "enum": [
+            "not_evaluated",
+            "passed",
+            "failed",
+            "inconclusive",
+            "not_applicable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef"
+        },
+        "validation_id": {
+          "maxLength": 80,
+          "pattern": "^val_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Validation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "validation_id",
+        "job_id",
+        "target",
+        "category",
+        "state"
+      ],
+      "title": "ValidationResult",
+      "type": "object"
+    },
+    "VisualPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/$defs/DataTable"
+          },
+          "title": "Data",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "const": "visual",
+          "title": "Kind",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "diagram",
+            "graph",
+            "chart",
+            "animation",
+            "mind_map",
+            "screen_content"
+          ],
+          "title": "Representation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "representation",
+        "description"
+      ],
+      "title": "VisualPayload",
+      "type": "object"
+    },
+    "VisualRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "diagram",
+            "state_diagram",
+            "graph",
+            "chart",
+            "animation",
+            "source",
+            "text",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_asset_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Source Asset Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "title": "VisualRequirement",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:bundle",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetSpec"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "bundle_id": {
+      "maxLength": 80,
+      "pattern": "^bundle_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "concepts": {
+      "items": {
+        "$ref": "#/$defs/ConceptSpec"
+      },
+      "title": "Concepts",
+      "type": "array"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correction_results": {
+      "items": {
+        "$ref": "#/$defs/CorrectionResult"
+      },
+      "title": "Correction Results",
+      "type": "array"
+    },
+    "corrections": {
+      "items": {
+        "$ref": "#/$defs/CorrectionRequest"
+      },
+      "title": "Corrections",
+      "type": "array"
+    },
+    "engine_requests": {
+      "items": {
+        "$ref": "#/$defs/EngineRequest"
+      },
+      "title": "Engine Requests",
+      "type": "array"
+    },
+    "engine_responses": {
+      "items": {
+        "$ref": "#/$defs/EngineResponse"
+      },
+      "title": "Engine Responses",
+      "type": "array"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "lifecycle": {
+      "enum": [
+        "draft",
+        "resolved"
+      ],
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "scene_plan": {
+      "$ref": "#/$defs/ScenePlan"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "strategies": {
+      "items": {
+        "$ref": "#/$defs/ExplanationStrategy"
+      },
+      "title": "Strategies",
+      "type": "array"
+    },
+    "timelines": {
+      "items": {
+        "$ref": "#/$defs/TimelineSpec"
+      },
+      "title": "Timelines",
+      "type": "array"
+    },
+    "unresolved_references": {
+      "items": {
+        "$ref": "#/$defs/UnresolvedReference"
+      },
+      "title": "Unresolved References",
+      "type": "array"
+    },
+    "validation_requests": {
+      "items": {
+        "$ref": "#/$defs/ValidationRequest"
+      },
+      "title": "Validation Requests",
+      "type": "array"
+    },
+    "validation_results": {
+      "items": {
+        "$ref": "#/$defs/ValidationResult"
+      },
+      "title": "Validation Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "bundle_id",
+    "job_id",
+    "lifecycle",
+    "scene_plan"
+  ],
+  "title": "ContractBundle",
+  "type": "object"
+}

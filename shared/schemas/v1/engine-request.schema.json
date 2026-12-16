@@ -1,0 +1,1164 @@
+{
+  "$defs": {
+    "CodeContent": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lines"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "purpose": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        }
+      },
+      "required": [
+        "language",
+        "purpose"
+      ],
+      "title": "CodeContent",
+      "type": "object"
+    },
+    "CodePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/CodeContent"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/DataTable"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "kind": {
+          "const": "code",
+          "title": "Kind",
+          "type": "string"
+        },
+        "requested_observations": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Requested Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "code"
+      ],
+      "title": "CodePayload",
+      "type": "object"
+    },
+    "Column": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "Column",
+      "type": "object"
+    },
+    "CorrectionPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "issue_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^issue_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "kind": {
+          "const": "correction",
+          "title": "Kind",
+          "type": "string"
+        },
+        "requested_change": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Requested Change",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "issue_ids",
+        "requested_change"
+      ],
+      "title": "CorrectionPayload",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "factual_accuracy",
+            "mathematical_correctness",
+            "programming_correctness",
+            "simulation_correctness",
+            "concept_coverage",
+            "source_consistency",
+            "narration_quality",
+            "subtitle_consistency",
+            "visual_quality",
+            "timing_consistency",
+            "composition_quality"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "criterion": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Criterion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "criterion"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "DataTable": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "dataset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "columns",
+        "rows"
+      ],
+      "title": "DataTable",
+      "type": "object"
+    },
+    "ExecutionConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "resource_notes": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Resource Notes",
+          "type": "array"
+        },
+        "timeout_us": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Us"
+        }
+      },
+      "title": "ExecutionConstraints",
+      "type": "object"
+    },
+    "Extension": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,63}$": {
+              "anyOf": [
+                {
+                  "maxLength": 1024,
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "maxLength": 1024,
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "maxItems": 32,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "values"
+      ],
+      "title": "Extension",
+      "type": "object"
+    },
+    "ImageLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "maxLength": 80,
+          "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "image",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "asset_id"
+      ],
+      "title": "ImageLocation",
+      "type": "object"
+    },
+    "Lines": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "lines",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 1,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "Lines",
+      "type": "object"
+    },
+    "MathContent": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "expression_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Expression Id",
+          "type": "string"
+        },
+        "notation": {
+          "enum": [
+            "latex",
+            "text"
+          ],
+          "title": "Notation",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "symbols": {
+          "additionalProperties": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Symbols",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expression_id",
+        "notation",
+        "expression"
+      ],
+      "title": "MathContent",
+      "type": "object"
+    },
+    "MathPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "expressions": {
+          "items": {
+            "$ref": "#/$defs/MathContent"
+          },
+          "minItems": 1,
+          "title": "Expressions",
+          "type": "array"
+        },
+        "kind": {
+          "const": "mathematics",
+          "title": "Kind",
+          "type": "string"
+        },
+        "requested_operations": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Requested Operations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "expressions",
+        "requested_operations"
+      ],
+      "title": "MathPayload",
+      "type": "object"
+    },
+    "NarrationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "kind": {
+          "const": "narration",
+          "title": "Kind",
+          "type": "string"
+        },
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "language",
+        "content"
+      ],
+      "title": "NarrationPayload",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "page",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "ReferencePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "references",
+          "title": "Kind",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/TargetRef"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "maxLength": 80,
+            "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ReferencePayload",
+      "type": "object"
+    },
+    "SimulationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "simulation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "signals": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "States",
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/StateTransition"
+          },
+          "title": "Transitions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "states"
+      ],
+      "title": "SimulationPayload",
+      "type": "object"
+    },
+    "Slide": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "slide",
+          "title": "Kind",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "number"
+      ],
+      "title": "Slide",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "image": "#/$defs/ImageLocation",
+                  "lines": "#/$defs/Lines",
+                  "page": "#/$defs/Page",
+                  "slide": "#/$defs/Slide",
+                  "text_range": "#/$defs/TextRange"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/TextRange"
+                },
+                {
+                  "$ref": "#/$defs/Page"
+                },
+                {
+                  "$ref": "#/$defs/Slide"
+                },
+                {
+                  "$ref": "#/$defs/Lines"
+                },
+                {
+                  "$ref": "#/$defs/ImageLocation"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "source_id": {
+          "maxLength": 80,
+          "pattern": "^src_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "StateTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Condition",
+          "type": "string"
+        },
+        "from_state": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "From State",
+          "type": "string"
+        },
+        "to_state": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "To State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_state",
+        "to_state",
+        "condition"
+      ],
+      "title": "StateTransition",
+      "type": "object"
+    },
+    "SubtitlePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "subtitles",
+          "title": "Kind",
+          "type": "string"
+        },
+        "language": {
+          "maxLength": 35,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "narration_asset_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Narration Asset Id"
+        },
+        "text": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "language",
+        "text"
+      ],
+      "title": "SubtitlePayload",
+      "type": "object"
+    },
+    "TargetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "strategy",
+            "scene",
+            "asset",
+            "timeline",
+            "engine_output",
+            "issue"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "TargetRef",
+      "type": "object"
+    },
+    "TextRange": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "text_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "TextRange",
+      "type": "object"
+    },
+    "TimelinePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "timeline",
+          "title": "Kind",
+          "type": "string"
+        },
+        "timeline_id": {
+          "maxLength": 80,
+          "pattern": "^timeline_[a-z0-9][a-z0-9_]{0,63}$",
+          "title": "Timeline Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "timeline_id"
+      ],
+      "title": "TimelinePayload",
+      "type": "object"
+    },
+    "ValidationPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "kind": {
+          "const": "validation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "criteria"
+      ],
+      "title": "ValidationPayload",
+      "type": "object"
+    },
+    "VisualPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "items": {
+            "$ref": "#/$defs/DataTable"
+          },
+          "title": "Data",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "const": "visual",
+          "title": "Kind",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "diagram",
+            "graph",
+            "chart",
+            "animation",
+            "mind_map",
+            "screen_content"
+          ],
+          "title": "Representation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "representation",
+        "description"
+      ],
+      "title": "VisualPayload",
+      "type": "object"
+    }
+  },
+  "$id": "urn:vizelune:contracts:1.0.0:engine-request",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "capability": {
+      "enum": [
+        "concept_specification",
+        "scene_planning",
+        "math_calculation",
+        "code_trace",
+        "simulation_specification",
+        "diagram_specification",
+        "graph_specification",
+        "animation_specification",
+        "narration_specification",
+        "subtitle_specification",
+        "timeline_specification",
+        "validation_report",
+        "correction_specification",
+        "delivery_metadata",
+        "hybrid_input",
+        "source_inventory",
+        "knowledge_index",
+        "knowledge_reasoning",
+        "enrichment_plan",
+        "orchestration_plan",
+        "code_analysis",
+        "mind_map_specification",
+        "source_asset_specification",
+        "screen_content",
+        "composition_specification",
+        "render_manifest"
+      ],
+      "title": "Capability",
+      "type": "string"
+    },
+    "concept_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^con_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Concept Ids",
+      "type": "array"
+    },
+    "constraints": {
+      "$ref": "#/$defs/ExecutionConstraints"
+    },
+    "contract_version": {
+      "const": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "dependency_request_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Dependency Request Ids",
+      "type": "array"
+    },
+    "engine_id": {
+      "enum": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24"
+      ],
+      "title": "Engine Id",
+      "type": "string"
+    },
+    "extensions": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9]*)+$": {
+          "$ref": "#/$defs/Extension"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "input_asset_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^asset_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Input Asset Ids",
+      "type": "array"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "output_kind": {
+      "enum": [
+        "specification",
+        "asset",
+        "report",
+        "decision",
+        "metadata"
+      ],
+      "title": "Output Kind",
+      "type": "string"
+    },
+    "payload": {
+      "discriminator": {
+        "mapping": {
+          "code": "#/$defs/CodePayload",
+          "correction": "#/$defs/CorrectionPayload",
+          "mathematics": "#/$defs/MathPayload",
+          "narration": "#/$defs/NarrationPayload",
+          "references": "#/$defs/ReferencePayload",
+          "simulation": "#/$defs/SimulationPayload",
+          "subtitles": "#/$defs/SubtitlePayload",
+          "timeline": "#/$defs/TimelinePayload",
+          "validation": "#/$defs/ValidationPayload",
+          "visual": "#/$defs/VisualPayload"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ReferencePayload"
+        },
+        {
+          "$ref": "#/$defs/MathPayload"
+        },
+        {
+          "$ref": "#/$defs/CodePayload"
+        },
+        {
+          "$ref": "#/$defs/SimulationPayload"
+        },
+        {
+          "$ref": "#/$defs/VisualPayload"
+        },
+        {
+          "$ref": "#/$defs/NarrationPayload"
+        },
+        {
+          "$ref": "#/$defs/SubtitlePayload"
+        },
+        {
+          "$ref": "#/$defs/TimelinePayload"
+        },
+        {
+          "$ref": "#/$defs/ValidationPayload"
+        },
+        {
+          "$ref": "#/$defs/CorrectionPayload"
+        }
+      ],
+      "title": "Payload"
+    },
+    "request_id": {
+      "maxLength": 80,
+      "pattern": "^req_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "scene_ids": {
+      "items": {
+        "maxLength": 80,
+        "pattern": "^scene_[a-z0-9][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "title": "Scene Ids",
+      "type": "array"
+    },
+    "trace_id": {
+      "maxLength": 80,
+      "pattern": "^trace_[a-z0-9][a-z0-9_]{0,63}$",
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "request_id",
+    "job_id",
+    "engine_id",
+    "capability",
+    "payload",
+    "constraints",
+    "output_kind",
+    "trace_id"
+  ],
+  "title": "EngineRequest",
+  "type": "object"
+}
