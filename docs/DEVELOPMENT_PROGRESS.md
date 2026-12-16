@@ -9,7 +9,8 @@
 - Approved UI reference — locked at `docs/design/vizelune_explanation_video_workspace.png`.
 - Approved input restrictions and file extension allowlist — locked in `shared/input_limits.json`.
 - Phase 3 — completed and approved for closure.
-- Phase 4 — awaiting separate developer authorization.
+- Phase 4 — completed and approved for closure at experimental maturity; 17 experiments executed, 15 verified and 2 partially verified. See [verification](engines/verification.md).
+- Phase 5 — not authorized.
 - Paid API expenditure — zero; no external AI services or API keys were used.
 
 This project is approved for local development, not described as production-ready.
@@ -122,7 +123,7 @@ npm run build
 
 ## Approval and next phase
 
-Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 requires separate authorization. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
+Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 — Individual Engine Development and Experimentation — is closed with developer approval at experimental maturity. Phase 5 awaits separate developer authorization. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
 
 ## Development process for future phases
 

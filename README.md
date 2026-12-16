@@ -2,11 +2,11 @@
 
 **See. Understand. Beyond.**
 
-Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory pasted structured explanation into a visual explanation video. The Phase 2 foundation provides the approved workspace, local request acceptance, safe attachment storage, and persisted job status. Video generation and document processing are not implemented.
+Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory pasted structured explanation into a visual explanation video. The Phase 2 foundation provides the approved workspace, local request acceptance, safe attachment storage, and persisted job status. Phase 4 adds independently callable local experiments; the public API does not process documents or generate videos.
 
 ## Current phase
 
-**Phase 3 — completed and approved.** Phase 1 is complete and Phase 2 is approved for local development. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 4 requires separate authorization.
+**Phase 4 — completed and approved for experimental closure.** Phases 1–3 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 5 awaits separate authorization.
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
@@ -104,8 +104,8 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 
 ## Current limitations
 
-- Jobs are accepted and persisted with status `accepted`; no worker, generation progress, or video rendering exists.
-- Documents are not parsed, extracted, indexed, or interpreted.
+- Public jobs are accepted and persisted with status `accepted`; the API has no generation worker, progress reporting or rendering integration.
+- The public job API stores documents without parsing, extraction, indexing, or interpretation. Phase 4 experiments can process explicitly registered local fixtures independently.
 - Storage is local to this checkout and has no authentication or multi-user access controls. Keep the development server local.
 - Local request-size limits are enforced while the ASGI server receives the body; the frontend also enforces the same approved input restrictions.
 - `docs/API_CHECKPOINT.md` remains the required approval gate before any future paid API integration.
@@ -116,6 +116,10 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 1: completed.
 - Phase 2: completed and approved for local development; Checkpoints A–E approved.
 - Phase 3: completed and approved; seven specification families, 14 schemas and five synthetic examples verified.
-- Phase 4: awaiting separate developer authorization.
+- Phase 4: completed and approved at experimental maturity; see [engine experiments](docs/engines/README.md) and [verification](docs/engines/verification.md).
+
+## Phase 4 experiments
+
+The optional experiments use the Phase 3 contracts and remain separate from the application API. Setup, commands, capability limits and licensing are in [the experiment guide](docs/engines/README.md). Generated assets and models stay under ignored local storage.
 
 Future phases follow architecture approval, continuous implementation and comprehensive verification, then final review and closure.

@@ -1,0 +1,15 @@
+{
+  "name": "vizelune-engine-experiments",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@viz-js/viz": "3.32.0",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "remotion": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "shiki": "4.6.1",
+    "katex": "0.19.1"
+  }
+}

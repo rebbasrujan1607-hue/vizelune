@@ -70,6 +70,14 @@ The seven specification families are local, versioned Pydantic models under `bac
 
 Engine capability bindings describe permitted message types for the existing E01–E24 identities. They do not discover, select, schedule or execute engines. The Universal Scene Specification can describe multiple contributions. No Phase 3 contract is attached to the Phase 2 job API or database.
 
+## Phase 4 experimental engines
+
+Phase 4 is completed and approved at experimental maturity. Its verification and limitations are recorded in [the closure report](engines/verification.md). Phase 5 requires separate authorization.
+
+The local experiments in `backend/app/engines/` implement selected E02–E23 capabilities using the existing 1.0.0 interchange models. They are explicitly invoked by developer code. Supplementary inputs carry manually specified details that the broad Phase 3 payloads do not yet express. No runtime registry, router, scheduler or public API integration has been added. The E01–E24 registry and V3.3 architecture remain unchanged.
+
+The [experiment guide](engines/README.md) records supported capabilities, boundaries and timing rules. Experimental local rendering does not activate video generation for accepted jobs.
+
 ## Model routing
 
 Tier 0 (default): own algorithms and specialist tools. Tier 1: optional free models. Tier 2: economical paid language model. Tier 3: advanced paid reasoning model. Tier 4: reserved premium escalation. Tiers are alternatives, not mandatory stages. Initial paid candidates are Tiers 2 and 3 only, subject to approval and verification. All paid calls disabled in this starter (no provider integration exists).
