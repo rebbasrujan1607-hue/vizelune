@@ -26,6 +26,16 @@ storage/
 *.sqlite
 *.sqlite3
 *.sqlite-*
+*.sqlite3-*
+# Downloaded model weights and generated media
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.ckpt
+*.mp4
+*.wav
+*.webm
 *.part
 *.tmp
 generated_media/

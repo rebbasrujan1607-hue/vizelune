@@ -72,11 +72,15 @@ Engine capability bindings describe permitted message types for the existing E01
 
 ## Phase 4 experimental engines
 
-Phase 4 is completed and approved at experimental maturity. Its verification and limitations are recorded in [the closure report](engines/verification.md). Phase 5 requires separate authorization.
+Phase 4 is completed and approved at experimental maturity. Its verification and limitations are recorded in [the closure report](engines/verification.md).
 
 The local experiments in `backend/app/engines/` implement selected E02–E23 capabilities using the existing 1.0.0 interchange models. They are explicitly invoked by developer code. Supplementary inputs carry manually specified details that the broad Phase 3 payloads do not yet express. No runtime registry, router, scheduler or public API integration has been added. The E01–E24 registry and V3.3 architecture remain unchanged.
 
 The [experiment guide](engines/README.md) records supported capabilities, boundaries and timing rules. Experimental local rendering does not activate video generation for accepted jobs.
+
+## Phase 5 decision planning
+
+Phase 5 is completed and approved. The [Decision Engine](decision/README.md) provides ten internal responsibilities for deterministic classification, scoring, capability matching, coverage, ordering, planning and validation. It consumes structured knowledge and a static experimental capability snapshot, and returns a draft Phase 3 bundle with explicit unresolved requirements. It can support future E04 and E06 integration without adding to the E01–E24 registry. It does not execute engines, route tools or change the public API. Phase 6 requires separate authorization.
 
 ## Model routing
 

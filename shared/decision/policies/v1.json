@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "capability_version": "phase4-1",
+  "weights": {"relevance": 0.30, "benefit": 0.25, "accuracy": 0.20, "coverage": 0.15, "efficiency": 0.10},
+  "complexity_thresholds": [5, 12],
+  "fallbacks": {
+    "trusted_trace": ["code_walkthrough", "code_first"],
+    "physical_simulation": ["diagram", "text"],
+    "animation": ["diagram", "flowchart", "text"],
+    "numeric_graph": ["comparison_table", "text"],
+    "source_image": ["diagram", "text"],
+    "unsupported_math": ["text"],
+    "legacy_office": ["text"]
+  },
+  "methods": {
+    "text": {"features": ["definition", "description"], "operations": ["screen_text"], "cost": 1},
+    "code_first": {"features": ["code"], "operations": ["screen_code"], "cost": 1},
+    "code_walkthrough": {"features": ["code", "procedure"], "operations": ["code_analysis", "screen_code"], "cost": 2},
+    "execution_trace": {"features": ["execution", "code", "temporal"], "operations": ["trusted_trace", "screen_code"], "cost": 3},
+    "functional_simulation": {"features": ["system", "state", "temporal"], "operations": ["digital_logic"], "cost": 3},
+    "mathematical_reasoning": {"features": ["math", "calculation"], "operations": ["polynomial_math", "screen_formula"], "cost": 2},
+    "animation": {"features": ["temporal", "sequence", "state", "spatial"], "operations": ["animation"], "cost": 3},
+    "diagram": {"features": ["spatial", "interconnection", "state", "system"], "operations": ["diagram"], "cost": 2},
+    "flowchart": {"features": ["procedure", "sequence", "state"], "operations": ["diagram"], "cost": 2},
+    "mind_map": {"features": ["hierarchy"], "operations": ["mind_map"], "cost": 2},
+    "graph": {"features": ["math", "data", "comparison"], "operations": ["numeric_graph"], "cost": 2},
+    "comparison_table": {"features": ["comparison", "data"], "operations": ["screen_text"], "cost": 1},
+    "source_illustration": {"features": ["illustration", "spatial"], "operations": ["source_image"], "cost": 2}
+  },
+  "operations": {
+    "screen_text": {"capability": "screen_content", "maturity": "verified", "input": "structured text or table", "dependencies": ["visual_local"], "limits": ["Inert screen content only"]},
+    "screen_code": {"capability": "screen_content", "maturity": "verified", "input": "supported source language", "dependencies": ["visual_local"], "limits": ["Display only"]},
+    "screen_formula": {"capability": "screen_content", "maturity": "verified", "input": "KaTeX supported formula", "dependencies": ["visual_local"], "limits": ["No semantic verification"]},
+    "code_analysis": {"capability": "code_analysis", "maturity": "verified", "input": "Python, Java, C or C++", "dependencies": ["python_local"], "limits": ["Syntax only"]},
+    "trusted_trace": {"capability": "code_trace", "maturity": "partial", "input": "exact built-in trusted fixture", "dependencies": ["python_local"], "limits": ["No arbitrary code execution"]},
+    "digital_logic": {"capability": "simulation_specification", "maturity": "verified", "input": "ideal digital logic", "dependencies": ["python_local"], "limits": ["No physical timing or electrical simulation"]},
+    "physical_simulation": {"capability": null, "maturity": "unsupported", "input": "physical model", "dependencies": [], "limits": ["No physical simulator"]},
+    "polynomial_math": {"capability": "math_calculation", "maturity": "verified", "input": "bounded polynomial tree", "dependencies": ["python_local"], "limits": ["No free-form expression parser"]},
+    "unsupported_math": {"capability": null, "maturity": "unsupported", "input": "other mathematics", "dependencies": [], "limits": ["Outside bounded polynomial operations"]},
+    "diagram": {"capability": "diagram_specification", "maturity": "verified", "input": "explicit nodes and edges", "dependencies": ["visual_local"], "limits": ["Relationships must be supplied"]},
+    "numeric_graph": {"capability": "graph_specification", "maturity": "verified", "input": "bounded numeric points", "dependencies": ["visual_local"], "limits": ["Nonzero axis ranges required"]},
+    "animation": {"capability": "animation_specification", "maturity": "verified", "input": "manual timed shapes", "dependencies": ["remotion_local"], "limits": ["No autonomous scene generation"]},
+    "mind_map": {"capability": "mind_map_specification", "maturity": "verified", "input": "rooted tree", "dependencies": ["visual_local"], "limits": ["No inferred relationships"]},
+    "source_image": {"capability": "source_asset_specification", "maturity": "verified", "input": "registered raster image", "dependencies": ["python_local"], "limits": ["Inspection and transformation only"]},
+    "local_narration": {"capability": "narration_specification", "maturity": "partial", "input": "prepared English text", "dependencies": ["kokoro_local"], "limits": ["Subjective quality unassessed"]},
+    "estimated_subtitles": {"capability": "subtitle_specification", "maturity": "verified", "input": "prepared text and duration", "dependencies": ["python_local"], "limits": ["Estimated timing only"]},
+    "measured_subtitles": {"capability": null, "maturity": "future", "input": "aligned speech", "dependencies": [], "limits": ["No speech alignment engine"]},
+    "pdf_text": {"capability": "source_inventory", "maturity": "partial", "input": "bounded PDF text layer", "dependencies": ["python_local"], "limits": ["Reading order and OCR may be imperfect"]},
+    "legacy_office": {"capability": null, "maturity": "unsupported", "input": "legacy DOC or PPT", "dependencies": [], "limits": ["Legacy extraction unsupported"]}
+  }
+}

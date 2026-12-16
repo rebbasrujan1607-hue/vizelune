@@ -6,7 +6,7 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 ## Current phase
 
-**Phase 4 — completed and approved for experimental closure.** Phases 1–3 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 5 awaits separate authorization.
+**Phase 5 — Decision Engine completed and approved.** Phases 1–4 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero. Phase 6 requires separate authorization.
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
@@ -117,6 +117,9 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 2: completed and approved for local development; Checkpoints A–E approved.
 - Phase 3: completed and approved; seven specification families, 14 schemas and five synthetic examples verified.
 - Phase 4: completed and approved at experimental maturity; see [engine experiments](docs/engines/README.md) and [verification](docs/engines/verification.md).
+- Phase 5: completed and approved for closure; see [Decision Engine](docs/decision/README.md) and [evaluation](docs/decision/evaluation.md).
+
+Run the synthetic decision demonstrations with `.venv312/bin/python -m experiments.decision_demo`. They produce plans only.
 
 ## Phase 4 experiments
 
