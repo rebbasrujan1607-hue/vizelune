@@ -1,0 +1,1027 @@
+{
+  "version": "phase4-1",
+  "decision_operations": {
+    "screen_text": {
+      "capability": "screen_content",
+      "maturity": "verified",
+      "input": "structured text or table",
+      "dependencies": [
+        "visual_local"
+      ],
+      "limits": [
+        "Inert screen content only"
+      ]
+    },
+    "screen_code": {
+      "capability": "screen_content",
+      "maturity": "verified",
+      "input": "supported source language",
+      "dependencies": [
+        "visual_local"
+      ],
+      "limits": [
+        "Display only"
+      ]
+    },
+    "screen_formula": {
+      "capability": "screen_content",
+      "maturity": "verified",
+      "input": "KaTeX supported formula",
+      "dependencies": [
+        "visual_local"
+      ],
+      "limits": [
+        "No semantic verification"
+      ]
+    },
+    "code_analysis": {
+      "capability": "code_analysis",
+      "maturity": "verified",
+      "input": "Python, Java, C or C++",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "Syntax only"
+      ]
+    },
+    "trusted_trace": {
+      "capability": "code_trace",
+      "maturity": "partial",
+      "input": "exact built-in trusted fixture",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "No arbitrary code execution"
+      ]
+    },
+    "digital_logic": {
+      "capability": "simulation_specification",
+      "maturity": "verified",
+      "input": "ideal digital logic",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "No physical timing or electrical simulation"
+      ]
+    },
+    "physical_simulation": {
+      "capability": null,
+      "maturity": "unsupported",
+      "input": "physical model",
+      "dependencies": [],
+      "limits": [
+        "No physical simulator"
+      ]
+    },
+    "polynomial_math": {
+      "capability": "math_calculation",
+      "maturity": "verified",
+      "input": "bounded polynomial tree",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "No free-form expression parser"
+      ]
+    },
+    "unsupported_math": {
+      "capability": null,
+      "maturity": "unsupported",
+      "input": "other mathematics",
+      "dependencies": [],
+      "limits": [
+        "Outside bounded polynomial operations"
+      ]
+    },
+    "diagram": {
+      "capability": "diagram_specification",
+      "maturity": "verified",
+      "input": "explicit nodes and edges",
+      "dependencies": [
+        "visual_local"
+      ],
+      "limits": [
+        "Relationships must be supplied"
+      ]
+    },
+    "numeric_graph": {
+      "capability": "graph_specification",
+      "maturity": "verified",
+      "input": "bounded numeric points",
+      "dependencies": [
+        "visual_local"
+      ],
+      "limits": [
+        "Nonzero axis ranges required"
+      ]
+    },
+    "animation": {
+      "capability": "animation_specification",
+      "maturity": "verified",
+      "input": "manual timed shapes",
+      "dependencies": [
+        "remotion_local"
+      ],
+      "limits": [
+        "No autonomous scene generation"
+      ]
+    },
+    "mind_map": {
+      "capability": "mind_map_specification",
+      "maturity": "verified",
+      "input": "rooted tree",
+      "dependencies": [
+        "visual_local"
+      ],
+      "limits": [
+        "No inferred relationships"
+      ]
+    },
+    "source_image": {
+      "capability": "source_asset_specification",
+      "maturity": "verified",
+      "input": "registered raster image",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "Inspection and transformation only"
+      ]
+    },
+    "local_narration": {
+      "capability": "narration_specification",
+      "maturity": "partial",
+      "input": "prepared English text",
+      "dependencies": [
+        "kokoro_local"
+      ],
+      "limits": [
+        "Subjective quality unassessed"
+      ]
+    },
+    "estimated_subtitles": {
+      "capability": "subtitle_specification",
+      "maturity": "verified",
+      "input": "prepared text and duration",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "Estimated timing only"
+      ]
+    },
+    "measured_subtitles": {
+      "capability": null,
+      "maturity": "future",
+      "input": "aligned speech",
+      "dependencies": [],
+      "limits": [
+        "No speech alignment engine"
+      ]
+    },
+    "pdf_text": {
+      "capability": "source_inventory",
+      "maturity": "partial",
+      "input": "bounded PDF text layer",
+      "dependencies": [
+        "python_local"
+      ],
+      "limits": [
+        "Reading order and OCR may be imperfect"
+      ]
+    },
+    "legacy_office": {
+      "capability": null,
+      "maturity": "unsupported",
+      "input": "legacy DOC or PPT",
+      "dependencies": [],
+      "limits": [
+        "Legacy extraction unsupported"
+      ]
+    }
+  },
+  "engines": {
+    "E02": {
+      "name": "Multimodal Input Processing",
+      "capabilities": [
+        "source_inventory"
+      ],
+      "dependencies": [
+        "python:pypdf",
+        "python:pptx",
+        "python:PIL"
+      ]
+    },
+    "E03": {
+      "name": "Knowledge Management",
+      "capabilities": [
+        "knowledge_index"
+      ],
+      "dependencies": []
+    },
+    "E08": {
+      "name": "Code Intelligence",
+      "capabilities": [
+        "code_analysis"
+      ],
+      "dependencies": [
+        "python:tree_sitter",
+        "python:tree_sitter_python",
+        "python:tree_sitter_java",
+        "python:tree_sitter_c",
+        "python:tree_sitter_cpp"
+      ]
+    },
+    "E09": {
+      "name": "Code Execution and Trace",
+      "capabilities": [
+        "code_trace"
+      ],
+      "dependencies": []
+    },
+    "E10": {
+      "name": "Functional Simulation",
+      "capabilities": [
+        "simulation_specification"
+      ],
+      "dependencies": []
+    },
+    "E11": {
+      "name": "Mathematical Reasoning",
+      "capabilities": [
+        "math_calculation"
+      ],
+      "dependencies": [
+        "python:sympy",
+        "python:numpy"
+      ]
+    },
+    "E12": {
+      "name": "Advanced Animation",
+      "capabilities": [
+        "animation_specification"
+      ],
+      "dependencies": [
+        "bin:node",
+        "bin:ffmpeg",
+        "bin:ffprobe",
+        "node:remotion"
+      ]
+    },
+    "E13": {
+      "name": "Mind Map Generation",
+      "capabilities": [
+        "mind_map_specification"
+      ],
+      "dependencies": [
+        "bin:node",
+        "node:@viz-js/viz"
+      ]
+    },
+    "E14": {
+      "name": "Diagram and Graph Generation",
+      "capabilities": [
+        "diagram_specification",
+        "graph_specification"
+      ],
+      "dependencies": [
+        "bin:node",
+        "node:@viz-js/viz"
+      ]
+    },
+    "E15": {
+      "name": "Source Asset Processing",
+      "capabilities": [
+        "source_asset_specification"
+      ],
+      "dependencies": [
+        "python:PIL"
+      ]
+    },
+    "E16": {
+      "name": "On-Screen Content Generation",
+      "capabilities": [
+        "screen_content"
+      ],
+      "dependencies": [
+        "bin:node",
+        "node:shiki",
+        "node:katex"
+      ]
+    },
+    "E17": {
+      "name": "Voiceover Generation",
+      "capabilities": [
+        "narration_specification"
+      ],
+      "dependencies": [
+        "python:kokoro",
+        "python:espeakng_loader",
+        "python:en_core_web_sm",
+        "model:kokoro"
+      ]
+    },
+    "E18": {
+      "name": "Subtitle Generation",
+      "capabilities": [
+        "subtitle_specification"
+      ],
+      "dependencies": []
+    },
+    "E19": {
+      "name": "Multimedia Composition and Editing",
+      "capabilities": [
+        "composition_specification"
+      ],
+      "dependencies": []
+    },
+    "E20": {
+      "name": "Audio-Visual Synchronization",
+      "capabilities": [
+        "timeline_specification"
+      ],
+      "dependencies": [
+        "bin:ffmpeg",
+        "bin:ffprobe"
+      ]
+    },
+    "E21": {
+      "name": "Accuracy, Coverage and Quality Validation",
+      "capabilities": [
+        "validation_report"
+      ],
+      "dependencies": []
+    },
+    "E23": {
+      "name": "Video Rendering",
+      "capabilities": [
+        "render_manifest"
+      ],
+      "dependencies": [
+        "bin:node",
+        "bin:ffmpeg",
+        "bin:ffprobe",
+        "node:@remotion/renderer"
+      ]
+    }
+  },
+  "adapters": {
+    "source_inventory": {
+      "engine_id": "E02",
+      "maturity": "partial",
+      "dependencies": [
+        "python:pypdf",
+        "python:pptx",
+        "python:PIL",
+        "python:markdown_it"
+      ],
+      "input_formats": [
+        "pdf",
+        "pptx",
+        "docx",
+        "txt",
+        "md",
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "bmp"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 60,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "source_refs"
+      ],
+      "limitations": [
+        "Restricted formats; no legacy Office extraction"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "structured_blocks",
+        "png"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {
+        "ocr_scans": [
+          "bin:tesseract",
+          "python:pypdfium2"
+        ]
+      }
+    },
+    "knowledge_index": {
+      "engine_id": "E03",
+      "maturity": "verified",
+      "dependencies": [],
+      "input_formats": [
+        "concepts",
+        "source_blocks"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "source_refs"
+      ],
+      "limitations": [
+        "Explicit concepts and blocks only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "structured_index"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "code_analysis": {
+      "engine_id": "E08",
+      "maturity": "verified",
+      "dependencies": [
+        "python:tree_sitter",
+        "python:tree_sitter_python",
+        "python:tree_sitter_java",
+        "python:tree_sitter_c",
+        "python:tree_sitter_cpp"
+      ],
+      "input_formats": [
+        "python",
+        "java",
+        "c",
+        "cpp"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 30,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "syntax"
+      ],
+      "limitations": [
+        "Python, Java, C, C++ syntax only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "syntax_nodes"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "code_trace": {
+      "engine_id": "E09",
+      "maturity": "partial",
+      "dependencies": [],
+      "input_formats": [
+        "built_in_python_fixture"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 15,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "trace"
+      ],
+      "limitations": [
+        "Exact built-in trusted fixture only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "json"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs",
+        "exact built-in fixture only"
+      ],
+      "conditional_dependencies": {}
+    },
+    "simulation_specification": {
+      "engine_id": "E10",
+      "maturity": "verified",
+      "dependencies": [],
+      "input_formats": [
+        "ideal_boolean"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "simulation"
+      ],
+      "limitations": [
+        "Ideal Boolean logic only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "logic_events"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "math_calculation": {
+      "engine_id": "E11",
+      "maturity": "verified",
+      "dependencies": [
+        "python:sympy",
+        "python:numpy"
+      ],
+      "input_formats": [
+        "bounded_polynomial_tree"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "math"
+      ],
+      "limitations": [
+        "Bounded polynomial trees and allowlisted operations"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "exact",
+        "numeric_points"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs",
+        "bounded expression tree; no eval"
+      ],
+      "conditional_dependencies": {}
+    },
+    "animation_specification": {
+      "engine_id": "E12",
+      "maturity": "verified",
+      "dependencies": [
+        "bin:node",
+        "bin:ffmpeg",
+        "bin:ffprobe",
+        "node:remotion",
+        "node:@remotion/renderer"
+      ],
+      "input_formats": [
+        "timed_layers"
+      ],
+      "resource": "render",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "media"
+      ],
+      "limitations": [
+        "Manual bounded scene layers"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "mp4"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "mind_map_specification": {
+      "engine_id": "E13",
+      "maturity": "verified",
+      "dependencies": [
+        "bin:node",
+        "node:@viz-js/viz"
+      ],
+      "input_formats": [
+        "rooted_tree"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 45,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "asset"
+      ],
+      "limitations": [
+        "Explicit rooted tree"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "svg"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "diagram_specification": {
+      "engine_id": "E14",
+      "maturity": "verified",
+      "dependencies": [
+        "bin:node",
+        "node:@viz-js/viz"
+      ],
+      "input_formats": [
+        "nodes_edges"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 45,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "asset"
+      ],
+      "limitations": [
+        "Explicit nodes and edges"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "svg"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "graph_specification": {
+      "engine_id": "E14",
+      "maturity": "verified",
+      "dependencies": [],
+      "input_formats": [
+        "numeric_points"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 30,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "asset"
+      ],
+      "limitations": [
+        "Bounded numeric points"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "svg"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "source_asset_specification": {
+      "engine_id": "E15",
+      "maturity": "verified",
+      "dependencies": [
+        "python:PIL"
+      ],
+      "input_formats": [
+        "png",
+        "jpeg",
+        "webp",
+        "bmp"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 30,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "image"
+      ],
+      "limitations": [
+        "Raster inspection and transformation"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "screen_content": {
+      "engine_id": "E16",
+      "maturity": "verified",
+      "dependencies": [
+        "bin:node",
+        "node:shiki",
+        "node:katex"
+      ],
+      "input_formats": [
+        "text",
+        "code",
+        "formula",
+        "table"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 45,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "asset"
+      ],
+      "limitations": [
+        "Escaped content only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "html"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "narration_specification": {
+      "engine_id": "E17",
+      "maturity": "partial",
+      "dependencies": [
+        "python:kokoro",
+        "python:espeakng_loader",
+        "python:en_core_web_sm",
+        "model:kokoro"
+      ],
+      "input_formats": [
+        "en",
+        "en-US"
+      ],
+      "resource": "speech",
+      "timeout_seconds": 180,
+      "max_attempts": 1,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "audio"
+      ],
+      "limitations": [
+        "Local short English; subjective quality unassessed"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "wav"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "subtitle_specification": {
+      "engine_id": "E18",
+      "maturity": "verified",
+      "dependencies": [],
+      "input_formats": [
+        "text_duration"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "subtitles"
+      ],
+      "limitations": [
+        "Estimated timing only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "srt",
+        "vtt"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "composition_specification": {
+      "engine_id": "E19",
+      "maturity": "verified",
+      "dependencies": [],
+      "input_formats": [
+        "timeline_layers"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 30,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "timeline"
+      ],
+      "limitations": [
+        "Manual bounded composition"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "composition_manifest"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "timeline_specification": {
+      "engine_id": "E20",
+      "maturity": "verified",
+      "dependencies": [
+        "bin:ffmpeg",
+        "bin:ffprobe"
+      ],
+      "input_formats": [
+        "timeline",
+        "optional_audio"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 45,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "timeline"
+      ],
+      "limitations": [
+        "Visual marker measurement is not speech alignment"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "timing_report"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "validation_report": {
+      "engine_id": "E21",
+      "maturity": "verified",
+      "dependencies": [],
+      "input_formats": [
+        "deterministic_checks"
+      ],
+      "resource": "cpu",
+      "timeout_seconds": 45,
+      "max_attempts": 2,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "report"
+      ],
+      "limitations": [
+        "Deterministic supplied checks only"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "validation_report"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    },
+    "render_manifest": {
+      "engine_id": "E23",
+      "maturity": "verified",
+      "dependencies": [
+        "bin:node",
+        "bin:ffmpeg",
+        "bin:ffprobe",
+        "node:@remotion/renderer"
+      ],
+      "input_formats": [
+        "timeline_layers"
+      ],
+      "resource": "render",
+      "timeout_seconds": 270,
+      "max_attempts": 1,
+      "retryable": [
+        "transient"
+      ],
+      "validation": [
+        "media"
+      ],
+      "limitations": [
+        "Experimental 640x360, up to 30 seconds"
+      ],
+      "adapter_version": "1.0.0",
+      "contract_version": "1.0.0",
+      "paid": false,
+      "mode": "isolated_process",
+      "output_formats": [
+        "mp4"
+      ],
+      "safety": [
+        "allowlisted adapter",
+        "bounded local inputs"
+      ],
+      "conditional_dependencies": {}
+    }
+  }
+}

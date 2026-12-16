@@ -74,13 +74,17 @@ Engine capability bindings describe permitted message types for the existing E01
 
 Phase 4 is completed and approved at experimental maturity. Its verification and limitations are recorded in [the closure report](engines/verification.md).
 
-The local experiments in `backend/app/engines/` implement selected E02–E23 capabilities using the existing 1.0.0 interchange models. They are explicitly invoked by developer code. Supplementary inputs carry manually specified details that the broad Phase 3 payloads do not yet express. No runtime registry, router, scheduler or public API integration has been added. The E01–E24 registry and V3.3 architecture remain unchanged.
+The local experiments in `backend/app/engines/` implement selected E02–E23 capabilities using the existing 1.0.0 interchange models. Phase 4 invoked them explicitly from developer code. Supplementary inputs carry manually specified details that the broad Phase 3 payloads do not yet express. Phase 6 adds local orchestration; the public API remains separate. The E01–E24 registry and V3.3 architecture remain unchanged.
 
 The [experiment guide](engines/README.md) records supported capabilities, boundaries and timing rules. Experimental local rendering does not activate video generation for accepted jobs.
 
 ## Phase 5 decision planning
 
-Phase 5 is completed and approved. The [Decision Engine](decision/README.md) provides ten internal responsibilities for deterministic classification, scoring, capability matching, coverage, ordering, planning and validation. It consumes structured knowledge and a static experimental capability snapshot, and returns a draft Phase 3 bundle with explicit unresolved requirements. It can support future E04 and E06 integration without adding to the E01–E24 registry. It does not execute engines, route tools or change the public API. Phase 6 requires separate authorization.
+Phase 5 is completed and approved. The [Decision Engine](decision/README.md) provides ten internal responsibilities for deterministic classification, scoring, capability matching, coverage, ordering, planning and validation. It consumes structured knowledge and returns a draft Phase 3 bundle with explicit unresolved requirements. Phase 6 allows it to consume a reproducible runtime capability snapshot; the reference snapshot remains available for Phase 5 evaluation. The planner does not execute engines or change the public API.
+
+## Phase 6 tool orchestration
+
+E07 connects the deterministic planner to allowlisted Phase 4 adapters. The [orchestration guide](orchestration/README.md) describes capability resolution, compilation, bounded local execution, asset publication, validation and recovery. The capability catalog is shared with the Phase 5 policy loader. The existing E01–E24 registry and contract version 1.0.0 remain unchanged. Execution requires explicitly supplied operational inputs; semantic interpretation and public generation remain outside this boundary. Phase 6 is completed and approved at experimental maturity. Phase 7 requires separate financial and architectural approval.
 
 ## Model routing
 

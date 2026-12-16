@@ -155,6 +155,10 @@ class Fallback(Model):
     preserves_objective: bool
 
 
+class ReviewedAlternative(Alternative):
+    concept_id: ConceptId
+
+
 class CoverageItem(Model):
     concept_id: ConceptId
     objective_id: ObjectiveId | None
@@ -179,12 +183,14 @@ class DecisionResult(Model):
     policy_version: str
     policy_digest: str
     capability_version: str
+    capability_snapshot_id: str | None = None
     feasibility: Feasibility
     structurally_valid: bool
     decisions: list[ConceptDecision]
     bundle: ContractBundle | None
     coverage: list[CoverageItem]
     fallbacks: list[Fallback]
+    recovery_options: list[ReviewedAlternative] = Field(default_factory=list)
     unresolved: list[Unresolved]
     diagnostics: list[str]
     order: list[ConceptId]

@@ -10,7 +10,8 @@
 - Approved input restrictions and file extension allowlist — locked in `shared/input_limits.json`.
 - Phase 3 — completed and approved for closure.
 - Phase 4 — completed and approved for closure at experimental maturity; 17 experiments executed, 15 verified and 2 partially verified. See [verification](engines/verification.md).
-- Phase 5 — completed and approved for closure. See [decision guide](decision/README.md) and [evaluation](decision/evaluation.md). Phase 6 has not begun.
+- Phase 5 — completed and approved for closure. See [decision guide](decision/README.md) and [evaluation](decision/evaluation.md).
+- Phase 6 — completed and approved at experimental maturity. See [orchestration guide](orchestration/README.md). Phase 7 has not begun and requires separate financial and architectural approval.
 - Paid API expenditure — zero; no external AI services or API keys were used.
 
 This project is approved for local development, not described as production-ready.
@@ -27,9 +28,13 @@ The V3.3 24-engine registry and mandatory future paid API checkpoint are preserv
 
 ## Phase 5 implementation
 
-The deterministic Decision Engine is completed and approved for closure. It produces draft Phase 3 strategies and scene plans, with capability limits, planned coverage, fallback decisions and unresolved requirements. It is not connected to the public API or an engine orchestrator.
+The deterministic Decision Engine is completed and approved for closure. It produces draft Phase 3 strategies and scene plans, with capability limits, planned coverage, fallback decisions and unresolved requirements. Phase 6 connects these drafts to E07; the public API remains separate.
 
-Verification on Python 3.12.16 passed 185 backend tests (127 existing, 58 decision) and 10 frontend tests. Lint, TypeScript production build, schema drift, compilation and dependency checks passed. The existing Starlette HTTPX warning remains. The 28 reference cases and benchmark results are recorded in [Phase 5 verification](decision/evaluation.md). No paid API was used. Phase 6 awaits separate authorization.
+Verification on Python 3.12.16 passed 185 backend tests (127 existing, 58 decision) and 10 frontend tests. Lint, TypeScript production build, schema drift, compilation and dependency checks passed. The existing Starlette HTTPX warning remains. The 28 reference cases and benchmark results are recorded in [Phase 5 verification](decision/evaluation.md). No paid API was used.
+
+## Phase 6 implementation
+
+E07 resolves a shared capability catalog, compiles prepared operational inputs, schedules real local adapters and records validated assets and execution reports. The narrated counter demonstration runs through the scheduler; additional examples exercise programming, mathematics and source assets. The public API still returns accepted jobs with generation unavailable. The developer approved Phase 6 for closure at experimental maturity: 17 engines, 18 capabilities, 204/204 backend and 10/10 frontend tests. See [orchestration verification](orchestration/README.md) for results, measured timings and limitations. No paid API was used.
 
 ## Phase 3 implementation
 
@@ -129,7 +134,7 @@ npm run build
 
 ## Approval and next phase
 
-Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 — Individual Engine Development and Experimentation — is closed with developer approval at experimental maturity. Phase 5 — Decision Engine — is closed with developer approval. Phase 6 requires separate authorization. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
+Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 — Individual Engine Development and Experimentation — is closed with developer approval at experimental maturity. Phase 5 — Decision Engine — is closed with developer approval. Phase 6 — Tool Registry and Orchestrator — is closed at experimental maturity with developer approval. Phase 7 awaits separate financial and architectural discussion and explicit approval. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
 
 ## Development process for future phases
 

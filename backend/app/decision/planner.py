@@ -3,18 +3,28 @@ import hashlib
 
 from ..contracts.consistency import ContractBundle
 from . import capabilities, classifier, complexity, coverage, dependencies, fallback, scene_planner, strategy, validator, visualization
-from .models import ConceptDecision, DecisionResult, Structure, Unresolved
+from .models import ConceptDecision, DecisionResult, ReviewedAlternative, Structure, Unresolved
 from .policy import load_policy, validate_snapshot
 
 
-def plan(data, policy=None):
+def plan(data, policy=None, capability_snapshot=None):
     policy = type(policy).model_validate(policy.model_dump()) if policy else load_policy()
     validate_snapshot(policy)
+    available_caps = None
+    if capability_snapshot is not None:
+        from ..orchestration.registry import validate_snapshot as validate_capability_snapshot
+        validate_capability_snapshot(capability_snapshot)
+        available_caps = capability_snapshot.available_capabilities()
+    available = set(data.available_dependencies)
+    if available_caps is not None:
+        available.update(dep for op in policy.operations.values() if op.capability in available_caps
+                         for dep in op.dependencies)
     errors = validator.input_errors(data)
     order, deps, graph_errors = dependencies.order_concepts(data.concepts, data.order_before)
     errors += graph_errors
     digest = hashlib.sha256(policy.model_dump_json().encode()).hexdigest()[:16]
     base = dict(policy_version=policy.version, policy_digest=digest, capability_version=policy.capability_version,
+                capability_snapshot_id=capability_snapshot.snapshot_id if capability_snapshot else None,
                 instruction_references=data.instructions.sources)
     if errors:
         return DecisionResult(**base, feasibility="invalid", structurally_valid=False, decisions=[], bundle=None, coverage=[],
@@ -28,7 +38,7 @@ def plan(data, policy=None):
         cache = {}
         def get_match(op):
             if op not in cache:
-                cache[op] = capabilities.match(op, c, st, data.available_dependencies, policy, data.language)
+                cache[op] = capabilities.match(op, c, st, available, policy, data.language, available_caps)
             return cache[op]
         classified = classifier.classify(c, st)
         assessed = complexity.assess(c, st, policy)
@@ -118,5 +128,9 @@ def plan(data, policy=None):
     return DecisionResult(**base, feasibility=feasibility, structurally_valid=bool(bundle) and not diagnostics,
                           decisions=list(decisions.values()),
                           bundle=bundle, coverage=rows, fallbacks=fallbacks, unresolved=unresolved,
+                          recovery_options=[ReviewedAlternative(concept_id=cid, **a.model_dump())
+                                            for cid in order for a in structures[cid].alternatives
+                                            if a.preserves_objective and a.method in policy.fallbacks.get(a.operation, [])
+                                            and a.method not in data.instructions.prohibit],
                           diagnostics=diagnostics, order=order,
                           alternative_orders=[alternative] if alternative and alternative != order else [])

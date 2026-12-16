@@ -1,6 +1,6 @@
 # Phase 4 engine experiments
 
-These are developer-controlled experiments. They are not connected to the job API, do not plan scenes autonomously and do not make Vizelune a video generation service. Phase 3 contracts remain at 1.0.0. The existing request and response envelopes, asset records, timelines and validation results are reused; supplementary arguments carry explicit experimental data that the broad payloads do not represent. There is no engine router or scheduler.
+These are developer-controlled experiments. They are not connected to the job API, do not plan scenes autonomously and do not make Vizelune a video generation service. Phase 3 contracts remain at 1.0.0. The existing request and response envelopes, asset records, timelines and validation results are reused; supplementary arguments carry explicit experimental data that the broad payloads do not represent. Phase 6 adds a local [registry and scheduler](../orchestration/README.md) around these implementations.
 
 ## Run locally
 

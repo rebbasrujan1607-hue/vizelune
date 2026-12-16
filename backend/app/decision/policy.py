@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from ..contracts.engines import BINDINGS
+from ..capability_catalog import load_catalog
 from ..contracts.strategies import CapabilityId, Method
 from .models import Feature, Maturity, Model, Operation
 
@@ -59,7 +60,12 @@ class Policy(Model):
 
 
 def load_policy(path=POLICY_PATH):
-    return Policy.model_validate(json.loads(Path(path).read_text()))
+    data = json.loads(Path(path).read_text())
+    catalog = load_catalog()
+    if data["capability_version"] != catalog["version"]:
+        raise ValueError("Decision policy and capability catalog versions differ")
+    data["operations"] = catalog["decision_operations"]
+    return Policy.model_validate(data)
 
 
 def validate_snapshot(policy):

@@ -10,7 +10,7 @@ The planner accepts a validated `DecisionInput` containing Phase 3 concepts, sou
 | complexity | Score bounded structural counts, code lines and math operators | Not a measure of learner ability |
 | visualization | Decide required, beneficial, optional, unnecessary or unresolved | No automatic animation for definitions |
 | strategy | Generate bounded combinations, filter and score | Heuristics, not probabilities |
-| capabilities | Match exact operations against the static Phase 4 snapshot | No discovery or execution |
+| capabilities | Match exact operations against the reference or supplied runtime snapshot | No execution in the planner |
 | coverage | Map content and objectives to planned scenes | No rendered or educational effectiveness claim |
 | dependencies | Stable topological ordering of explicit edges | Related concepts do not create prerequisite edges |
 | scene_planner | Group compatible simple concepts or split organized content; produce Phase 3 scenes | Content-driven timing, no measured duration |
@@ -45,4 +45,4 @@ The demo writes full synthetic input and decision JSON under ignored `storage/ex
 
 ## Future boundary
 
-E04 can supply normalized concepts and E06 can consume the draft strategies and scenes. A future approved registry and orchestrator can inspect required capabilities, dependencies and unresolved work. This phase has no runtime routing, scheduling, correction execution or external model calls. Structural validity and planned coverage do not establish factual accuracy, teaching effectiveness or successful execution.
+E04 can supply normalized concepts and E06 can consume the draft strategies and scenes. The Phase 6 [orchestrator](../orchestration/README.md) consumes these drafts and a shared capability snapshot. The planner itself does not execute engines, corrections or external model calls. Structural validity and planned coverage do not establish factual accuracy, teaching effectiveness or successful execution.

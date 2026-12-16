@@ -4,13 +4,16 @@ from ..engines.technical import TRACE_FIXTURE
 from .models import CapabilityMatch
 
 
-def match(operation, concept, structure, available, policy, language=None):
+def match(operation, concept, structure, available, policy, language=None, available_capabilities=None):
     spec = policy.operations[operation]
     capability = spec.capability
     engine = BINDINGS[capability][0] if capability else None
     output = BINDINGS[capability][2] if capability else "none"
     maturity = spec.maturity
     limits = list(spec.limits)
+    if capability and available_capabilities is not None and capability not in available_capabilities:
+        maturity = "unavailable"
+        limits.append("Capability unavailable in supplied runtime snapshot")
     missing = sorted(set(spec.dependencies) - available)
     if missing and maturity in ("verified", "partial"):
         maturity = "unavailable"
