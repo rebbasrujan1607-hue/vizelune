@@ -8,7 +8,7 @@ FIELDS = {
     "math_calculation": {"operation"}, "animation_specification": {"manifest", "media"},
     "mind_map_specification": {"nodes", "edges"}, "diagram_specification": {"nodes", "edges"},
     "graph_specification": {"points"}, "source_asset_specification": {"source_id", "derived_asset_id"},
-    "screen_content": {"heading"}, "narration_specification": {"duration_us", "sample_rate"},
+    "screen_content": {"heading"}, "narration_specification": {"duration_us", "sample_rate", "token_timing"},
     "subtitle_specification": {"cues", "timing"}, "composition_specification": {"timeline", "manifest"},
     "timeline_specification": {"timeline", "scene_bounds"}, "validation_report": {"report", "checks"},
     "render_manifest": {"asset_id", "manifest", "media"},

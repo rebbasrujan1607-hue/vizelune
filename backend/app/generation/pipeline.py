@@ -93,7 +93,14 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         math = any(blocks[c].kind == "calculation" for c in scene.concept_ids)
         gates = [re.search(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", blocks[c].text)
                  for c in scene.concept_ids]
-        gate = next((m.group(1).lower() for m in gates if m), None)
+        gate_names = {m.group(1).lower() for m in gates if m}
+        if len(gate_names) > 1:
+            raise GenerationError("A scene contains multiple gate types; separate them into sections.", report=plan_summary(plan))
+        gate = next(iter(gate_names), None)
+        if gate:
+            from .quality import explicit_gate_claim
+            if explicit_gate_claim(visual, gate) is False:
+                raise GenerationError("The stated gate output conflicts with the ideal Boolean table.", report=plan_summary(plan))
         candidates = [(len(i["terms"] & set(re.findall(r"[a-z]{3,}", visual.lower()))), i) for i in images]
         best = max((score for score, _ in candidates), default=0)
         matches = [i for score, i in candidates if score == best and score > 0]
@@ -130,7 +137,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
                      {"heading": "Source scene", "text": visual})
         voice = add("narration_specification", {"language": "en-US", "content": script}, {})
         subs = add("subtitle_specification", {"language": "en-US", "text": script},
-                   {"duration_us": ref(voice, "duration_us")}, dep(voice))
+                   {"duration_us": ref(voice, "duration_us"), "token_timing": ref(voice, "token_timing")}, dep(voice))
         image_task = None
         if image:
             image_task = add("source_asset_specification", {"source_ids": [image["id"]]},
@@ -160,7 +167,8 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         render = add("render_manifest", {"timeline_id": tid},
             {"timeline": ref(sync, "timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
              "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
-             "renderer": "remotion" if diagram_task else "ffmpeg", "diagram_key": asset(diagram_task) if diagram_task else None,
+             "renderer": "ffmpeg", "diagram_key": asset(diagram_task) if diagram_task else None,
+             "diagram_data": {"$ref": diagram_task, "path": []} if diagram_task else None,
              "image_key": asset(image_task) if image_task else None},
             [*dep(sync, voice, subs), *layout_deps, *(dep(image_task) if image_task else []),
              *(dep(diagram_task) if diagram_task else [])])

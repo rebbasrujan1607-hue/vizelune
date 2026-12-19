@@ -67,8 +67,10 @@ def voiceover(request, context, model_dir):
             raise ExperimentError("Local Kokoro synthesis failed", "execution_failed")
         duration = wav_duration(path)
         metrics = json.loads(result.stdout.splitlines()[-1])
+        token_timing = metrics.pop("token_timing", [])
         publish(path, "narration_audio", "wav", "audio/wav")
-        return {"duration_us": duration, "sample_rate": 24000, "timing": "measured", "metrics": metrics}
+        return {"duration_us": duration, "sample_rate": 24000, "timing": "measured", "metrics": metrics,
+                "token_timing": token_timing}
     return run(request, context, "narration_specification", operation)
 
 
@@ -106,9 +108,42 @@ def timestamp(us, separator):
     return f"{hours:02}:{minutes:02}:{seconds:02}{separator}{ms:03}"
 
 
-def subtitles(request, context, duration_us, max_chars=42):
+def aligned_cues(text, duration_us, tokens, max_chars=42):
+    """Use model-predicted token durations only when they match the complete source."""
+    fallback = subtitle_cues(text, duration_us, max_chars)
+    if not tokens or len(tokens) > 2000:
+        return fallback, "estimated proportional text allocation"
+    chars, times = [], []
+    previous = 0
+    for token in tokens:
+        if (not isinstance(token, dict) or not isinstance(token.get("text"), str)
+                or type(token.get("start_us")) is not int or type(token.get("end_us")) is not int):
+            return fallback, "estimated proportional text allocation"
+        start, end = token["start_us"], token["end_us"]
+        if not previous <= start < end <= duration_us:
+            return fallback, "estimated proportional text allocation"
+        previous = end
+        compact = "".join(token["text"].split())
+        chars.append(compact)
+        times.extend([(start, end)] * len(compact))
+    if "".join(chars) != "".join(text.split()):
+        return fallback, "estimated proportional text allocation"
+    cues, pos, last = [], 0, 0
+    for cue in fallback:
+        size = len("".join(cue["text"].split()))
+        if not size:
+            return fallback, "estimated proportional text allocation"
+        start, end = times[pos][0], times[pos+size-1][1]
+        if not last <= start < end <= duration_us:
+            return fallback, "estimated proportional text allocation"
+        cues.append({"text": cue["text"], "start_us": start, "end_us": end})
+        pos, last = pos+size, end
+    return cues, "model predicted token timing"
+
+
+def subtitles(request, context, duration_us, max_chars=42, token_timing=None):
     def operation(req, ctx, publish):
-        cues = subtitle_cues(req.payload.text, duration_us, max_chars)
+        cues, timing = aligned_cues(req.payload.text, duration_us, token_timing, max_chars)
         if any(round(c["end_us"]/1000) <= round(c["start_us"]/1000) for c in cues):
             raise ExperimentError("Cue duration is below export precision")
         ids = []
@@ -122,7 +157,7 @@ def subtitles(request, context, duration_us, max_chars=42):
             path = ctx.destination(fmt)
             path.write_text("\n".join(lines) + "\n")
             ids.append(publish(path, "subtitles", fmt, "text/plain" if fmt == "srt" else "text/vtt"))
-        return {"cues": cues, "asset_ids": ids, "timing": "estimated proportional text allocation"}
+        return {"cues": cues, "asset_ids": ids, "timing": timing}
     return run(request, context, "subtitle_specification", operation)
 
 
@@ -301,7 +336,7 @@ def synchronization(request, context, timeline: TimelineSpec, audio_key=None,
 
 
 def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, audio_key=None, fps=24,
-           diagram_key=None, renderer="remotion", image_key=None):
+           diagram_key=None, renderer="remotion", image_key=None, diagram_data=None):
     def operation(req, ctx, publish):
         if timeline.timeline_id != req.payload.timeline_id or timeline.state == "planned":
             raise ExperimentError("Rendering requires the referenced resolved timeline")
@@ -309,9 +344,11 @@ def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, 
         manifest = scene_manifest(layers, cues, duration_us, fps)
         if renderer == "ffmpeg":
             from .text_render import render_text
-            if diagram_key:
-                raise ExperimentError("Text rendering does not support diagram assets")
-            path = render_text(ctx, manifest, audio_key, image_key)
+            if diagram_key and (diagram_key not in ctx.published or ctx.source(diagram_key).suffix != ".svg"):
+                raise ExperimentError("Only generated diagram assets may be rendered")
+            if bool(diagram_key) != bool(diagram_data):
+                raise ExperimentError("Diagram data and asset must be supplied together")
+            path = render_text(ctx, manifest, audio_key, image_key, diagram_data)
         elif renderer == "remotion":
             if image_key:
                 raise ExperimentError("Image panels require the text renderer")

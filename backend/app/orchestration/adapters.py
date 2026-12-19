@@ -95,6 +95,7 @@ class Animation(Model):
 class Subtitles(Model):
     duration_us: int = Field(gt=0)
     max_chars: int = Field(default=42, ge=12, le=80)
+    token_timing: list[dict] | None = Field(default=None, max_length=2000)
 
 
 class Sync(Model):
@@ -110,6 +111,7 @@ class Composition(Animation):
     cues: list[Cue] = Field(default_factory=list, max_length=100)
     audio_key: str | None = None
     diagram_key: str | None = None
+    diagram_data: dict | None = None
     renderer: Literal["remotion", "ffmpeg"] = "remotion"
     image_key: str | None = None
 
@@ -168,7 +170,8 @@ def invoke(request, context, arguments):
                                      [x.model_dump() for x in args.cues], args.fps, args.marker)
     if cap in ("composition_specification", "render_manifest"):
         fn = media.composition if cap == "composition_specification" else media.render
-        options = {"renderer": args.renderer, "image_key": args.image_key} if cap == "render_manifest" else {}
+        options = {"renderer": args.renderer, "image_key": args.image_key,
+                   "diagram_data": args.diagram_data} if cap == "render_manifest" else {}
         return fn(request, context, args.timeline, [x.model_dump(exclude_none=True) for x in args.layers],
                   [x.model_dump() for x in args.cues], args.duration_us, audio_key=args.audio_key,
                   fps=args.fps, diagram_key=args.diagram_key, **options)

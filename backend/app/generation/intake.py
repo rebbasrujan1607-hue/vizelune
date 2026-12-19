@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from ..contracts.engines import EngineRequest
 from ..intelligence.models import SupportingMaterial
-from ..intelligence.parsing import blocks
+from ..intelligence.parsing import ParseLimit, blocks
 from ..orchestration.models import ExecutionPlan, Limits, Task
 from ..orchestration.orchestrator import execute_plan
 from .pipeline import GenerationError
@@ -21,13 +21,19 @@ def terms(text):
 
 
 async def select_support(job_id, explanation, attachments, storage, snapshot, cancel):
-    primary = blocks(explanation, "src_primary", 240)
+    if not attachments:
+        return [], [], []
+    try:
+        primary = blocks(explanation, "src_primary", 240)
+    except ParseLimit:
+        raise GenerationError("The explanation exceeds the local structural planning limit.") from None
     selected, notes, images = [], [], []
     primary_terms = [(b.start, terms(b.text)) for b in primary]
+    explanation_terms = terms(explanation)
     for attachment in attachments:
         name, ext = attachment["name"], attachment["extension"]
         label_terms = terms(Path(name).stem)
-        if not label_terms.intersection(terms(explanation)):
+        if not label_terms.intersection(explanation_terms):
             notes.append("A supporting file was not selected: no filename match.")
             continue
         if ext in {"png", "jpg", "jpeg", "webp", "bmp"}:

@@ -1,6 +1,7 @@
 import asyncio
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import uuid4
 
@@ -87,15 +88,53 @@ def test_interrupted_jobs_are_not_replayed(settings):
             db.add(GenerationOutput(job_id=job.id, progress=40, stage="executing"))
             db.commit()
             job_id = job.id
+    partial = settings.storage_dir / "generation_runs" / job_id / "partial"
+    partial.mkdir(parents=True)
+    staging = settings.storage_dir / "videos" / f".delivery-{job_id}-partial"
+    staging.mkdir(parents=True)
+    unrelated = settings.storage_dir / "generation_runs" / str(uuid4())
+    unrelated.mkdir()
     with TestClient(create_app(settings)) as client:
         result = client.get(f"/api/v1/jobs/{job_id}").json()
         assert result["status"] == "failed" and result["stage"] == "interrupted"
         assert client.get(f"/api/v1/jobs/{job_id}/video").status_code == 404
+        assert not partial.exists() and not staging.exists() and unrelated.exists()
 
 
 def test_transition_graph_is_terminal():
     assert TRANSITIONS["accepted"] == {"queued", "cancelled", "failed"}
     assert not TRANSITIONS["completed"] and not TRANSITIONS["failed"] and not TRANSITIONS["cancelled"]
+
+
+def test_concurrent_jobs_are_isolated_and_running_job_can_cancel(settings, monkeypatch):
+    async def fake(job, explanation, instructions, attachments, root, cancel, progress):
+        await progress("executing", 40)
+        if explanation == "Cancel this job":
+            await cancel.wait()
+            raise asyncio.CancelledError()
+        await asyncio.sleep(.03)
+        folder = root / "videos" / job
+        folder.mkdir(parents=True)
+        (folder / "video.mp4").write_bytes(job.encode())
+        return {"intake_notes": []}
+    monkeypatch.setattr("backend.app.generation.manager.generate", fake)
+    with TestClient(create_app(settings)) as client:
+        first = post(client, "Cancel this job").json()["job_id"]
+        for _ in range(100):
+            if client.get(f"/api/v1/jobs/{first}").json()["stage"] == "executing":
+                break
+            time.sleep(.01)
+        else:
+            pytest.fail("Job did not start")
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            jobs = list(pool.map(lambda i: post(client, f"Explanation {i}").json()["job_id"], range(4)))
+        assert len(set(jobs + [first])) == 5
+        assert client.post(f"/api/v1/jobs/{first}/cancel").status_code == 202
+        assert wait(client, first)["status"] == "cancelled"
+        assert client.get(f"/api/v1/jobs/{first}/video").status_code == 404
+        for job in jobs:
+            assert wait(client, job)["status"] == "completed"
+            assert client.get(f"/api/v1/jobs/{job}/video").content == job.encode()
 
 
 @pytest.mark.parametrize("text,cap", [("A square has four equal sides.", "screen_content"),

@@ -11,6 +11,7 @@ from pathlib import Path
 import httpx
 
 from backend.app.engines.media import probe
+from experiments.quality_cases import CASES as QUALITY_CASES, EXPECTED_FAILURES
 
 CASES = {
     "programming": "# Java threads\nA Java thread runs a task. Calling start schedules the thread to run.\n\n```java\nclass Worker implements Runnable {\n  public void run() { }\n}\n```",
@@ -25,9 +26,13 @@ CASES = {
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--case", choices=[*CASES, "all"], default="all")
+    parser.add_argument("--suite", choices=["phase9", "quality"], default="phase9")
+    parser.add_argument("--case", choices=[*dict.fromkeys([*CASES, *QUALITY_CASES]), "all"], default="all")
     parser.add_argument("--output", type=Path, default=Path("storage/phase9_demos"))
     args = parser.parse_args()
+    cases = CASES if args.suite == "phase9" else QUALITY_CASES
+    if args.case != "all" and args.case not in cases:
+        parser.error("The selected case does not belong to this suite")
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
     with socket.socket() as sock:
@@ -53,12 +58,12 @@ def main():
                 time.sleep(0.2)
             else:
                 raise RuntimeError("Local API did not start")
-            for name, text in CASES.items():
+            for name, text in cases.items():
                 if args.case not in ("all", name):
                     continue
                 start = time.monotonic()
                 files = [("explanation", (None, text))]
-                if name == "mixed":
+                if name in {"mixed", "hybrid"}:
                     files.append(("files", ("mutex.md", b"A mutex protects a critical section from concurrent access.", "text/plain")))
                     from io import BytesIO
                     from PIL import Image, ImageDraw
@@ -98,7 +103,8 @@ def main():
         except subprocess.TimeoutExpired:
             server.kill()
             server.wait()
-    if any(r["status"] != "completed" for r in results.values()):
+    expected_failures = EXPECTED_FAILURES if args.suite == "quality" else set()
+    if any(r["status"] != ("failed" if name in expected_failures else "completed") for name, r in results.items()):
         raise SystemExit(1)
 
 

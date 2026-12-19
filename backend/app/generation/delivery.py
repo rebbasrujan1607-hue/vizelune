@@ -10,6 +10,8 @@ from ..orchestration.assets import digest
 from .pipeline import GenerationError
 
 MAX_VIDEO_BYTES = 500_000_000
+# Two video frames plus one AAC packet at the normalized output settings.
+SYNC_TOLERANCE_SECONDS = 2 / 24 + 1024 / 24000
 
 
 async def command(args, cwd, cancel, timeout=180):
@@ -39,7 +41,7 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
     final = video_root / str(job_id)
     if final.exists():
         raise GenerationError("A delivery already exists for this job.")
-    with tempfile.TemporaryDirectory(prefix=".delivery-", dir=video_root) as temp:
+    with tempfile.TemporaryDirectory(prefix=f".delivery-{job_id}-", dir=video_root) as temp:
         staging = Path(temp)
         names, total, expected_seconds = [], 0, 0.0
         for i, task in enumerate(renders):
@@ -54,7 +56,7 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
             audio = next((s for s in streams if s["codec_type"] == "audio"), None)
             if not video or not audio or not 0 < float(video.get("duration", 0)) <= 31:
                 raise GenerationError("A rendered scene has invalid media streams.")
-            expected_seconds += float(video["duration"])
+            expected_seconds += max(float(video["duration"]), float(audio.get("duration", 0)))
             total += source.stat().st_size
             if total > MAX_VIDEO_BYTES:
                 raise GenerationError("Video exceeds the local output limit.")
@@ -89,7 +91,8 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
             raise GenerationError("Final video is missing required streams.")
         video_duration = float(next(s["duration"] for s in streams if s["codec_type"] == "video"))
         audio_duration = float(next(s["duration"] for s in streams if s["codec_type"] == "audio"))
-        if abs(video_duration - expected_seconds) > 0.25 or abs(audio_duration - video_duration) > 0.3:
+        if (abs(video_duration - expected_seconds) > SYNC_TOLERANCE_SECONDS
+                or abs(audio_duration - video_duration) > SYNC_TOLERANCE_SECONDS):
             raise GenerationError("Final video timing differs from the scene timelines.")
         await command(["ffmpeg", "-v", "error", "-i", "video.mp4", "-f", "null", "-"], staging, cancel)
         if cancel.is_set():
@@ -101,5 +104,7 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
             final.rmdir()
             raise
         return {"duration_seconds": float(info["format"]["duration"]), "size_bytes": (final / "video.mp4").stat().st_size,
+                "video_duration_seconds": video_duration, "audio_duration_seconds": audio_duration,
+                "end_drift_seconds": round(audio_duration - video_duration, 6),
                 "video_codec": next(s["codec_name"] for s in streams if s["codec_type"] == "video"),
                 "audio_codec": next(s["codec_name"] for s in streams if s["codec_type"] == "audio")}

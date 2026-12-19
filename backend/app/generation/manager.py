@@ -1,7 +1,9 @@
 """Single local worker with bounded admission and explicit persistent transitions."""
 import asyncio
 import json
+import shutil
 from pathlib import Path
+from uuid import UUID
 
 from sqlalchemy import select
 
@@ -47,8 +49,25 @@ class JobManager:
             interrupted = list(db.scalars(select(GenerationJob.id).join(GenerationOutput).where(
                 GenerationJob.status.in_(["accepted", "queued", "processing"]))))
         for job_id in interrupted:
+            self.clean_interrupted(job_id)
             self.transition(job_id, "failed", "interrupted", 0, "Local generation was interrupted. Submit a new request.")
         self.worker = asyncio.create_task(self.work())
+
+    def clean_interrupted(self, job_id):
+        # Only remove temporary paths belonging to a known interrupted job.
+        try:
+            if str(UUID(job_id)) != job_id:
+                return
+        except ValueError:
+            return
+        root = self.settings.storage_dir.resolve()
+        runs, videos = root / "generation_runs", root / "videos"
+        candidates = [runs / job_id] if runs.resolve().is_relative_to(root) else []
+        if videos.is_dir() and videos.resolve().is_relative_to(root):
+            candidates.extend(videos.glob(f".delivery-{job_id}-*"))
+        for path in candidates:
+            if path.is_dir() and not path.is_symlink() and path.resolve().is_relative_to(root):
+                shutil.rmtree(path, ignore_errors=True)
 
     def submit(self, job_id):
         if self.queue.full():

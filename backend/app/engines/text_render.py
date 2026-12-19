@@ -3,11 +3,24 @@ import subprocess
 import tempfile
 import textwrap
 import re
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 from .common import ExperimentError
+
+CODE_LEX = re.compile(r'''("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|//.*|\#.*|\b\w+\b|.)''')
+KEYWORDS = set("class public private protected static void return new int for if else while def import from "
+               "as struct const auto double float bool break continue try except async await".split())
+
+
+def code_tokens(value):
+    for token in CODE_LEX.findall(value):
+        color = ("#64748b" if token.startswith(("//", "#")) else
+                 "#166534" if token.startswith(('"', "'")) else
+                 "#6948c5" if token in KEYWORDS else "#282039")
+        yield token, color
 
 
 def font(size, mono=False):
@@ -19,11 +32,74 @@ def font(size, mono=False):
     raise ExperimentError("A supported local font is required")
 
 
-def render_text(ctx, manifest, audio_key, image_key=None):
+def diagram_panel(data, progress=1.0):
+    """Rasterize bounded E13/E14 results without launching a browser per scene."""
+    panel = Image.new("RGB", (310, 264), "white")
+    draw = ImageDraw.Draw(panel)
+    small = font(12)
+    if "points" in data:
+        points = data["points"]
+        if not 2 <= len(points) <= 1000 or any(len(p) != 2 for p in points):
+            raise ExperimentError("Invalid graph points")
+        xs, ys = zip(*points)
+        if min(xs) == max(xs) or min(ys) == max(ys):
+            raise ExperimentError("Invalid graph range")
+        def coord(x, y):
+            return (48 + 244*(x-min(xs))/(max(xs)-min(xs)), 218 - 182*(y-min(ys))/(max(ys)-min(ys)))
+        draw.line([(48, 25), (48, 218), (292, 218)], fill="#423950", width=2)
+        visible = points[:max(1, min(len(points), math.ceil(len(points) * progress)))]
+        if len(visible) > 1:
+            draw.line([coord(x, y) for x, y in visible], fill="#6948c5", width=3)
+        for x, y in visible:
+            px, py = coord(x, y)
+            draw.ellipse((px-3, py-3, px+3, py+3), fill="#6948c5")
+        for x in (min(xs), max(xs)):
+            px, _ = coord(x, min(ys))
+            draw.text((px, 232), f"{x:g}", font=small, anchor="mm", fill="#282039")
+        for y in (min(ys), max(ys)):
+            _, py = coord(min(xs), y)
+            draw.text((43, py), f"{y:g}", font=small, anchor="rm", fill="#282039")
+        draw.text((170, 251), "x", font=small, anchor="mm", fill="#282039")
+        draw.text((12, 12), "y", font=small, fill="#282039")
+        return panel
+    nodes, edges = data.get("nodes"), data.get("edges")
+    if not isinstance(nodes, dict) or not isinstance(edges, list) or not 1 <= len(nodes) <= 8:
+        raise ExperimentError("Unsupported diagram size")
+    if len(edges) > 8 or any(len(e) != 3 or e[0] not in nodes or e[1] not in nodes for e in edges):
+        raise ExperimentError("Invalid diagram edges")
+    # The application currently compiles prerequisite trees. Reject larger shapes
+    # instead of clipping labels or inventing relationships.
+    if len(nodes) > 2 or len(edges) > 1:
+        raise ExperimentError("Only two-node prerequisite diagrams are supported")
+    positions = {key: (155, 60 + i*150) for i, key in enumerate(nodes)}
+    for a, b, label in edges:
+        x1, y1 = positions[a]
+        x2, y2 = positions[b]
+        if y2 <= y1:
+            raise ExperimentError("Diagram order is invalid")
+        draw.line((x1, y1+26, x2, y2-26), fill="#6948c5", width=3)
+        draw.polygon([(x2, y2-26), (x2-5, y2-36), (x2+5, y2-36)], fill="#6948c5")
+        if label:
+            draw.text((x1+8, (y1+y2)//2), label, font=small, anchor="lm", fill="#423950")
+    for key, label in nodes.items():
+        x, y = positions[key]
+        lines = textwrap.wrap(label, width=25)
+        if not 1 <= len(lines) <= 3:
+            raise ExperimentError("Diagram label exceeds readable bounds")
+        draw.rounded_rectangle((25, y-26, 285, y+26), radius=8, fill="#eee7ff", outline="#6948c5", width=2)
+        draw.multiline_text((x, y), "\n".join(lines), font=font(15), anchor="mm", align="center", fill="#282039")
+    return panel
+
+
+def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
     if not audio_key or any(l["kind"] not in ("text", "code", "formula") for l in manifest["layers"]):
         raise ExperimentError("Text renderer requires narration and source text layers")
     path = ctx.destination("mp4")
     panel = None
+    if image_key and diagram_data:
+        raise ExperimentError("Only one visual panel is supported")
+    if diagram_data:
+        panel = diagram_panel(diagram_data)
     if image_key:
         if image_key not in ctx.published or ctx.source(image_key).suffix.lower() != ".png":
             raise ExperimentError("Only validated E15 image assets may be displayed")
@@ -32,8 +108,10 @@ def render_text(ctx, manifest, audio_key, image_key=None):
             panel = source.convert("RGB")
             panel.thumbnail((280, 240))
     fps, frames = manifest["fps"], manifest["frames"]
+    reveal = bool(diagram_data and "points" in diagram_data and frames >= 3)
     boundaries = sorted({0, frames, *(l[k] for l in manifest["layers"] for k in ("start", "end")),
-                         *(c[k] for c in manifest["cues"] for k in ("start", "end"))})
+                         *(c[k] for c in manifest["cues"] for k in ("start", "end")),
+                         *([frames//3, 2*frames//3] if reveal else [])})
     if len(boundaries) > 240 or boundaries[0] != 0 or boundaries[-1] != frames:
         raise ExperimentError("Text scene exceeds frame bounds")
     with tempfile.TemporaryDirectory(prefix="frames-", dir=ctx.root) as temp:
@@ -44,7 +122,8 @@ def render_text(ctx, manifest, audio_key, image_key=None):
             draw = ImageDraw.Draw(image)
             draw.rectangle((0, 0, 640, 7), fill="#7956c8")
             if panel:
-                image.paste(panel, (480 - panel.width//2, 150 - panel.height//2))
+                shown = diagram_panel(diagram_data, (start+1)/frames) if reveal else panel
+                image.paste(shown, (480 - shown.width//2, 150 - shown.height//2))
             for layer in manifest["layers"]:
                 if layer["start"] <= start < layer["end"]:
                     value = layer.get("text", "")
@@ -58,8 +137,7 @@ def render_text(ctx, manifest, audio_key, image_key=None):
                         raise ExperimentError("Text exceeds readable width")
                     if layer["kind"] == "code":
                         x = layer["x"] - draw.textlength(value, font=face)/2
-                        for token in re.findall(r"\w+|[^\w]", value):
-                            color = "#6948c5" if token in {"class", "public", "void", "return", "new", "int", "for", "if", "def", "import"} else "#282039"
+                        for token, color in code_tokens(value):
                             draw.text((x, layer["y"]), token, font=face, anchor="lm", fill=color)
                             x += draw.textlength(token, font=face)
                     else:

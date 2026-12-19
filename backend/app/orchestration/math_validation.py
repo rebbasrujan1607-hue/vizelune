@@ -1,5 +1,6 @@
 """Independent coefficient checks for a bounded subset of E11 results."""
 from fractions import Fraction
+import ast
 
 
 def coefficients(node, depth=0):
@@ -34,8 +35,45 @@ def coefficients(node, depth=0):
     raise ValueError("Outside verification subset")
 
 
+def result_tree(text):
+    """Parse a small polynomial result as data; never evaluate expression text."""
+    if not isinstance(text, str) or len(text) > 1000:
+        raise ValueError("Invalid polynomial result")
+    def visit(node, depth=0):
+        if depth > 8:
+            raise ValueError("Polynomial result exceeds depth")
+        if isinstance(node, ast.Constant) and type(node.value) is int and abs(node.value) <= 10000:
+            return ["int", node.value]
+        if isinstance(node, ast.Name) and node.id == "x":
+            return ["symbol", "x"]
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return ["mul", ["int", -1], visit(node.operand, depth+1)]
+        if isinstance(node, ast.BinOp):
+            left, right = visit(node.left, depth+1), visit(node.right, depth+1)
+            if isinstance(node.op, (ast.Add, ast.Mult)):
+                return ["add" if isinstance(node.op, ast.Add) else "mul", left, right]
+            if isinstance(node.op, ast.Sub):
+                return ["add", left, ["mul", ["int", -1], right]]
+            if isinstance(node.op, ast.Pow) and right[0] == "int":
+                return ["pow", left, right[1]]
+        raise ValueError("Unsupported polynomial result")
+    try:
+        return visit(ast.parse(text, mode="eval").body)
+    except (SyntaxError, RecursionError) as exc:
+        raise ValueError("Invalid polynomial result") from exc
+
+
 def verify(arguments, data):
     operation = arguments["operation"]
+    if operation == "simplify":
+        try:
+            expected = coefficients(arguments["tree"])
+            actual = coefficients(result_tree(data.get("exact")))
+        except ValueError:
+            return False
+        if {k: v for k, v in expected.items() if v} != {k: v for k, v in actual.items() if v}:
+            raise ValueError("Polynomial result differs from coefficient check")
+        return True
     if operation not in {"differentiate", "integrate", "evaluate"}:
         return False
     try:

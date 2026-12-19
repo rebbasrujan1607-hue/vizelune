@@ -94,6 +94,14 @@ Tier 0 (default): own algorithms and specialist tools. Tier 1: optional free mod
 
 E04 now organizes primary text and selectively linked supporting text into traceable concepts and objectives. E06 plans strategies and typed scenes; E08, E10, E11, E13 and E17 contribute only where supported. E21 and E22 record structural review and bounded source mapping corrections. E07 compilation remains explicit. Conditional semantic tasks use Phase 7 routing and offline fixtures only; live inference is not authorized. See [Intelligence Core](intelligence/README.md) for boundaries and verification. Public API, UI, database schema and the 24-engine registry remain unchanged.
 
+## Phase 10 quality evidence
+
+The existing E07 execution graph now feeds a quality audit before delivery. It compares source ranges with executed render manifests, narration scripts and captions; it checks bounded domain results independently. This evidence is persisted with the job alongside stage timing. It does not verify spoken meaning or factual accuracy.
+
+E17 exposes local model-predicted token timing to E18 when complete and monotonic. E18 falls back to proportional timing otherwise. Static E13/E14 results use a bounded Pillow panel in E23's FFmpeg path, avoiding a browser bundle per scene. The existing Remotion adapter remains available for authored animation experiments. No engine IDs, public contracts, UI design or provider permissions change.
+
+See [quality evaluation](quality/README.md) for evidence boundaries and operational limits.
+
 ## Deployment
 
 Local-first modular monolith with a bounded in-process generation worker. React/TypeScript/Vite, Python/FastAPI, SQLite, local storage and programmatic rendering. Keep provider credentials and user assets out of Git. Do not run arbitrary untrusted code until adequate sandboxing is implemented.

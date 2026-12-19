@@ -6,7 +6,7 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 ## Current phase
 
-**Phase 9 — Complete multimedia pipeline implemented for review.** The job worker connects the Intelligence Core, Decision Engine and E07 adapters to local narration, scene rendering and MP4 delivery. Architecture baseline: V3.3. Live AI calls are disabled. One earlier Luna verification attempt returned an error with unknown provider outcome; its $0.00151125 ledger reservation remains uncertain. See the [pipeline guide](docs/generation/README.md), [Intelligence Core](docs/intelligence/README.md) and [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
+**Phase 10 — Quality evaluation and optimization implemented for review.** The local worker checks source passages against executed manifests and narration scripts, measures stream timing, and reports limited deterministic checks. Educational accuracy and spoken meaning remain unverified. Architecture baseline: V3.3. Live AI calls are disabled; the $0.00151125 uncertain reservation remains unchanged. See the [quality report](docs/quality/verification.md), [pipeline guide](docs/generation/README.md) and [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
@@ -125,6 +125,7 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 7: offline provider infrastructure implemented for review; live inference requires separate authorization. See [AI infrastructure](docs/ai/README.md).
 - Phase 8: internal Intelligence Core planning and offline verification implemented for review. See [Intelligence Core](docs/intelligence/README.md).
 - Phase 9: local multimedia pipeline implemented and verified for supported examples; final developer review pending. See [pipeline verification](docs/generation/README.md).
+- Phase 10: quality evaluation and local optimizations implemented for review. See [quality methodology](docs/quality/README.md).
 
 Run the prepared, local narrated demonstration from the repository root after installing the optional tools and model described in the [experiment guide](docs/engines/README.md):
 

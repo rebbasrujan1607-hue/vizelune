@@ -10,12 +10,17 @@ def text_scene_layout(scene_id, plan_id, text, duration_us, audio, cues=(), fiel
     lines = []
     for line in text.splitlines():
         lines.extend(textwrap.wrap(line, width=22 if image else 48, replace_whitespace=False, drop_whitespace=False) or [""])
-    pages = [lines[i:i+4] for i in range(0, len(lines), 4)]
+    page_count = (len(lines) + 3) // 4
+    page_size = (len(lines) + page_count - 1) // page_count if page_count else 1
+    pages = [lines[i:i+page_size] for i in range(0, len(lines), page_size)]
     if not pages or len(pages) > 8:
         raise ValueError("Source scene exceeds page limit")
     layers = []
+    weights = [sum(max(1, len(line.strip())) for line in page) for page in pages]
+    total, elapsed = sum(weights), 0
     for i, page in enumerate(pages):
-        start, end = round(i * duration_us / len(pages)), round((i+1) * duration_us / len(pages))
+        start, end = round(elapsed * duration_us / total), round((elapsed + weights[i]) * duration_us / total)
+        elapsed += weights[i]
         for j, line in enumerate(page):
             if line.strip():
                 layers.append({"kind": kind, "text": line, "x": 160 if image else 320, "y": 62 + j*38,
@@ -25,7 +30,8 @@ def text_scene_layout(scene_id, plan_id, text, duration_us, audio, cues=(), fiel
                 or any(not isinstance(row, list) or len(row) not in (2, 3)
                        or any(type(bit) is not int or bit not in (0, 1) for bit in row) for row in gate_table)):
             raise ValueError("Invalid ideal gate table")
-        labels = [gate.upper() + " gate (ideal)", "Input / output", *["   ".join(map(str, row)) for row in gate_table]]
+        labels = [gate.upper() + " gate (ideal)", "A | OUT" if gate == "not" else "A  B | OUT",
+                  *["   ".join(map(str, row)) for row in gate_table]]
         half = duration_us // 2
         layers = [{**layer, "start_us": half + layer["start_us"] // 2,
                    "end_us": half + layer["end_us"] // 2} for layer in layers]

@@ -1,0 +1,148 @@
+"""Evidence from the executed scene manifests, separate from planned coverage."""
+import itertools
+import re
+import ast
+
+from ..intelligence.knowledge import key
+from .pipeline import GenerationError, narration_text
+
+
+def compact(text):
+    return "".join(text.split())
+
+
+def gate_expected(gate, bits):
+    a = bool(bits[0])
+    if gate == "not":
+        return int(not a)
+    b = bool(bits[1])
+    return int({"and": a and b, "or": a or b, "nand": not (a and b),
+                "nor": not (a or b), "xor": a != b, "xnor": a == b}[gate])
+
+
+def verify_gate(gate, rows):
+    if gate not in {"and", "or", "nand", "nor", "xor", "xnor", "not"}:
+        return False
+    width = 1 if gate == "not" else 2
+    expected = {(*bits, gate_expected(gate, bits)) for bits in itertools.product((0, 1), repeat=width)}
+    return (isinstance(rows, list) and len(rows) == len(expected)
+            and all(isinstance(r, list) and all(type(v) is int for v in r) for r in rows)
+            and {tuple(r) for r in rows} == expected)
+
+
+def explicit_gate_claim(text, gate):
+    """Check only the explicit 'inputs one and zero, output is zero' form."""
+    m = re.search(r"(?i)for inputs (zero|one|0|1) and (zero|one|0|1),?\s*(?:the )?output is (zero|one|0|1)\b", text)
+    if not m or gate == "not":
+        return None
+    values = {"zero": 0, "one": 1, "0": 0, "1": 1}
+    a, b, out = (values[x.lower()] for x in m.groups())
+    return gate_expected(gate, (a, b)) == out
+
+
+def python_structure(source, nodes):
+    """Compare E08 locations to Python's independent parser, without executing code."""
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        return False
+    kinds = {ast.ClassDef: "class_definition", ast.FunctionDef: "function_definition",
+             ast.AsyncFunctionDef: "function_definition", ast.For: "for_statement",
+             ast.While: "while_statement", ast.If: "if_statement"}
+    found = {(n["type"], n["start_line"]) for n in nodes}
+    return all((kinds[type(n)], n.lineno) in found for n in ast.walk(tree) if type(n) in kinds)
+
+
+def audit(plan, execution, results, renders):
+    """Check source text against executed render manifests and narration scripts.
+
+    This does not recognize speech, read pixels, or certify the meaning of a claim.
+    """
+    tasks = {t.task_id: t for t in execution.tasks}
+    blocks = {key("con", b): b for b in plan.blocks if b.source_id == "src_primary"}
+    structures = {s.concept_id: s for s in plan.prepared.structures}
+    concepts = {c.concept_id: c for c in plan.decision.bundle.concepts}
+    scenes = plan.decision.bundle.scene_plan.scenes
+    objective_rows, checks, audiovisual = {}, [], []
+    originals = {"src_primary": plan.original.explanation, **{s.source_id: s.text for s in plan.original.supporting}}
+    for scene, render_id in zip(scenes, renders, strict=True):
+        manifest = results[render_id]["data"]["manifest"]
+        layers = compact(" ".join(l.get("text", "") for l in manifest["layers"]))
+        captions = compact(" ".join(c["text"] for c in manifest["cues"]))
+        scene_tasks = [t for t in tasks.values() if t.scene_id == scene.scene_id]
+        voice = next(t for t in scene_tasks if t.request.capability == "narration_specification")
+        script = compact(voice.request.payload.content)
+        voice_data = results[voice.task_id]["data"]
+        cues = manifest["cues"]
+        previous, gaps = 0, []
+        for cue in cues:
+            if not previous <= cue["start"] < cue["end"] <= manifest["frames"]:
+                raise GenerationError("Rendered subtitle timing is invalid.")
+            gaps.append(cue["start"] - previous)
+            previous = cue["end"]
+        gaps.append(manifest["frames"] - previous)
+        if any(not 0 <= layer["y"] < 280 for layer in manifest["layers"]):
+            raise GenerationError("A visual layer exceeds the subtitle safe area.")
+        audiovisual.append({"scene_id": scene.scene_id, "narration_us": voice_data["duration_us"],
+            "frames": manifest["frames"], "fps": manifest["fps"], "cue_count": len(cues),
+            "scene_padding_us": round(manifest["frames"] * 1_000_000 / manifest["fps"]) - voice_data["duration_us"],
+            "cue_intervals_frames": [[c["start"], c["end"]] for c in cues],
+            "max_caption_gap_frames": max(gaps), "caption_intervals_valid": True,
+            "audio_metrics": voice_data.get("metrics", {})})
+        for task in scene_tasks:
+            cap, data = task.request.capability, results.get(task.task_id, {}).get("data", {})
+            if cap == "simulation_specification":
+                valid = verify_gate(task.arguments["gate"], data.get("truth_table"))
+                claim = explicit_gate_claim(" ".join(blocks[c].text for c in scene.concept_ids), task.arguments["gate"])
+                if not valid or claim is False:
+                    raise GenerationError("A digital gate result conflicts with the supported Boolean check.")
+                checks.append({"scene_id": scene.scene_id, "check": "ideal_gate_table",
+                               "state": "passed", "explicit_claim": "passed" if claim else "unverified"})
+            elif cap == "math_calculation":
+                evidence = results[task.task_id].get("validation", [])
+                checks.append({"scene_id": scene.scene_id, "check": "polynomial_coefficients",
+                               "state": "passed" if "polynomial_coefficient_check" in evidence else "unverified"})
+            elif cap == "code_analysis":
+                source = task.request.payload.code.text.split("\n")
+                nodes = data.get("nodes", [])
+                valid = not data.get("syntax_errors", True) and bool(nodes) and all(
+                    1 <= n["start_line"] <= n["end_line"] <= len(source) and
+                    (not n.get("name") or n["name"] in "\n".join(source[n["start_line"]-1:n["end_line"]]))
+                    for n in nodes)
+                if task.request.payload.code.language == "python":
+                    valid = valid and python_structure(task.request.payload.code.text, nodes)
+                if not valid:
+                    raise GenerationError("Code structure does not match the source.")
+                checks.append({"scene_id": scene.scene_id, "check": "code_source_locations", "state": "passed",
+                               "runtime_behavior": "not_executed"})
+            elif cap == "graph_specification":
+                expected = [list(p) for p in task.arguments["points"]]
+                if data.get("points") != expected:
+                    raise GenerationError("Graph points differ from the source data.")
+                checks.append({"scene_id": scene.scene_id, "check": "graph_points", "state": "passed"})
+        for cid in scene.concept_ids:
+            source = [(blocks[cid].reference(), blocks[cid].text)]
+            source.extend((ref, part.text) for part in structures[cid].parts for ref in part.sources
+                          if ref.source_id != "src_primary")
+            for objective in concepts[cid].learning_objectives:
+                rows = objective_rows.setdefault(objective.objective_id, [])
+                for ref, text in source:
+                    expected = compact(narration_text(text))
+                    locator = ref.model_dump(mode="json").get("locator") or {}
+                    original = originals.get(ref.source_id, "")
+                    present = (locator.get("kind") == "text_range"
+                               and original[locator["start"]:locator["end"]] == text)
+                    row = {"scene_id": scene.scene_id, "source": ref.model_dump(mode="json"),
+                           "source_present": bool(expected and present), "extracted": True, "planned": True,
+                           "render_manifest": bool(expected and expected in layers),
+                           "narration_script": bool(expected and expected in script),
+                           "caption_text": bool(expected and expected in captions),
+                           "semantic_correctness": "unverified", "spoken_audio": "not_transcribed"}
+                    if not all(row[k] for k in ("source_present", "render_manifest", "narration_script", "caption_text")):
+                        raise GenerationError("A source passage is missing from a rendered scene or narration script.")
+                    rows.append(row)
+    expected_ids = {o.objective_id for c in concepts.values() for o in c.learning_objectives}
+    if set(objective_rows) != expected_ids:
+        raise GenerationError("A learning objective is missing from the executed scenes.")
+    return {"objectives": objective_rows, "domain_checks": checks, "audiovisual": audiovisual,
+            "scope": "Manifest and script evidence; rendered pixels and spoken meaning are not independently verified."}
