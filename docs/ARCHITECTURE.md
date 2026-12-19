@@ -88,7 +88,11 @@ E07 connects the deterministic planner to allowlisted Phase 4 adapters. The [orc
 
 ## Model routing
 
-Tier 0 (default): own algorithms and specialist tools. Tier 1: optional free models. Tier 2: Luna for semantic assistance. Tier 3: Terra for advanced work. Tier 4: Sol only with explicit authorization. Tiers are alternatives, not mandatory stages. Phase 7 adds an optional backend provider and budget ledger; live calls default off and require a single-use spending authorization. See [AI infrastructure](ai/README.md). The full Intelligence Core remains future work.
+Tier 0 (default): own algorithms and specialist tools. Tier 1: optional free models. Tier 2: Luna for semantic assistance. Tier 3: Terra for advanced work. Tier 4: Sol only with explicit authorization. Tiers are alternatives, not mandatory stages. Phase 7 adds an optional backend provider and budget ledger; live calls default off and require a single-use spending authorization. See [AI infrastructure](ai/README.md).
+
+## Phase 8 Intelligence Core
+
+E04 now organizes primary text and selectively linked supporting text into traceable concepts and objectives. E06 plans strategies and typed scenes; E08, E10, E11, E13 and E17 contribute only where supported. E21 and E22 record structural review and bounded source mapping corrections. E07 compilation remains explicit. Conditional semantic tasks use Phase 7 routing and offline fixtures only; live inference is not authorized. See [Intelligence Core](intelligence/README.md) for boundaries and verification. Public API, UI, database schema and the 24-engine registry remain unchanged.
 
 ## Deployment
 

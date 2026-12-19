@@ -1,6 +1,6 @@
 # Phase 7: external semantic assistance
 
-Implemented for offline review. V3.3, E01–E24, contract 1.0.0 and the public job API remain unchanged. No Phase 8 Intelligence Core or public generation endpoint is implemented.
+Implemented for offline review. V3.3, E01–E24, contract 1.0.0 and the public job API remain unchanged. Phase 8 uses the provider boundary with offline fixtures only; no public generation endpoint is implemented.
 
 ## Boundaries
 

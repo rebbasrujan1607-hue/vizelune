@@ -6,7 +6,7 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 ## Current phase
 
-**Phase 7 — external AI infrastructure implemented for offline review.** Phases 1–6 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. Live AI calls are disabled by default. One approved Luna verification attempt returned an error with unknown provider outcome; its $0.00151125 ledger reservation remains uncertain. See the [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
+**Phase 8 — Intelligence Core integration implemented for offline review.** The internal planner organizes pasted explanations into traceable concepts and scenes. The public workspace and job API remain unchanged. Architecture baseline: V3.3. Live AI calls are disabled by default. One earlier Luna verification attempt returned an error with unknown provider outcome; its $0.00151125 ledger reservation remains uncertain. See [Intelligence Core](docs/intelligence/README.md) and the [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
@@ -120,6 +120,7 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 5: completed and approved for closure; see [Decision Engine](docs/decision/README.md) and [evaluation](docs/decision/evaluation.md).
 - Phase 6: completed and approved at experimental maturity; see [orchestration guide](docs/orchestration/README.md).
 - Phase 7: offline provider infrastructure implemented for review; live inference requires separate authorization. See [AI infrastructure](docs/ai/README.md).
+- Phase 8: internal Intelligence Core planning and offline verification implemented for review. See [Intelligence Core](docs/intelligence/README.md).
 
 Run the prepared, local narrated demonstration from the repository root after installing the optional tools and model described in the [experiment guide](docs/engines/README.md):
 

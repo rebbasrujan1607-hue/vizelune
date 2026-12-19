@@ -14,6 +14,7 @@
 - Phase 6 — completed and approved at experimental maturity. See [orchestration guide](orchestration/README.md).
 - Phase 7 — offline provider infrastructure implemented for review. See [AI infrastructure](ai/README.md). Live inference requires separate authorization.
 - One separately approved live Luna verification was attempted; it returned `provider_error` without usage details. Its $0.00151125 reservation remains uncertain and actual billing is unknown. No further live calls are authorized until reconciliation and separate approval.
+- Phase 8 — Intelligence Core integration implemented for offline review. See [the workflow and limitations](intelligence/README.md). Phase 9 has not started.
 
 This project is approved for local development, not described as production-ready.
 
@@ -39,9 +40,15 @@ E07 resolves a shared capability catalog, compiles prepared operational inputs, 
 
 ## Phase 7 implementation
 
-The optional OpenAI Responses adapter, deterministic router, typed semantic interface, conservative pricing and local transactional budget ledger are implemented. Live calls default off and require a single-use approval. The public API and UI remain unchanged. Full Intelligence Core integration is reserved for Phase 8. Offline verification passed 232 backend tests (28 new), 10 frontend tests, lint, build, schema, compilation and dependency checks. See [AI infrastructure and verification](ai/README.md) for limits and outstanding live checks.
+The optional OpenAI Responses adapter, deterministic router, typed semantic interface, conservative pricing and local transactional budget ledger are implemented. Live calls default off and require a single-use approval. The public API and UI remain unchanged. Offline verification passed 232 backend tests (28 new), 10 frontend tests, lint, build, schema, compilation and dependency checks. See [AI infrastructure and verification](ai/README.md) for limits and outstanding live checks.
 
 The 2026-12-19 live verification attempt produced only a sanitized `provider_error`; provider status, error type/code, SDK exception category, request ID and usage were not preserved. The diagnostic correction now records bounded error metadata without messages, bodies, headers, credentials or request content. An additive ledger migration preserves the existing uncertain reservation. Provider-side evidence is still required to reconcile it.
+
+## Phase 8 implementation
+
+E04 now organizes source-linked concepts, explicit objectives and dependencies, with conditional local code, logic, math, relationship and narration planning. E06 produces existing typed scenes; E21 and E22 record structural review and bounded mapping corrections. E07 compilation is explicit. Offline semantic fixtures exercise the Phase 7 adapter and budget service against an in-memory SDK stand-in and temporary ledger. No real provider call or change to the uncertain reservation occurred.
+
+Five synthetic examples produced 14 objectives and 14 scenes with all objectives structurally planned. Java syntax, bounded polynomial and explicit mind-map tasks also ran through E07 locally. The parser cannot establish factual truth, infer all implicit objectives or process arbitrary files. The public API remains unchanged; full multimedia integration is deferred. The final suite passed 271 backend tests (35 new) and 10 frontend tests; lint, TypeScript, build, schema, compilation and dependency checks passed. See [Intelligence Core](intelligence/README.md) for limitations and the existing warning.
 
 ## Phase 3 implementation
 
@@ -141,7 +148,7 @@ npm run build
 
 ## Approval and next phase
 
-Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 — Individual Engine Development and Experimentation — is closed with developer approval at experimental maturity. Phase 5 — Decision Engine — is closed with developer approval. Phase 6 — Tool Registry and Orchestrator — is closed at experimental maturity with developer approval. Phase 7 is implemented for offline review; live inference requires explicit approval. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
+Phase 2 is closed for local development with developer approval. Phase 3 — Universal Scene Specifications and Engine Communication Contracts — is closed with developer approval. Phase 4 — Individual Engine Development and Experimentation — is closed with developer approval at experimental maturity. Phase 5 — Decision Engine — is closed with developer approval. Phase 6 — Tool Registry and Orchestrator — is closed at experimental maturity with developer approval. Phase 7 is closed for offline infrastructure with live inference unresolved. Phase 8 is implemented for offline review; Phase 9 awaits separate authorization. `docs/API_CHECKPOINT.md` remains mandatory before any future paid API use.
 
 ## Development process for future phases
 

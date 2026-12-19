@@ -206,9 +206,10 @@ def _expression(node, depth=0, budget=None):
 def _math_worker(pipe, tree, operation, value, expression):
     try:
         import sympy as s
+        from ..decision.prepared import MathInput
+        # Compare the bounded syntax tree, not SymPy's reordered display string.
+        MathInput(expression=expression, tree=tree)
         expr = _expression(tree)
-        if str(expr).replace("**", "^").replace(" ", "") != expression.replace(" ", ""):
-            raise ExperimentError("Structured expression differs from contract text")
         x = s.Symbol("x")
         if operation == "simplify":
             result = s.simplify(expr)

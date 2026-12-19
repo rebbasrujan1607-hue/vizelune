@@ -64,6 +64,10 @@ class Provider(Protocol):
 
 
 class OpenAIProvider:
+    def __init__(self, client_factory=None):
+        # Dependency injection permits offline SDK boundary tests with no network client.
+        self._client_factory = client_factory
+
     async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None):
         if not isinstance(permit, _LivePermit):
             raise ProviderFailure("live_not_authorized", rejected=True)
@@ -71,7 +75,8 @@ class OpenAIProvider:
         import openai
 
         try:
-            client = openai.AsyncOpenAI(base_url="https://api.openai.com/v1", max_retries=0, timeout=30.0)
+            factory = self._client_factory or openai.AsyncOpenAI
+            client = factory(base_url="https://api.openai.com/v1", max_retries=0, timeout=30.0)
         except openai.OpenAIError as exc:
             raise ProviderFailure("credentials_unavailable", rejected=True,
                                   diagnostics=from_sdk_exception(exc)) from None
