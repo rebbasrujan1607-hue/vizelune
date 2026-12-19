@@ -14,7 +14,8 @@
 - Phase 6 — completed and approved at experimental maturity. See [orchestration guide](orchestration/README.md).
 - Phase 7 — offline provider infrastructure implemented for review. See [AI infrastructure](ai/README.md). Live inference requires separate authorization.
 - One separately approved live Luna verification was attempted; it returned `provider_error` without usage details. Its $0.00151125 reservation remains uncertain and actual billing is unknown. No further live calls are authorized until reconciliation and separate approval.
-- Phase 8 — Intelligence Core integration implemented for offline review. See [the workflow and limitations](intelligence/README.md). Phase 9 has not started.
+- Phase 8 — Intelligence Core integration implemented for offline review. See [the workflow and limitations](intelligence/README.md).
+- Phase 9 — local multimedia pipeline implemented and verified for supported examples; ready for developer review. See [pipeline guide](generation/README.md) and [verification report](generation/verification.md). Phase 10 has not started.
 
 This project is approved for local development, not described as production-ready.
 

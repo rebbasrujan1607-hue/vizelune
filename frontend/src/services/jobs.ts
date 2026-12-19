@@ -21,6 +21,10 @@ export type JobDetails = {
   attachments: JobAttachment[]
   generation_available: boolean
   error_message: string | null
+  progress?: number | null
+  stage?: string | null
+  video_url?: string | null
+  diagnostics?: string[]
 }
 
 type APIErrorPayload = { error?: { message?: string } }
@@ -67,4 +71,9 @@ export async function createGenerationJob(
 export async function getGenerationJob(jobId: string): Promise<JobDetails> {
   const response = await sendRequest(`/api/v1/jobs/${encodeURIComponent(jobId)}`)
   return readResponse<JobDetails>(response)
+}
+
+export async function cancelGenerationJob(jobId: string): Promise<void> {
+  const response = await sendRequest(`/api/v1/jobs/${encodeURIComponent(jobId)}/cancel`, { method: 'POST' })
+  await readResponse(response)
 }

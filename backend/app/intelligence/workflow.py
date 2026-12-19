@@ -18,16 +18,18 @@ LIMITATIONS = [
 ]
 
 
-def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None) -> IntelligencePlan:
+def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None, block_chars=3500) -> IntelligencePlan:
+    if not 200 <= block_chars <= 3500:
+        raise ValueError("Invalid planning block size")
     data = IntelligenceInput.model_validate(data.model_dump())
     fixtures = [SemanticFixture.model_validate(f.model_dump()) for f in fixtures]
     try:
-        primary, selected, problems = parse_input(data)
+        primary, selected, problems = parse_input(data, block_chars)
     except ParseLimit as exc:
         return IntelligencePlan(original=data, blocks=[], findings=[Finding(concept_id="con_input",
             category="coverage", detail=str(exc))], annotations=[], semantic_results=[], decision=None,
             review_passed=False, limitations=LIMITATIONS[:])
-    decision_input, findings, notes, math_operations = organize(data, primary, selected)
+    decision_input, findings, notes, math_operations = organize(data, primary, selected, block_chars < 3500)
     decision_input.language = data.language
     for problem in problems:
         findings.append(Finding(concept_id="con_input", category="missing_context", detail=problem))

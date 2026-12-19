@@ -16,6 +16,7 @@ class Settings:
     max_instructions_codepoints: int = INPUT_LIMITS["instructionsCodePoints"]
     multipart_overhead_bytes: int = 1_000_000
     upload_chunk_bytes: int = 1024 * 1024
+    generation_enabled: bool = False
 
     @property
     def uploads_dir(self) -> Path:
@@ -39,4 +40,4 @@ class Settings:
             "VIZELUNE_DATABASE_URL",
             f"sqlite:///{(storage_dir / 'vizelune.sqlite3').resolve().as_posix()}",
         )
-        return cls(storage_dir=storage_dir, database_url=database_url)
+        return cls(storage_dir=storage_dir, database_url=database_url, generation_enabled=True)

@@ -6,7 +6,7 @@ from .registry import verify_snapshot
 from .scheduler import run
 
 
-async def execute_plan(plan, snapshot, storage, sources=None, cancel=None):
+async def execute_plan(plan, snapshot, storage, sources=None, cancel=None, on_progress=None):
     plan = ExecutionPlan.model_validate(plan.model_dump())
     verify_snapshot(snapshot)
     if snapshot.reference or plan.snapshot_id != snapshot.snapshot_id:
@@ -24,4 +24,4 @@ async def execute_plan(plan, snapshot, storage, sources=None, cancel=None):
     assets.task_outputs = {}
     for key, path in (sources or {}).items():
         assets.register_source(key, path)
-    return await run(plan, snapshot, assets, cancel)
+    return await run(plan, snapshot, assets, cancel, on_progress=on_progress)

@@ -28,7 +28,7 @@ def classify(text, fenced, language):
     return "explanation", None
 
 
-def blocks(text, source_id):
+def blocks(text, source_id, max_chars=3500):
     """Partition every code point, including whitespace; offsets are Python code points."""
     spans, start, pos, fence, language = [], 0, 0, None, None
     for line in text.splitlines(keepends=True):
@@ -71,24 +71,30 @@ def blocks(text, source_id):
     result = []
     for a, b, code, lang in merged:
         kind, lang = classify(text[a:b], code, lang)
-        for offset in range(a, b, 3500):
+        offset = a
+        while offset < b:
             if len(result) >= 1000:
                 raise ParseLimit("Source exceeds the structural block limit")
-            end = min(b, offset + 3500)
+            end = min(b, offset + max_chars)
+            if end < b and not code:
+                boundary = text.rfind(" ", offset + max_chars // 2, end)
+                if boundary > offset:
+                    end = boundary + 1
             result.append(Block(source_id=source_id, start=offset, end=end, text=text[offset:end],
                                 kind=kind, language=lang, continued=offset != a))
+            offset = end
     joined = []
     for block in result:
         if (joined and joined[-1].kind == "heading" and block.kind != "heading"
-                and len(joined[-1].text) + len(block.text) <= 3500):
+                and len(joined[-1].text) + len(block.text) <= max_chars):
             head = joined.pop()
             block = block.model_copy(update={"start": head.start, "text": head.text + block.text})
         joined.append(block)
     return joined
 
 
-def parse_input(data: IntelligenceInput):
-    primary = blocks(data.explanation, "src_primary")
+def parse_input(data: IntelligenceInput, max_chars=3500):
+    primary = blocks(data.explanation, "src_primary", max_chars)
     if len(primary) > 200:
         raise ParseLimit("Primary explanation exceeds the 200 concept planning limit")
     starts = {b.start for b in primary}

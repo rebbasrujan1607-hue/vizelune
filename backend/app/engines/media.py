@@ -301,13 +301,23 @@ def synchronization(request, context, timeline: TimelineSpec, audio_key=None,
 
 
 def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, audio_key=None, fps=24,
-           diagram_key=None):
+           diagram_key=None, renderer="remotion", image_key=None):
     def operation(req, ctx, publish):
         if timeline.timeline_id != req.payload.timeline_id or timeline.state == "planned":
             raise ExperimentError("Rendering requires the referenced resolved timeline")
         validate_scene_intervals(timeline, layers, cues, duration_us, audio_key)
         manifest = scene_manifest(layers, cues, duration_us, fps)
-        path = render_scene(ctx, manifest, audio_key, diagram_key)
+        if renderer == "ffmpeg":
+            from .text_render import render_text
+            if diagram_key:
+                raise ExperimentError("Text rendering does not support diagram assets")
+            path = render_text(ctx, manifest, audio_key, image_key)
+        elif renderer == "remotion":
+            if image_key:
+                raise ExperimentError("Image panels require the text renderer")
+            path = render_scene(ctx, manifest, audio_key, diagram_key)
+        else:
+            raise ExperimentError("Unknown renderer")
         info = verify_video(path, manifest, bool(audio_key))
         aid = publish(path, "video_segment", "mp4", "video/mp4", {"width": 640, "height": 360})
         return {"asset_id": aid, "manifest": manifest, "media": info}

@@ -36,3 +36,13 @@ class Attachment(Base):
     storage_path: Mapped[str] = mapped_column(String(512), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
     job: Mapped[GenerationJob] = relationship(back_populates="attachments")
+
+
+class GenerationOutput(Base):
+    __tablename__ = "generation_outputs"
+
+    job_id: Mapped[str] = mapped_column(ForeignKey("generation_jobs.id", ondelete="CASCADE"), primary_key=True)
+    progress: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    stage: Mapped[str] = mapped_column(String(32), default="queued", nullable=False)
+    video_path: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    report_json: Mapped[str | None] = mapped_column(Text, nullable=True)

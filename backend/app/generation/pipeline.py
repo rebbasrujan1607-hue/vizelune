@@ -1,0 +1,178 @@
+"""Compile the Intelligence Core plan into the existing E07 task graph."""
+import hashlib
+import re
+import ast
+from uuid import uuid4
+
+from ..contracts.engines import BINDINGS, EngineRequest
+from ..intelligence import plan_intelligence
+from ..intelligence.execution import prepare_invocations, request_id
+from ..intelligence.knowledge import key
+from ..intelligence.models import IntelligenceInput
+from ..decision.prepared import GraphInput
+from ..orchestration.compiler import compile_plan
+from ..orchestration.models import Dependency, Invocation, Limits
+
+
+class GenerationError(Exception):
+    def __init__(self, message, report=None):
+        super().__init__(message)
+        self.report = report
+
+
+def plan_summary(plan):
+    decision = plan.decision
+    if not decision or not decision.bundle:
+        return {"objectives": [], "scenes": [], "unresolved": [f.category for f in plan.findings]}
+    bundle = decision.bundle
+    return {
+        "objectives": [{"id": o.objective_id, "description": o.description, "concept_id": c.concept_id,
+            "sources": [r.model_dump(mode="json") for r in c.source_references],
+            "coverage": sorted({r.state for r in decision.coverage if r.objective_id == o.objective_id})}
+            for c in bundle.concepts for o in c.learning_objectives],
+        "scenes": [{"id": s.scene_id, "order": s.order, "objectives": s.objective_ids,
+            "dependencies": s.dependency_ids, "required_capabilities": [c.capability for c in s.contributions if c.required]}
+            for s in bundle.scene_plan.scenes],
+        "unresolved": ([{"concept_id": f.concept_id, "category": f.category} for f in plan.findings]
+                       + [{"concept_id": u.concept_id, "objective_id": u.objective_id, "reason": u.reason}
+                          for u in decision.unresolved]),
+    }
+
+
+def narration_text(text):
+    # Remove Markdown delimiters only; retain source words and code.
+    text = re.sub(r"(?m)^\s*(`{3,}|~{3,})[^\n]*\n?", "", text)
+    return re.sub(r"(?m)^\s{0,3}#{1,6}\s+", "", text).strip()
+
+
+def graph_points(text):
+    match = re.search(r"(?im)^\s*graph\s*:\s*([^\n]+)", text)
+    if not match:
+        return None
+    raw = match.group(1).strip()
+    if len(raw) > 200:
+        raise GenerationError("Graph points exceed the local input limit.")
+    try:
+        points = ast.literal_eval("[" + raw + "]")
+        return GraphInput(points=points).points
+    except (ValueError, SyntaxError, TypeError, RecursionError):
+        raise GenerationError("Provide bounded numeric graph points, for example Graph: (0, 1), (1, 2).") from None
+
+
+def build(job_id, explanation, instructions, supporting, snapshot, images=()):
+    plan = plan_intelligence(IntelligenceInput(job_id=job_id, explanation=explanation,
+        instructions=instructions or "", supporting=supporting, language="en-US"), snapshot=snapshot, block_chars=240)
+    if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
+        raise GenerationError("This request requires an unsupported simulation, animation or code execution.",
+                              report=plan_summary(plan))
+    if not plan.review_passed or not plan.decision or plan.decision.feasibility != "feasible":
+        raise GenerationError("The explanation has unresolved objectives or unsupported requirements. Review its structure and instructions.",
+                              report=plan_summary(plan))
+    scenes = plan.decision.bundle.scene_plan.scenes
+    if not 1 <= len(scenes) <= 16:
+        raise GenerationError("This local renderer supports at most 16 scenes per job.", report=plan_summary(plan))
+    if not snapshot.entries["narration_specification"].available:
+        raise GenerationError("Local Kokoro narration is unavailable. Install the documented local model and dependencies.", report=plan_summary(plan))
+    inv = prepare_invocations(plan)
+    extras, rendered, validations = [], [], []
+    blocks = {key("con", b): b for b in plan.blocks if b.source_id == "src_primary"}
+    for scene in scenes:
+        caps = {c.capability for c in scene.contributions}
+        if caps - {"screen_content", "code_analysis", "math_calculation", "mind_map_specification",
+                   "diagram_specification", "narration_specification", "subtitle_specification"}:
+            raise GenerationError("A requested visual capability is unsupported by the local text renderer.", report=plan_summary(plan))
+        source = [blocks[c].text for c in scene.concept_ids]
+        for st in plan.prepared.structures:
+            if st.concept_id in scene.concept_ids:
+                source.extend(p.text for p in st.parts if any(r.source_id != "src_primary" for r in p.sources))
+        visual = "\n".join(source)
+        script = narration_text(visual)
+        if not script or len(script) > 600 or len(visual) > 1200:
+            raise GenerationError("A scene exceeds the local narration or display limit.", report=plan_summary(plan))
+        code = any(blocks[c].kind == "code" for c in scene.concept_ids)
+        math = any(blocks[c].kind == "calculation" for c in scene.concept_ids)
+        gates = [re.search(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", blocks[c].text)
+                 for c in scene.concept_ids]
+        gate = next((m.group(1).lower() for m in gates if m), None)
+        candidates = [(len(i["terms"] & set(re.findall(r"[a-z]{3,}", visual.lower()))), i) for i in images]
+        best = max((score for score, _ in candidates), default=0)
+        matches = [i for score, i in candidates if score == best and score > 0]
+        image = matches[0] if len(matches) == 1 else None
+        diagram_cap = next((c for c in ("mind_map_specification", "diagram_specification") if c in caps), None)
+        points = graph_points(visual)
+        if (image or points) and diagram_cap or image and points:
+            raise GenerationError("A scene cannot display both a source image and a diagram.", report=plan_summary(plan))
+        diagram_task = request_id(scene.scene_id, diagram_cap) if diagram_cap else None
+        tid = "timeline_" + hashlib.sha256(scene.scene_id.encode()).hexdigest()[:16]
+        def add(cap, payload, args, deps=()):
+            engine, kind, output = BINDINGS[cap]
+            rid = request_id(scene.scene_id, cap)
+            req = EngineRequest(contract_version="1.0.0", request_id=rid, job_id=job_id, engine_id=engine,
+                capability=cap, scene_ids=[scene.scene_id], concept_ids=scene.concept_ids,
+                payload={"kind": kind, **payload}, constraints={"max_attempts": 1}, output_kind=output,
+                trace_id="trace_" + scene.scene_id.removeprefix("scene_"))
+            item = Invocation(request=req, arguments=args, dependencies=list(deps))
+            if cap in caps:
+                inv[(scene.scene_id, cap)] = item
+            else:
+                extras.append(item)
+            return rid
+        def dep(*ids):
+            return [Dependency(task_id=i, kind="data") for i in ids]
+        def ref(rid, field):
+            return {"$ref": rid, "path": [field]}
+        def asset(rid):
+            return {"$asset": rid}
+        if points:
+            diagram_task = add("graph_specification", {"representation": "graph", "description": "Source numeric points"},
+                {"points": points, "x_label": "x", "y_label": "y"})
+        screen = add("screen_content", {"representation": "screen_content", "description": "Source scene"},
+                     {"heading": "Source scene", "text": visual})
+        voice = add("narration_specification", {"language": "en-US", "content": script}, {})
+        subs = add("subtitle_specification", {"language": "en-US", "text": script},
+                   {"duration_us": ref(voice, "duration_us")}, dep(voice))
+        image_task = None
+        if image:
+            image_task = add("source_asset_specification", {"source_ids": [image["id"]]},
+                             {"source_id": image["id"], "size": [560, 480], "format": "png"})
+        gate_task = None
+        if gate:
+            gate_task = add("simulation_specification", {"states": ["state_0", "state_1"]},
+                            {"gate": gate, "bits": 1, "ticks": 1})
+        math_task = request_id(scene.scene_id, "math_calculation") if "math_calculation" in caps else None
+        layout_deps = dep(*(t for t in (math_task, gate_task) if t))
+        def layout(field):
+            return {"$layout": {"mode": "text", "scene_id": scene.scene_id,
+                "plan_id": plan.decision.bundle.scene_plan.plan_id, "text": script,
+                "duration_us": ref(voice, "duration_us"), "audio": asset(voice), "cues": ref(subs, "cues"),
+                "field": field, "kind": "code" if code else "formula" if math else "text",
+                "gate": gate, "gate_table": ref(gate_task, "truth_table") if gate_task else None,
+                "result": ref(math_task, "exact") if math_task else None,
+                "image": bool(image_task or diagram_task)}}
+        compose = add("composition_specification", {"timeline_id": tid},
+            {"timeline": layout("timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
+             "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
+             "diagram_key": asset(diagram_task) if diagram_task else None},
+            [*dep(voice, subs, screen), *layout_deps, *(dep(diagram_task) if diagram_task else [])])
+        sync = add("timeline_specification", {"timeline_id": tid},
+            {"timeline": ref(compose, "timeline"), "audio_key": asset(voice), "cues": ref(subs, "cues")},
+            dep(compose, voice, subs))
+        render = add("render_manifest", {"timeline_id": tid},
+            {"timeline": ref(sync, "timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
+             "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
+             "renderer": "remotion" if diagram_task else "ffmpeg", "diagram_key": asset(diagram_task) if diagram_task else None,
+             "image_key": asset(image_task) if image_task else None},
+            [*dep(sync, voice, subs), *layout_deps, *(dep(image_task) if image_task else []),
+             *(dep(diagram_task) if diagram_task else [])])
+        validation = add("validation_report", {"target": {"kind": "scene", "id": scene.scene_id},
+            "criteria": [{"category": "composition_quality", "criterion": "Check streams, signature and caption intervals."}]},
+            {"category": "composition_quality", "checks": [["signature", asset(render), "mp4"],
+                ["media_stream", asset(render), "video"], ["media_stream", asset(render), "audio"],
+                ["subtitle_intervals", ref(subs, "cues"), ref(voice, "duration_us")]]}, dep(render, subs, voice))
+        rendered.append(render)
+        validations.append(validation)
+    limits = Limits(concurrency=2, max_tasks=200, run_seconds=1800)
+    execution = compile_plan(plan.decision, snapshot, inv, uuid4(), limits, extras=extras)
+    if execution.unresolved:
+        raise GenerationError("Required local engine inputs are unavailable.", report=plan_summary(plan))
+    return plan, execution, rendered, validations

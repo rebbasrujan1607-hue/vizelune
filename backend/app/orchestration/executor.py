@@ -64,6 +64,8 @@ async def execute(task, arguments, assets, attempt, snapshot, limits):
             raise TaskFailure("resource")
         (folder / "request.json").write_bytes(encoded)
         env = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PIP_NO_INDEX": "1"}
+        env.pop("OPENAI_API_KEY", None)
+        env["VIZELUNE_ENABLE_LIVE_AI"] = "0"
         proc = await asyncio.create_subprocess_exec(
             sys.executable, "-m", "backend.app.orchestration.worker", str(folder), cwd=ROOT,
             env=env, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,

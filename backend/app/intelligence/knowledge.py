@@ -61,7 +61,7 @@ def polynomial(text):
         return None
 
 
-def organize(data, primary, selected):
+def organize(data, primary, selected, allow_continuations=False):
     sources = [Source(source_id="src_primary", kind="primary", label="Primary explanation", job_id=data.job_id)]
     sources += [Source(source_id=s.source_id, kind="code" if s.kind == "code" else "document",
                        label=s.label, job_id=data.job_id) for s in data.supporting]
@@ -145,7 +145,7 @@ def organize(data, primary, selected):
             table = DigitalAdapter().truth_table(name)
             notes.append(Annotation(concept_id=cid, responsibility="E10", text=f"Ideal {name} gate truth table: {table}; no physical timing modeled.",
                                     sources=[ref], provenance="deterministic", verification="structural_only"))
-        if block.continued:
+        if block.continued and (not allow_continuations or block.kind == "code"):
             finding("ambiguity", "A long block was split; interpret its continuation with the preceding source.")
         for support in selected.get(block.start, []):
             parts.append(Part(text=support.text, objective_ids=objectives, sources=[support.reference()]))

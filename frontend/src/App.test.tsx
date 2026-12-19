@@ -9,12 +9,51 @@ afterEach(() => {
 })
 
 describe('approved workspace interface', () => {
-  it('renders the locked hero and keeps generation unavailable', () => {
+  it('shows a failed job diagnostic on the first status response', async () => {
+    const user = userEvent.setup()
+    const id = '870ae61c-e10f-4b68-8c92-e70285fbc345'
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        job_id: id, status: 'accepted', message: 'Generation request received successfully.', generation_available: true,
+      }), { status: 201 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        job_id: id, status: 'failed', attachments: [], generation_available: true,
+        error_message: 'The explanation has unresolved objectives.',
+      }))))
+    render(<App />)
+    await user.type(screen.getByLabelText(/Your explanation/), 'Explain this topic.')
+    await user.click(screen.getByRole('button', { name: 'Generate Explanation Video' }))
+    expect(await screen.findByText(/Status: failed.*unresolved objectives/)).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Download MP4' })).not.toBeInTheDocument()
+  })
+
+  it('offers the actual MP4 only after a completed job is returned', async () => {
+    const user = userEvent.setup()
+    const id = '870ae61c-e10f-4b68-8c92-e70285fbc345'
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        job_id: id, status: 'accepted', message: 'Generation request received successfully.', generation_available: true,
+      }), { status: 201 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        job_id: id, status: 'completed', created_at: '2026-12-14T00:00:00Z',
+        updated_at: '2026-12-14T00:00:01Z', attachments: [], generation_available: true,
+        error_message: null, stage: 'completed', progress: 100, video_url: `/api/v1/jobs/${id}/video`,
+      })))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<App />)
+    expect(screen.queryByRole('link', { name: 'Download MP4' })).not.toBeInTheDocument()
+    await user.type(screen.getByLabelText(/Your explanation/), 'An AND gate needs two ones.')
+    await user.click(screen.getByRole('button', { name: 'Generate Explanation Video' }))
+    expect(await screen.findByRole('link', { name: 'Download MP4' })).toHaveAttribute('href', `/api/v1/jobs/${id}/video`)
+    expect(screen.getByText('completed · 100%')).toBeInTheDocument()
+  })
+
+  it('renders the locked hero and explains local generation', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', { name: 'See. Understand. Beyond.' })).toBeInTheDocument()
     expect(screen.getByText('Transform complex information into meaningful visual understanding.')).toBeInTheDocument()
-    expect(screen.getByText('Video generation engine not yet connected.')).toBeInTheDocument()
+    expect(screen.getByText('Local video generation')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Generate Explanation Video' })).toBeDisabled()
   })
 

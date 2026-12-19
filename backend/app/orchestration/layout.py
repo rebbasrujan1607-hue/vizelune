@@ -1,5 +1,57 @@
 """Bounded layout for the authored counter demonstration, not semantic scene generation."""
 from ..contracts.timelines import TimelineSpec
+import textwrap
+
+
+def text_scene_layout(scene_id, plan_id, text, duration_us, audio, cues=(), field="layers", kind="text", gate=None, gate_table=None, result=None, image=False):
+    """Source based pages; timings follow measured audio, captions remain estimated."""
+    if not text.strip() or len(text) > 1200 or not 0 < duration_us <= 30_000_000 or kind not in ("text", "code", "formula"):
+        raise ValueError("Source scene exceeds local rendering bounds")
+    lines = []
+    for line in text.splitlines():
+        lines.extend(textwrap.wrap(line, width=22 if image else 48, replace_whitespace=False, drop_whitespace=False) or [""])
+    pages = [lines[i:i+4] for i in range(0, len(lines), 4)]
+    if not pages or len(pages) > 8:
+        raise ValueError("Source scene exceeds page limit")
+    layers = []
+    for i, page in enumerate(pages):
+        start, end = round(i * duration_us / len(pages)), round((i+1) * duration_us / len(pages))
+        for j, line in enumerate(page):
+            if line.strip():
+                layers.append({"kind": kind, "text": line, "x": 160 if image else 320, "y": 62 + j*38,
+                               "start_us": start, "end_us": end})
+    if gate:
+        if (not isinstance(gate_table, list) or not 1 <= len(gate_table) <= 4
+                or any(not isinstance(row, list) or len(row) not in (2, 3)
+                       or any(type(bit) is not int or bit not in (0, 1) for bit in row) for row in gate_table)):
+            raise ValueError("Invalid ideal gate table")
+        labels = [gate.upper() + " gate (ideal)", "Input / output", *["   ".join(map(str, row)) for row in gate_table]]
+        half = duration_us // 2
+        layers = [{**layer, "start_us": half + layer["start_us"] // 2,
+                   "end_us": half + layer["end_us"] // 2} for layer in layers]
+        layers += [{"kind": "text", "text": label, "x": 160 if image else 320, "y": 30 + i*45,
+                    "start_us": 0, "end_us": half} for i, label in enumerate(labels)]
+    if result is not None:
+        if not isinstance(result, str) or not 1 <= len(result) <= 48:
+            raise ValueError("Calculated result exceeds display bounds")
+        layers.append({"kind": "formula", "text": "Result: " + result, "x": 160 if image else 320, "y": 245,
+                       "start_us": 0, "end_us": duration_us})
+    def event(key, track, start, end, asset=None, content=None):
+        return {"event_id": "event_" + key, "scene_id": scene_id,
+                "content": {"kind": track, "description": track, "text": content}, "asset_id": asset,
+                "start": {"kind": "absolute", "time_us": start}, "end": {"kind": "absolute", "time_us": end}}
+    tracks = [{"track_id": "track_visual", "kind": "visual", "events": [event("visual", "visual", 0, duration_us)]},
+              {"track_id": "track_voice", "kind": "narration", "events": [event("voice", "narration", 0, duration_us, audio)]}]
+    if cues:
+        tracks.append({"track_id": "track_subtitles", "kind": "subtitle", "events": [
+            event("cue_" + str(i), "subtitle", c["start_us"], c["end_us"], content=c["text"]) for i, c in enumerate(cues)]})
+    import hashlib
+    tid = "timeline_" + hashlib.sha256(scene_id.encode()).hexdigest()[:16]
+    timeline = TimelineSpec.model_validate({"contract_version": "1.0.0", "timeline_id": tid,
+        "scene_plan_id": plan_id, "state": "resolved", "scene_bounds": [{"scene_id": scene_id,
+        "start_us": 0, "end_us": duration_us}], "tracks": tracks})
+    return {"layers": layers, "timeline": timeline.model_dump(mode="json"), "duration_us": duration_us,
+            "audio_key": audio, "cues": list(cues)}[field]
 
 
 def counter_layout(scene_id, plan_id, counter, duration_us, audio, cues=(), field="layers", heading="Two-bit counter"):

@@ -96,8 +96,14 @@ E04 now organizes primary text and selectively linked supporting text into trace
 
 ## Deployment
 
-Local-first modular monolith and a separate generation worker later. React/TypeScript/Vite, Python/FastAPI, SQLite, local storage and programmatic rendering. Keep provider credentials and user assets out of Git. Do not run arbitrary untrusted code until adequate sandboxing is implemented.
+Local-first modular monolith with a bounded in-process generation worker. React/TypeScript/Vite, Python/FastAPI, SQLite, local storage and programmatic rendering. Keep provider credentials and user assets out of Git. Do not run arbitrary untrusted code until adequate sandboxing is implemented.
 
 ## Production workflow
 
 Input → parse → scope and knowledge checks → conditional retrieval/research → teaching strategy → scene specification → selected engines → technical validation → narration/timing → visuals/subtitles → composition → validation/correction → rendering/delivery. All engines must expose supported capabilities and report unsupported operations instead of fabricating results.
+
+## Phase 9 local execution
+
+The job API queues a single local worker. E01–E04 intake and planning retain source relationships; E06 and the Decision Engine produce a capability-aware plan. E07 schedules only the selected allowlisted adapters, including local voice, visual content, timelines, scene rendering and structural validation. E24 assembles validated scenes into a private MP4. Persisted output records track progress, coverage and diagnostics. See the [pipeline guide](generation/README.md) for supported inputs and operational limits.
+
+E05 enrichment and paid inference are not invoked. The Phase 7 budget ledger and Phase 8 semantic boundary remain separate. Local rendering and structural checks do not establish factual or educational correctness. V3.3, E01–E24 and contract version 1.0.0 remain the architecture baseline.

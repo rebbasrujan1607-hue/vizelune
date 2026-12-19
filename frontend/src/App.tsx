@@ -1,5 +1,5 @@
-import { useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent, type ReactNode } from 'react'
-import { createGenerationJob, getGenerationJob, type AcceptedJob, type JobDetails } from './services/jobs'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent, type ReactNode } from 'react'
+import { cancelGenerationJob, createGenerationJob, getGenerationJob, type AcceptedJob, type JobDetails } from './services/jobs'
 import inputLimits from '../../shared/input_limits.json'
 import './App.css'
 
@@ -193,6 +193,27 @@ function ExplanationForm() {
   const [acceptedJob, setAcceptedJob] = useState<AcceptedJob | null>(null)
   const [jobDetails, setJobDetails] = useState<JobDetails | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const activeJobId = acceptedJob?.generation_available ? acceptedJob.job_id : null
+  useEffect(() => {
+    if (!activeJobId) return
+    let stopped = false
+    let timer: ReturnType<typeof setTimeout>
+    async function refresh() {
+      try {
+        const details = await getGenerationJob(activeJobId!)
+        if (stopped) return
+        setJobDetails(details)
+        setSubmitMessage(`Job ID: ${details.job_id}. Status: ${details.status}.${details.error_message ? ` ${details.error_message}` : ''}`)
+        if (['completed', 'failed', 'cancelled'].includes(details.status)) return
+      } catch (error) {
+        if (stopped) return
+        setSubmitMessage(error instanceof Error ? error.message : 'Could not refresh job status.')
+      }
+      timer = setTimeout(refresh, 2000)
+    }
+    timer = setTimeout(refresh, 2000)
+    return () => { stopped = true; clearTimeout(timer) }
+  }, [activeJobId])
   const explanationError = explanation.trim().length === 0 ? 'Please enter your explanation.' : codePointCount(explanation) > LIMITS.explanation ? `Your explanation exceeds the ${LIMITS.explanation.toLocaleString('en-US')} character limit.` : ''
   const instructionError = codePointCount(instructions) > LIMITS.instructions
   const valid = !explanationError && !instructionError && uploadErrors.length === 0
@@ -243,11 +264,11 @@ function ExplanationForm() {
     try {
       const accepted = await createGenerationJob(explanation, instructions, attachments.map(({ file }) => file))
       setAcceptedJob(accepted)
-      setSubmitMessage(`${accepted.message} Job ID: ${accepted.job_id}. Status: ${accepted.status}. Video generation is unavailable.`)
+      setSubmitMessage(`${accepted.message} Job ID: ${accepted.job_id}. Status: ${accepted.status}.${accepted.generation_available ? '' : ' Video generation is unavailable.'}`)
       try {
         const details = await getGenerationJob(accepted.job_id)
         setJobDetails(details)
-        setSubmitMessage(`${accepted.message} Job ID: ${details.job_id}. Status: ${details.status}. Video generation is unavailable.`)
+        setSubmitMessage(`${accepted.message} Job ID: ${details.job_id}. Status: ${details.status}.${details.error_message ? ` ${details.error_message}` : ''}${accepted.generation_available ? '' : ' Video generation is unavailable.'}`)
       } catch (error) {
         const detail = error instanceof Error ? error.message : 'The saved job status could not be refreshed.'
         setSubmitMessage(`${accepted.message} Job ID: ${accepted.job_id}. Status: ${accepted.status}. ${detail}`)
@@ -278,12 +299,16 @@ function ExplanationForm() {
       </div>
 
       <div className="form-footer">
-        <div className="generation-notice" role="status" aria-live="polite"><span className="notice-icon"><Icon name="info" size={24} /></span><span className="notice-copy"><strong>Video generation engine not yet connected.</strong><span>Requests can be submitted and saved, but videos cannot yet be generated.</span></span></div>
+        <div className="generation-notice" role="status" aria-live="polite"><span className="notice-icon"><Icon name="info" size={24} /></span><span className="notice-copy"><strong>Local video generation</strong><span>Supported explanations use local narration and rendering. Unsupported requests report their limitations.</span></span></div>
         <button className="generate-button" type="submit" disabled={!valid || isSubmitting}><Icon name="play" size={21} /><span>{isSubmitting ? 'Preparing request…' : 'Generate Explanation Video'}</span></button>
       </div>
       {submitMessage && <div className={`submit-message${submitError ? ' submit-error' : ''}`} role={submitError ? 'alert' : 'status'}>
         <p>{submitMessage}</p>
         {acceptedJob && <p className="job-meta">Saved job · {jobDetails?.status ?? acceptedJob.status}{jobDetails?.attachments.length ? ` · ${jobDetails.attachments.length} attachment${jobDetails.attachments.length === 1 ? '' : 's'}` : ''}</p>}
+        {jobDetails?.progress != null && <p className="job-meta">{jobDetails.stage} · {jobDetails.progress}%</p>}
+        {jobDetails?.status === 'completed' && acceptedJob && <a href={`/api/v1/jobs/${encodeURIComponent(acceptedJob.job_id)}/video`}>Download MP4</a>}
+        {activeJobId && jobDetails && ['accepted', 'queued', 'processing'].includes(jobDetails.status) && <button type="button" onClick={() => { void cancelGenerationJob(activeJobId).catch((error: Error) => setSubmitMessage(error.message)) }}>Cancel generation</button>}
+        {jobDetails?.diagnostics?.map((note, i) => <p className="job-meta" key={i}>{note}</p>)}
       </div>}
     </form>
   )

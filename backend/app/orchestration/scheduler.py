@@ -12,7 +12,7 @@ from .tracking import now, transition, write_report
 TERMINAL = {"succeeded", "failed", "blocked", "skipped", "cancelled"}
 
 
-async def run(plan, snapshot, assets, cancel=None, executor=execute):
+async def run(plan, snapshot, assets, cancel=None, executor=execute, on_progress=None):
     if snapshot.reference or plan.snapshot_id != snapshot.snapshot_id:
         raise ValueError("Execution requires the matching live snapshot")
     if len(plan.tasks) > plan.limits.max_tasks:
@@ -115,6 +115,8 @@ async def run(plan, snapshot, assets, cancel=None, executor=execute):
             for key in sorted(k for k, v in running.items() if v in done):
                 future = running.pop(key)
                 await future
+                if on_progress:
+                    await on_progress(sum(r.state in TERMINAL for r in records.values()), len(records))
                 if (records[key].state == "failed" and key in recovery
                         and records[key].failure in {"engine", "render", "timeout", "transient",
                                                      "missing_dependency", "unsupported", "validation"}):

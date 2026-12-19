@@ -110,6 +110,8 @@ class Composition(Animation):
     cues: list[Cue] = Field(default_factory=list, max_length=100)
     audio_key: str | None = None
     diagram_key: str | None = None
+    renderer: Literal["remotion", "ffmpeg"] = "remotion"
+    image_key: str | None = None
 
 
 class Checks(Model):
@@ -166,7 +168,8 @@ def invoke(request, context, arguments):
                                      [x.model_dump() for x in args.cues], args.fps, args.marker)
     if cap in ("composition_specification", "render_manifest"):
         fn = media.composition if cap == "composition_specification" else media.render
+        options = {"renderer": args.renderer, "image_key": args.image_key} if cap == "render_manifest" else {}
         return fn(request, context, args.timeline, [x.model_dump(exclude_none=True) for x in args.layers],
                   [x.model_dump() for x in args.cues], args.duration_us, audio_key=args.audio_key,
-                  fps=args.fps, diagram_key=args.diagram_key)
+                  fps=args.fps, diagram_key=args.diagram_key, **options)
     raise ValueError("Unregistered adapter")

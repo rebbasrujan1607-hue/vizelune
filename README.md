@@ -2,21 +2,22 @@
 
 **See. Understand. Beyond.**
 
-Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory pasted structured explanation into a visual explanation video. The Phase 2 foundation provides the approved workspace, local request acceptance, safe attachment storage, and persisted job status. Phase 4 adds independently callable local experiments; the public API does not process documents or generate videos.
+Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory pasted structured explanation into a visual explanation video. The local workspace accepts jobs and produces narrated MP4s for supported structured explanations.
 
 ## Current phase
 
-**Phase 8 — Intelligence Core integration implemented for offline review.** The internal planner organizes pasted explanations into traceable concepts and scenes. The public workspace and job API remain unchanged. Architecture baseline: V3.3. Live AI calls are disabled by default. One earlier Luna verification attempt returned an error with unknown provider outcome; its $0.00151125 ledger reservation remains uncertain. See [Intelligence Core](docs/intelligence/README.md) and the [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
+**Phase 9 — Complete multimedia pipeline implemented for review.** The job worker connects the Intelligence Core, Decision Engine and E07 adapters to local narration, scene rendering and MP4 delivery. Architecture baseline: V3.3. Live AI calls are disabled. One earlier Luna verification attempt returned an error with unknown provider outcome; its $0.00151125 ledger reservation remains uncertain. See the [pipeline guide](docs/generation/README.md), [Intelligence Core](docs/intelligence/README.md) and [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
-The versioned Phase 3 interchange models, schema export and validation boundaries are described in [contract overview](docs/contracts/OVERVIEW.md). They are local data contracts and are not connected to the live job API.
+The versioned Phase 3 interchange models, schema export and validation boundaries are described in [contract overview](docs/contracts/OVERVIEW.md). The local pipeline compiles these contracts into E07 tasks.
 
 ## Requirements
 
 - Python 3.12. The official verified interpreter is 3.12.16 in `.venv312` (`/opt/homebrew/bin/python3.12` on the verification machine). The pre-existing Python 3.14 `.venv` is preserved and Git-ignored.
 - Node.js compatible with the installed Vite version (Node 22.12+ recommended).
 - SQLite, included with Python.
+- FFmpeg, FFprobe, local fonts and the Kokoro model and dependencies for generation; see the [pipeline guide](docs/generation/README.md) and [engine setup](docs/engines/README.md).
 
 ## Setup
 
@@ -76,7 +77,9 @@ Allowed extensions are `.pdf`, `.ppt`, `.pptx`, `.doc`, `.docx`, `.png`, `.jpg`,
 
 - `GET /health` — health check.
 - `POST /api/v1/jobs` — multipart fields `explanation`, optional `instructions`, and repeated optional `files`; returns HTTP 201 with a UUID and `status: accepted` after files and job metadata are persisted.
-- `GET /api/v1/jobs/{job_id}` — returns the persisted status, UTC timestamps, attachment metadata, and `generation_available: false`.
+- `GET /api/v1/jobs/{job_id}` — returns persisted status, progress, timestamps, attachment metadata and a video URL when completed.
+- `POST /api/v1/jobs/{job_id}/cancel` — requests cancellation.
+- `GET /api/v1/jobs/{job_id}/video` — delivers the completed MP4.
 
 Errors use `{"error":{"code":"...","message":"..."}}`. The API does not return local filesystem paths or expose stored files over HTTP.
 
@@ -104,8 +107,8 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 
 ## Current limitations
 
-- Public jobs are accepted and persisted with status `accepted`; the API has no generation worker, progress reporting or rendering integration.
-- The public job API stores documents without parsing, extraction, indexing, or interpretation. Phase 4 experiments can process explicitly registered local fixtures independently.
+- Local generation supports a bounded subset of structured explanations. Unsupported requirements can fail; structural validation does not prove factual accuracy. Supporting text and image selection is heuristic and subtitles are estimated.
+- The worker does not resume interrupted jobs. Local subprocesses are not a security sandbox and disk monitoring is not a filesystem quota.
 - Storage is local to this checkout and has no authentication or multi-user access controls. Keep the development server local.
 - Local request-size limits are enforced while the ASGI server receives the body; the frontend also enforces the same approved input restrictions.
 - `docs/API_CHECKPOINT.md` remains the required approval gate before any future paid API integration.
@@ -121,6 +124,7 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 6: completed and approved at experimental maturity; see [orchestration guide](docs/orchestration/README.md).
 - Phase 7: offline provider infrastructure implemented for review; live inference requires separate authorization. See [AI infrastructure](docs/ai/README.md).
 - Phase 8: internal Intelligence Core planning and offline verification implemented for review. See [Intelligence Core](docs/intelligence/README.md).
+- Phase 9: local multimedia pipeline implemented and verified for supported examples; final developer review pending. See [pipeline verification](docs/generation/README.md).
 
 Run the prepared, local narrated demonstration from the repository root after installing the optional tools and model described in the [experiment guide](docs/engines/README.md):
 
@@ -128,7 +132,7 @@ Run the prepared, local narrated demonstration from the repository root after in
 .venv312/bin/python -m experiments.orchestration_demo
 ```
 
-This developer demonstration does not activate generation for public jobs.
+This developer demonstration exercises the isolated orchestration experiment. Use `python -m experiments.multimedia_demo` with the project environment for the application job workflow.
 
 Run the synthetic decision demonstrations with `.venv312/bin/python -m experiments.decision_demo`. They produce plans only.
 

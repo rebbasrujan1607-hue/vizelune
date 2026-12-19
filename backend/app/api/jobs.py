@@ -1,8 +1,10 @@
 import shutil
+import json
 from datetime import timezone
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Request
+from fastapi.responses import FileResponse
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -13,7 +15,7 @@ from starlette.datastructures import UploadFile
 
 from backend.app.core.config import Settings
 from backend.app.core.errors import APIError
-from backend.app.models import Attachment, GenerationJob
+from backend.app.models import Attachment, GenerationJob, GenerationOutput
 from backend.app.schemas.jobs import AttachmentDetails, JobCreated, JobDetails, JobSubmissionFields
 from backend.app.services.storage import store_uploads
 from backend.app.services.validation import validate_fields
@@ -116,20 +118,30 @@ async def create_job(request: Request) -> JobCreated:
                 )
             )
 
+        manager = getattr(request.app.state, "jobs", None)
+        if manager and manager.queue.full():
+            if stored_dir is not None:
+                shutil.rmtree(stored_dir, ignore_errors=True)
+            raise APIError(503, "queue_full", "The local generation queue is full. Try again later.")
+
         try:
             with request.app.state.session_factory() as session:
                 session.add(job)
+                if manager:
+                    session.add(GenerationOutput(job_id=job_id, stage="queued", progress=0))
                 session.commit()
         except SQLAlchemyError as exc:
             if stored_dir is not None:
                 shutil.rmtree(stored_dir, ignore_errors=True)
             raise APIError(500, "database_failure", "The request could not be saved. Please try again.") from exc
 
+        if manager:
+            manager.submit(job_id)
         return JobCreated(
-            job_id=UUID(job.id),
-            status=job.status,
+            job_id=UUID(job_id),
+            status="accepted",
             message="Generation request received successfully.",
-            generation_available=False,
+            generation_available=bool(manager),
         )
     except OSError as exc:
         if stored_dir is not None:
@@ -149,12 +161,40 @@ def get_job(job_id: UUID, request: Request) -> JobDetails:
         )
         if job is None:
             raise APIError(404, "job_not_found", "No job was found for that ID.")
+        output = session.get(GenerationOutput, str(job_id))
+        report = json.loads(output.report_json) if output and output.report_json else {}
         return JobDetails(
             job_id=UUID(job.id),
             status=job.status,
             created_at=_utc(job.created_at),
             updated_at=_utc(job.updated_at),
             attachments=[_attachment_details(item) for item in job.attachments],
-            generation_available=False,
+            generation_available=bool(request.app.state.settings.generation_enabled),
             error_message=job.error_message,
+            progress=output.progress if output else None, stage=output.stage if output else None,
+            video_url=f"/api/v1/jobs/{job_id}/video" if job.status == "completed" and output and output.video_path else None,
+            diagnostics=report.get("intake_notes", []),
         )
+
+
+@router.post("/{job_id}/cancel", status_code=202)
+async def cancel_job(job_id: UUID, request: Request):
+    manager = getattr(request.app.state, "jobs", None)
+    if not manager or not manager.cancel(str(job_id)):
+        raise APIError(409, "job_not_active", "This job is not active.")
+    return {"message": "Cancellation requested."}
+
+
+@router.get("/{job_id}/video")
+def get_video(job_id: UUID, request: Request):
+    with request.app.state.session_factory() as session:
+        job = session.get(GenerationJob, str(job_id))
+        output = session.get(GenerationOutput, str(job_id))
+        if not job or not output or job.status != "completed" or not output.video_path:
+            raise APIError(404, "video_not_found", "No completed video is available for this job.")
+        root = request.app.state.settings.storage_dir.resolve()
+        expected = root / "videos" / str(job_id) / "video.mp4"
+        path = (root / output.video_path).resolve()
+        if path != expected or not path.is_file() or path.is_symlink():
+            raise APIError(404, "video_not_found", "The video is unavailable.")
+        return FileResponse(path, media_type="video/mp4", filename="vizelune-explanation.mp4")

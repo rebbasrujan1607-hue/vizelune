@@ -122,8 +122,12 @@ def resolve(value, results):
         if "$layout" in value:
             if set(value) != {"$layout"}:
                 raise ValueError("Invalid layout reference")
-            from .layout import counter_layout
-            return counter_layout(**resolve(value["$layout"], results))
+            from .layout import counter_layout, text_scene_layout
+            args = resolve(value["$layout"], results)
+            mode = args.pop("mode", "counter")
+            if mode not in ("counter", "text"):
+                raise ValueError("Unknown layout mode")
+            return (text_scene_layout if mode == "text" else counter_layout)(**args)
         if "$ref" in value:
             if set(value) - {"$ref", "path"}:
                 raise ValueError("Invalid data reference")

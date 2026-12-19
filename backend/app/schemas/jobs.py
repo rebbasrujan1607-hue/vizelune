@@ -41,3 +41,7 @@ class JobDetails(BaseModel):
     attachments: list[AttachmentDetails]
     generation_available: bool = False
     error_message: str | None = None
+    progress: int | None = None
+    stage: str | None = None
+    video_url: str | None = None
+    diagnostics: list[str] = []

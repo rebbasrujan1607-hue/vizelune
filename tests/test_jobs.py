@@ -89,7 +89,7 @@ def test_database_tables_and_foreign_key_enforcement_are_configured(client):
     from sqlalchemy import inspect
 
     names = set(inspect(client.app.state.engine).get_table_names())
-    assert names == {"generation_jobs", "attachments"}
+    assert names == {"generation_jobs", "attachments", "generation_outputs"}
     with client.app.state.engine.connect() as connection:
         assert connection.exec_driver_sql("PRAGMA foreign_keys").scalar_one() == 1
 
