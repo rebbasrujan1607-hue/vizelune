@@ -1,9 +1,7 @@
 # Mandatory paid API approval checkpoint
 
-Phase 1 is complete and Phase 2 is approved for local development. No API key or credit purchase was needed for either phase; paid API expenditure is zero. Use local libraries and mock fixtures until a future API checkpoint is approved.
+Phases 1–6 closed locally. Phase 7 authorizes offline provider infrastructure only. The owner reports $5 in credits and a dedicated restricted project key; no paid inference was authorized or used.
 
-Before integrating any billable API, remind the project owner of the upcoming checkpoint; verify current provider/model availability, pricing and free quotas; explain exactly how to buy usage credits and create a key; request explicit approval of the budget. Keep automatic recharge disabled where available. Store secrets in a local ignored .env file, never chat or GitHub. Use request limits, usage logging and bounded retries. No automatic paid fallback.
+Before any live inference, verify current pricing, model access and external limits with the owner. Obtain explicit approval of the specific task and spend. Keep auto-reload off. Supply credentials through a local secret manager, never chat or Git. Use the local ledger, single-use approvals, request ceilings and no automatic paid fallback. External monthly limits and auto-reload settings remain unverified.
 
-The owner is willing to invest a modest amount after approval. No fixed budget is committed.
-
-Phase 3 has not started. This checkpoint remains mandatory before any paid API integration; Phase 2 approval does not authorize external model calls or purchases.
+Phase 7 guardrails: $0.25 aggregate live testing, $3 cumulative application authorization, $1 key monthly and $4 project monthly externally configured. These are ceilings, not permission to spend. The local ledger cannot enforce other clients' usage. See [financial controls](ai/README.md). This checkpoint remains mandatory for future paid calls or increases.

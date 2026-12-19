@@ -6,7 +6,7 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 ## Current phase
 
-**Phase 6 — E07 Tool Registry and Orchestrator completed and approved at experimental maturity.** Phases 1–5 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. No external AI calls or paid services are used; paid API expenditure is zero.
+**Phase 7 — external AI infrastructure implemented for offline review.** Phases 1–6 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. Live AI calls are disabled by default; Phase 7 implementation used no paid inference.
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
@@ -35,7 +35,7 @@ The local database and uploads are created under `storage/` on first backend sta
 - `VIZELUNE_STORAGE_DIR` — local storage root (default: repository `storage/`).
 - `VIZELUNE_DATABASE_URL` — SQLite URL (default: `storage/vizelune.sqlite3`).
 
-`ENABLE_PAID_APIS` remains false. No API keys are used.
+Live AI is disabled by default. Backend-only configuration and spending controls are documented in [AI infrastructure](docs/ai/README.md). No key is needed for local development or tests.
 
 `requirements.lock` pins the fully verified Python dependency set; `requirements.txt` records the supported direct dependency ranges. `frontend/package-lock.json` pins the verified frontend dependency tree. The verified backend versions are FastAPI 0.168.0, Uvicorn 0.57.0, Pydantic 2.14.4, SQLAlchemy 2.1.10, python-multipart 0.0.34, Pytest 9.2.0, HTTPX 0.29.0, and Starlette 1.10.0. See [development progress](docs/DEVELOPMENT_PROGRESS.md) for the complete environment and verification record.
 
@@ -118,7 +118,8 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 3: completed and approved; seven specification families, 14 schemas and five synthetic examples verified.
 - Phase 4: completed and approved at experimental maturity; see [engine experiments](docs/engines/README.md) and [verification](docs/engines/verification.md).
 - Phase 5: completed and approved for closure; see [Decision Engine](docs/decision/README.md) and [evaluation](docs/decision/evaluation.md).
-- Phase 6: completed and approved at experimental maturity; see [orchestration guide](docs/orchestration/README.md). Phase 7 awaits separate financial and architectural approval.
+- Phase 6: completed and approved at experimental maturity; see [orchestration guide](docs/orchestration/README.md).
+- Phase 7: offline provider infrastructure implemented for review; live inference requires separate authorization. See [AI infrastructure](docs/ai/README.md).
 
 Run the prepared, local narrated demonstration from the repository root after installing the optional tools and model described in the [experiment guide](docs/engines/README.md):
 

@@ -1,0 +1,113 @@
+"""Provider boundary. The SDK is instantiated only on an authorized live call."""
+from dataclasses import dataclass, field
+import hashlib
+import json
+from typing import Protocol
+
+from .errors import AIError
+from .pricing import ModelId
+
+
+@dataclass(frozen=True)
+class Usage:
+    input_tokens: int
+    cached_tokens: int
+    cache_write_tokens: int
+    output_tokens: int
+    reasoning_tokens: int
+    write_30m_tokens: int | None = None
+    write_12h_tokens: int | None = None
+
+
+@dataclass(frozen=True)
+class Reply:
+    model: str
+    status: str
+    refused: bool
+    text: str = field(repr=False)
+    usage: Usage | None = None
+
+
+class ProviderFailure(AIError):
+    def __init__(self, code, rejected=False):
+        super().__init__(code)
+        self.rejected = rejected
+
+
+def _fingerprint(model, instructions, content, schema, max_output_tokens):
+    raw = json.dumps([model, instructions, content, schema, max_output_tokens],
+                     sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(raw.encode()).digest()
+
+
+@dataclass
+class _LivePermit:
+    fingerprint: bytes = field(repr=False)
+    used: bool = False
+
+    def consume(self, model, instructions, content, schema, max_output_tokens):
+        if self.used or self.fingerprint != _fingerprint(model, instructions, content, schema, max_output_tokens):
+            raise ProviderFailure("live_not_authorized", rejected=True)
+        self.used = True
+
+
+def _issue_permit(model, instructions, content, schema, max_output_tokens):
+    # Called only after the service has checked approval and reserved the budget.
+    return _LivePermit(_fingerprint(model, instructions, content, schema, max_output_tokens))
+
+
+class Provider(Protocol):
+    async def generate(self, *, model: ModelId, instructions: str, content: str,
+                       schema: dict, max_output_tokens: int, permit: _LivePermit) -> Reply: ...
+
+
+class OpenAIProvider:
+    async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None):
+        if not isinstance(permit, _LivePermit):
+            raise ProviderFailure("live_not_authorized", rejected=True)
+        permit.consume(model, instructions, content, schema, max_output_tokens)
+        import openai
+
+        try:
+            client = openai.AsyncOpenAI(base_url="https://api.openai.com/v1", max_retries=0, timeout=30.0)
+        except openai.OpenAIError:
+            raise ProviderFailure("credentials_unavailable", rejected=True) from None
+        try:
+            # No SDK retries: an ambiguous retry could incur a second charge.
+            async with client:
+                response = await client.responses.create(
+                    model=model, instructions=instructions, input=content,
+                    text={"format": {"type": "json_schema", "name": "semantic_output",
+                                     "strict": True, "schema": schema}},
+                    max_output_tokens=max_output_tokens, store=False, service_tier="default",
+                )
+        except openai.APITimeoutError:
+            raise ProviderFailure("provider_timeout") from None
+        except openai.AuthenticationError:
+            raise ProviderFailure("authentication_failed", rejected=True) from None
+        except openai.PermissionDeniedError:
+            raise ProviderFailure("permission_denied", rejected=True) from None
+        except openai.NotFoundError:
+            raise ProviderFailure("model_unavailable", rejected=True) from None
+        except openai.RateLimitError:
+            raise ProviderFailure("rate_limited", rejected=True) from None
+        except openai.BadRequestError:
+            raise ProviderFailure("request_rejected", rejected=True) from None
+        except openai.OpenAIError:
+            raise ProviderFailure("provider_error") from None
+
+        usage = None
+        if response.usage is not None:
+            u = response.usage
+            try:
+                writes = getattr(u.input_tokens_details, "cache_write_tokens_details", None)
+                usage = Usage(u.input_tokens, u.input_tokens_details.cached_tokens,
+                              u.input_tokens_details.cache_write_tokens, u.output_tokens,
+                              u.output_tokens_details.reasoning_tokens,
+                              getattr(writes, "ttl_30m_tokens", None), getattr(writes, "ttl_12h_tokens", None))
+            except AttributeError:
+                pass  # Unknown usage keeps the reservation held.
+        refused = any(getattr(c, "type", None) == "refusal"
+                      for item in response.output if getattr(item, "type", None) == "message"
+                      for c in item.content)
+        return Reply(response.model, response.status, refused, response.output_text or "", usage)

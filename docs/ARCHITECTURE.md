@@ -84,11 +84,11 @@ Phase 5 is completed and approved. The [Decision Engine](decision/README.md) pro
 
 ## Phase 6 tool orchestration
 
-E07 connects the deterministic planner to allowlisted Phase 4 adapters. The [orchestration guide](orchestration/README.md) describes capability resolution, compilation, bounded local execution, asset publication, validation and recovery. The capability catalog is shared with the Phase 5 policy loader. The existing E01–E24 registry and contract version 1.0.0 remain unchanged. Execution requires explicitly supplied operational inputs; semantic interpretation and public generation remain outside this boundary. Phase 6 is completed and approved at experimental maturity. Phase 7 requires separate financial and architectural approval.
+E07 connects the deterministic planner to allowlisted Phase 4 adapters. The [orchestration guide](orchestration/README.md) describes capability resolution, compilation, bounded local execution, asset publication, validation and recovery. The capability catalog is shared with the Phase 5 policy loader. The existing E01–E24 registry and contract version 1.0.0 remain unchanged. Execution requires explicitly supplied operational inputs; semantic interpretation and public generation remain outside this boundary. Phase 6 is completed and approved at experimental maturity. Phase 7 adds the optional provider boundary described below.
 
 ## Model routing
 
-Tier 0 (default): own algorithms and specialist tools. Tier 1: optional free models. Tier 2: economical paid language model. Tier 3: advanced paid reasoning model. Tier 4: reserved premium escalation. Tiers are alternatives, not mandatory stages. Initial paid candidates are Tiers 2 and 3 only, subject to approval and verification. All paid calls disabled in this starter (no provider integration exists).
+Tier 0 (default): own algorithms and specialist tools. Tier 1: optional free models. Tier 2: Luna for semantic assistance. Tier 3: Terra for advanced work. Tier 4: Sol only with explicit authorization. Tiers are alternatives, not mandatory stages. Phase 7 adds an optional backend provider and budget ledger; live calls default off and require a single-use spending authorization. See [AI infrastructure](ai/README.md). The full Intelligence Core remains future work.
 
 ## Deployment
 
