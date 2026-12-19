@@ -13,7 +13,7 @@
 - Phase 5 — completed and approved for closure. See [decision guide](decision/README.md) and [evaluation](decision/evaluation.md).
 - Phase 6 — completed and approved at experimental maturity. See [orchestration guide](orchestration/README.md).
 - Phase 7 — offline provider infrastructure implemented for review. See [AI infrastructure](ai/README.md). Live inference requires separate authorization.
-- Paid API expenditure during implementation — zero; no live model calls or key inspection.
+- One separately approved live Luna verification was attempted; it returned `provider_error` without usage details. Its $0.00151125 reservation remains uncertain and actual billing is unknown. No further live calls are authorized until reconciliation and separate approval.
 
 This project is approved for local development, not described as production-ready.
 
@@ -40,6 +40,8 @@ E07 resolves a shared capability catalog, compiles prepared operational inputs, 
 ## Phase 7 implementation
 
 The optional OpenAI Responses adapter, deterministic router, typed semantic interface, conservative pricing and local transactional budget ledger are implemented. Live calls default off and require a single-use approval. The public API and UI remain unchanged. Full Intelligence Core integration is reserved for Phase 8. Offline verification passed 232 backend tests (28 new), 10 frontend tests, lint, build, schema, compilation and dependency checks. See [AI infrastructure and verification](ai/README.md) for limits and outstanding live checks.
+
+The 2026-12-19 live verification attempt produced only a sanitized `provider_error`; provider status, error type/code, SDK exception category, request ID and usage were not preserved. The diagnostic correction now records bounded error metadata without messages, bodies, headers, credentials or request content. An additive ledger migration preserves the existing uncertain reservation. Provider-side evidence is still required to reconcile it.
 
 ## Phase 3 implementation
 

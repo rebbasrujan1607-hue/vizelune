@@ -82,9 +82,9 @@ class SemanticService:
                     content=content, schema=schema, max_output_tokens=request.max_output_tokens, permit=permit)
         except ProviderFailure as exc:
             if exc.rejected:
-                self.ledger.release(reservation)
+                self.ledger.release(reservation, exc.diagnostics)
             else:
-                self.ledger.uncertain(reservation)
+                self.ledger.uncertain(reservation, exc.diagnostics)
             raise AIError(exc.code) from None
         except asyncio.CancelledError:
             self.ledger.uncertain(reservation)

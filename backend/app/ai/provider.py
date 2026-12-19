@@ -4,6 +4,7 @@ import hashlib
 import json
 from typing import Protocol
 
+from .diagnostics import from_sdk_exception
 from .errors import AIError
 from .pricing import ModelId
 
@@ -29,9 +30,10 @@ class Reply:
 
 
 class ProviderFailure(AIError):
-    def __init__(self, code, rejected=False):
+    def __init__(self, code, rejected=False, diagnostics=None):
         super().__init__(code)
         self.rejected = rejected
+        self.diagnostics = diagnostics or {}
 
 
 def _fingerprint(model, instructions, content, schema, max_output_tokens):
@@ -70,8 +72,9 @@ class OpenAIProvider:
 
         try:
             client = openai.AsyncOpenAI(base_url="https://api.openai.com/v1", max_retries=0, timeout=30.0)
-        except openai.OpenAIError:
-            raise ProviderFailure("credentials_unavailable", rejected=True) from None
+        except openai.OpenAIError as exc:
+            raise ProviderFailure("credentials_unavailable", rejected=True,
+                                  diagnostics=from_sdk_exception(exc)) from None
         try:
             # No SDK retries: an ambiguous retry could incur a second charge.
             async with client:
@@ -81,20 +84,27 @@ class OpenAIProvider:
                                      "strict": True, "schema": schema}},
                     max_output_tokens=max_output_tokens, store=False, service_tier="default",
                 )
-        except openai.APITimeoutError:
-            raise ProviderFailure("provider_timeout") from None
-        except openai.AuthenticationError:
-            raise ProviderFailure("authentication_failed", rejected=True) from None
-        except openai.PermissionDeniedError:
-            raise ProviderFailure("permission_denied", rejected=True) from None
-        except openai.NotFoundError:
-            raise ProviderFailure("model_unavailable", rejected=True) from None
-        except openai.RateLimitError:
-            raise ProviderFailure("rate_limited", rejected=True) from None
-        except openai.BadRequestError:
-            raise ProviderFailure("request_rejected", rejected=True) from None
-        except openai.OpenAIError:
-            raise ProviderFailure("provider_error") from None
+        except openai.APITimeoutError as exc:
+            raise ProviderFailure("provider_timeout", diagnostics=from_sdk_exception(exc)) from None
+        except openai.AuthenticationError as exc:
+            raise ProviderFailure("authentication_failed", rejected=True,
+                                  diagnostics=from_sdk_exception(exc)) from None
+        except openai.PermissionDeniedError as exc:
+            raise ProviderFailure("permission_denied", rejected=True,
+                                  diagnostics=from_sdk_exception(exc)) from None
+        except openai.NotFoundError as exc:
+            raise ProviderFailure("model_unavailable", rejected=True,
+                                  diagnostics=from_sdk_exception(exc)) from None
+        except openai.RateLimitError as exc:
+            raise ProviderFailure("rate_limited", rejected=True,
+                                  diagnostics=from_sdk_exception(exc)) from None
+        except openai.BadRequestError as exc:
+            raise ProviderFailure("request_rejected", rejected=True,
+                                  diagnostics=from_sdk_exception(exc)) from None
+        except openai.APIStatusError as exc:
+            raise ProviderFailure("provider_error", diagnostics=from_sdk_exception(exc)) from None
+        except openai.OpenAIError as exc:
+            raise ProviderFailure("provider_error", diagnostics=from_sdk_exception(exc)) from None
 
         usage = None
         if response.usage is not None:

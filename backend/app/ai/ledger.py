@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .errors import AIError
+from .diagnostics import sanitize
 from .pricing import NANOS_PER_USD
 
 
@@ -44,7 +45,17 @@ class Ledger:
                     model TEXT NOT NULL, approval_id TEXT NOT NULL, status TEXT NOT NULL,
                     reserved INTEGER NOT NULL, cost INTEGER, input_tokens INTEGER,
                     cached_tokens INTEGER, write_tokens INTEGER, output_tokens INTEGER,
-                    reasoning_tokens INTEGER)""")
+                    reasoning_tokens INTEGER, provider_status INTEGER, provider_error_type TEXT,
+                    provider_error_code TEXT, sdk_exception_category TEXT, provider_request_id TEXT)""")
+                # Add nullable diagnostic columns to ledgers created by earlier versions.
+                columns = {row[1] for row in db.execute("PRAGMA table_info(reservations)")}
+                for name, kind in (("provider_status", "INTEGER"),
+                                   ("provider_error_type", "TEXT"),
+                                   ("provider_error_code", "TEXT"),
+                                   ("sdk_exception_category", "TEXT"),
+                                   ("provider_request_id", "TEXT")):
+                    if name not in columns:
+                        db.execute(f"ALTER TABLE reservations ADD COLUMN {name} {kind}")
                 db.execute("CREATE TABLE IF NOT EXISTS controls (id INTEGER PRIMARY KEY, frozen INTEGER NOT NULL)")
                 db.execute("INSERT OR IGNORE INTO controls VALUES (1, 0)")
                 db.execute("CREATE UNIQUE INDEX IF NOT EXISTS approval_once ON reservations(approval_id)")
@@ -84,19 +95,24 @@ class Ledger:
             raise AIError("ledger_unavailable") from None
         return token
 
-    def uncertain(self, token):
-        self._transition(token, "uncertain")
+    def uncertain(self, token, diagnostics=None):
+        self._transition(token, "uncertain", diagnostics)
 
-    def release(self, token):
+    def release(self, token, diagnostics=None):
         # Only for confirmed non-billable rejection, never a timeout.
-        self._transition(token, "released")
+        self._transition(token, "released", diagnostics)
 
-    def _transition(self, token, status):
+    def _transition(self, token, status, diagnostics=None):
+        diagnostics = sanitize(diagnostics)
         try:
             with closing(self.connect()) as db, db:
                 db.execute("BEGIN IMMEDIATE")
-                n = db.execute("UPDATE reservations SET status=? WHERE id=? AND status='reserved'",
-                               (status, token)).rowcount
+                n = db.execute("""UPDATE reservations SET status=?,provider_status=?,provider_error_type=?,
+                    provider_error_code=?,sdk_exception_category=?,provider_request_id=?
+                    WHERE id=? AND status='reserved'""",
+                               (status, diagnostics.get("provider_status"), diagnostics.get("provider_error_type"),
+                                diagnostics.get("provider_error_code"), diagnostics.get("sdk_exception_category"),
+                                diagnostics.get("provider_request_id"), token)).rowcount
                 if n != 1:
                     raise AIError("ledger_state_invalid")
         except sqlite3.Error:

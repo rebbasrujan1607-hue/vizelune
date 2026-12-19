@@ -28,6 +28,14 @@ Prices must be reviewed again after 2027-01-18 before live use. The application 
 
 The ledger uses integer nanodollars and SQLite transactions to serialize reservations. It enforces $3 cumulative, $0.25 cumulative for live tests, and local monthly ceilings of $1 per key and $4 per project. These local ceilings cover only calls through this ledger, not other applications or keys. Each approval ID is single use and carries a maximum request cost. The quote digest binds approval to the exact model, instructions, selected content, schema and output ceiling. Reservations survive process crashes. Timeouts, cancellation and unknown usage hold the full reservation; an operator must reconcile against provider usage before settling it. Overruns freeze further reservations. No automatic budget increases or retries occur.
 
+### Live verification incident (2026-12-19)
+
+One separately approved GPT-6 Luna verification request was attempted. The adapter returned the sanitized `provider_error`; no structured response or usage was captured. The original adapter discarded the SDK exception details for this error path, and no execution log preserved them. The underlying cause, HTTP status, provider error type/code, SDK exception category and request ID are unknown. The request may have reached the provider, so its billed usage is also unknown.
+
+The durable ledger holds its **$0.00151125 reservation** as `uncertain`, with no settled cost or token usage. Do not release or settle it without authoritative provider-side usage/request evidence. Reconcile against the provider project’s activity or usage records. Do not repeat the request while its outcome remains unresolved.
+
+The diagnostic correction captures only HTTP status, allowlisted provider error type/code and SDK exception category, plus a request ID matching the provider's `req_…` form. The ledger enforces the allowlist again before persistence. It never persists exception messages, response bodies, headers, credentials or request content. An additive SQLite migration preserves existing reservation rows and adds nullable diagnostic fields; it cannot reconstruct details that the earlier attempt did not record.
+
 The user reported purchasing $5 in credits and configuring a dedicated project and restricted key. The external $1 key limit, $4 project limit and auto-reload OFF settings could not be independently verified without account access; verify them in the provider dashboard before any live authorization. Provider limits may lag. The ledger is not tamper resistant: preserve and back up the same database, and never reset it to reclaim budget.
 
 ## Local configuration
@@ -52,8 +60,8 @@ npm run lint
 npm run build
 ```
 
-Live inference, model discoverability, account limits and actual billed usage remain unverified. A model listing would not establish inference permission. Paid testing requires separate explicit approval under [the API checkpoint](../API_CHECKPOINT.md).
+Successful live inference, model discoverability, account limits and actual billed usage remain unverified. The attempted call above produced no response or usage record. A model listing would not establish inference permission. Any further paid test requires separate explicit approval under [the API checkpoint](../API_CHECKPOINT.md), after reconciling the uncertain reservation.
 
-The final offline verification on Python 3.12.16 passed 232 backend tests, including 28 Phase 7 tests, and 10 frontend tests. The official SDK was also exercised against an in-memory HTTP transport with a synthetic placeholder credential. ESLint, TypeScript, production build, schema drift, compilation and dependency consistency passed. The existing Starlette TestClient warning remains. The full backend run removed the API key from the child environment and enabled the existing local media tests. No live inference or model-list request was made; paid API expenditure by this implementation was $0.
+Before the live attempt, offline verification on Python 3.12.16 passed 232 backend tests, including 28 Phase 7 tests, and 10 frontend tests. The official SDK was exercised against an in-memory HTTP transport with a synthetic placeholder credential. ESLint, TypeScript, production build, schema drift, compilation and dependency consistency passed. The existing Starlette TestClient warning remains. The full backend run removed the API key from the child environment and enabled the existing local media tests. A later single live attempt is documented above; its actual billed usage remains unknown until provider-side reconciliation.
 
 The backend dependency is the official `openai==2.54.0` SDK (Apache-2.0), pinned in `requirements.lock`. See the [SDK repository](https://github.com/openai/openai-python). HTTPX is retained.

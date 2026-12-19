@@ -270,6 +270,80 @@ def test_sdk_request_is_structured_and_has_no_tools(monkeypatch):
     assert "tools" not in captured["request"]
 
 
+def test_sdk_server_error_keeps_only_safe_diagnostics(monkeypatch):
+    import httpx
+    import openai
+    real_client = openai.AsyncOpenAI
+
+    def handle(_request):
+        return httpx.Response(502, headers={"x-request-id": "req_offline_123"}, json={
+            "error": {"message": "private response text", "type": "server_error", "code": "upstream_failure"}
+        })
+
+    def offline_client(**kwargs):
+        return real_client(api_key="offline-placeholder", **kwargs,
+                           http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle)))
+
+    monkeypatch.setattr(openai, "AsyncOpenAI", offline_client)
+    with pytest.raises(ProviderFailure, match="provider_error") as exc:
+        asyncio.run(OpenAIProvider().generate(**sdk_args("synthetic")))
+    assert exc.value.diagnostics == {
+        "sdk_exception_category": "InternalServerError", "provider_status": 502,
+        "provider_request_id": "req_offline_123", "provider_error_type": "server_error",
+        "provider_error_code": "upstream_failure",
+    }
+    assert "private response text" not in str(exc.value)
+
+
+def test_failure_diagnostics_are_safely_persisted(tmp_path):
+    path = tmp_path / "ledger.db"
+    diagnostics = {"sdk_exception_category": "InternalServerError", "provider_status": 502,
+                   "provider_request_id": "req_offline_123", "provider_error_type": "server_error",
+                   "provider_error_code": "upstream_failure", "ignored": "private body"}
+    fake = Fake(error=ProviderFailure("provider_error", diagnostics=diagnostics))
+    with pytest.raises(AIError, match="provider_error"):
+        asyncio.run(SemanticService(Ledger(path), fake, True).execute(request(), auth()))
+    with sqlite3.connect(path) as db:
+        row = db.execute("""SELECT status,provider_status,provider_error_type,provider_error_code,
+                            sdk_exception_category,provider_request_id FROM reservations""").fetchone()
+    assert row == ("uncertain", 502, "server_error", "upstream_failure", "InternalServerError", "req_offline_123")
+
+
+def test_ledger_drops_unrecognized_or_secret_like_diagnostics(tmp_path):
+    path = tmp_path / "ledger.db"
+    diagnostics = {"provider_status": 502, "provider_error_type": "private response body",
+                   "provider_error_code": "sk_fake_secret_value", "sdk_exception_category": "BearerSecret",
+                   "provider_request_id": "Authorization_header_value", "response_body": "private",
+                   "request_content": "private", "authorization_header": "private"}
+    fake = Fake(error=ProviderFailure("provider_error", diagnostics=diagnostics))
+    with pytest.raises(AIError, match="provider_error"):
+        asyncio.run(SemanticService(Ledger(path), fake, True).execute(request(), auth()))
+    with sqlite3.connect(path) as db:
+        row = db.execute("""SELECT provider_status,provider_error_type,provider_error_code,
+                            sdk_exception_category,provider_request_id FROM reservations""").fetchone()
+    assert row == (502, None, None, None, None)
+
+
+def test_ledger_diagnostic_migration_preserves_uncertain_reservation(tmp_path):
+    path = tmp_path / "legacy.db"
+    with sqlite3.connect(path) as db:
+        db.execute("""CREATE TABLE reservations (
+            id TEXT PRIMARY KEY, month TEXT NOT NULL, scope TEXT NOT NULL, model TEXT NOT NULL,
+            approval_id TEXT NOT NULL, status TEXT NOT NULL, reserved INTEGER NOT NULL, cost INTEGER,
+            input_tokens INTEGER, cached_tokens INTEGER, write_tokens INTEGER, output_tokens INTEGER,
+            reasoning_tokens INTEGER)""")
+        db.execute("""INSERT INTO reservations
+            (id,month,scope,model,approval_id,status,reserved) VALUES
+            ('kept','2026-12','live_test','gpt-6-luna','old_approval','uncertain',1511250)""")
+    Ledger(path)
+    with sqlite3.connect(path) as db:
+        row = db.execute("SELECT status,reserved,cost FROM reservations WHERE id='kept'").fetchone()
+        columns = {item[1] for item in db.execute("PRAGMA table_info(reservations)")}
+    assert row == ("uncertain", 1511250, None)
+    assert {"provider_status", "provider_error_type", "provider_error_code",
+            "sdk_exception_category", "provider_request_id"} <= columns
+
+
 def test_official_sdk_serialization_with_offline_transport(monkeypatch):
     import httpx
     import openai

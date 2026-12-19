@@ -6,7 +6,7 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 ## Current phase
 
-**Phase 7 — external AI infrastructure implemented for offline review.** Phases 1–6 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. Live AI calls are disabled by default; Phase 7 implementation used no paid inference.
+**Phase 7 — external AI infrastructure implemented for offline review.** Phases 1–6 are approved. The React workspace submits to FastAPI. SQLite stores accepted jobs and attachment metadata; permitted files are stored in local, job-specific directories. The approved UI reference and input restrictions are locked. Architecture baseline: V3.3. Live AI calls are disabled by default. One approved Luna verification attempt returned an error with unknown provider outcome; its $0.00151125 ledger reservation remains uncertain. See the [diagnostic status](docs/ai/README.md#live-verification-incident-2026-12-19).
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
