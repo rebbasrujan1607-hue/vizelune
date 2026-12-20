@@ -96,6 +96,12 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
     if not audio_key or any(l["kind"] not in ("text", "code", "formula") for l in manifest["layers"]):
         raise ExperimentError("Text renderer requires narration and source text layers")
     path = ctx.destination("mp4")
+    structured = manifest.get("structured_visual")
+    if structured and structured.get("gate"):
+        if image_key or diagram_data:
+            raise ExperimentError("Gate animation requires an independent visual panel")
+        from .gate_animation import render_gate
+        return render_gate(ctx, manifest, audio_key, path)
     panel = None
     if image_key and diagram_data:
         raise ExperimentError("Only one visual panel is supported")
@@ -109,7 +115,6 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
             panel = source.convert("RGB")
             panel.thumbnail((280, 240))
     fps, frames = manifest["fps"], manifest["frames"]
-    structured = manifest.get("structured_visual")
     if structured and panel:
         raise ExperimentError("Only one visual panel is supported")
     if structured:

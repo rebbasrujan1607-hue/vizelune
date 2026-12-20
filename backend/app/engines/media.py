@@ -30,7 +30,8 @@ def verify_video(path, manifest, expect_audio=False):
     video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     audio = any(s["codec_type"] == "audio" for s in info["streams"])
     expected = Fraction(manifest["frames"], manifest["fps"])
-    if (not video or (video["width"], video["height"]) != (640, 360)
+    size = (960, 540) if (manifest.get("structured_visual") or {}).get("gate") else (640, 360)
+    if (not video or (video["width"], video["height"]) != size
             or Fraction(video["r_frame_rate"]) != manifest["fps"]
             or abs(Fraction(video["duration"])-expected) > Fraction(1, manifest["fps"])
             or (expect_audio and not audio)):
@@ -386,6 +387,7 @@ def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, 
         else:
             raise ExperimentError("Unknown renderer")
         info = verify_video(path, manifest, bool(audio_key))
-        aid = publish(path, "video_segment", "mp4", "video/mp4", {"width": 640, "height": 360})
+        size = (960, 540) if (manifest.get("structured_visual") or {}).get("gate") else (640, 360)
+        aid = publish(path, "video_segment", "mp4", "video/mp4", {"width": size[0], "height": size[1]})
         return {"asset_id": aid, "manifest": manifest, "media": info}
     return run(request, context, "render_manifest", operation)

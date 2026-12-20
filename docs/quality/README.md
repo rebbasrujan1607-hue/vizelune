@@ -34,6 +34,10 @@ Gate definitions and expressions also show the ideal signal states. Equality and
 
 Captions use phrase boundaries and a bounded two-line safe area. Timing remains model-predicted or proportional; it is not acoustic word alignment. The gate diagram represents ideal logic, without physical propagation delays.
 
+The local gate renderer draws a 960 × 540 signal dashboard at the scene frame rate. It traces input and output transitions, highlights the corresponding truth-table row, and uses a matching/different bit comparison for supported detector examples. Spoken input phrases anchor row changes to caption cues when available; otherwise the renderer spaces the stages evenly. The original source and objective mapping remain in the quality report. The renderer supports ideal NOT, AND, OR, NAND, NOR, XOR and XNOR gates, not physical circuits or arbitrary simulations. Other scenes retain their existing renderer and are scaled when joined to a gate scene.
+
+Explicit equal/different output statements for XOR and XNOR are checked against the gate table. Boolean narration explains complement and OR notation for supported expressions. The animated signal path illustrates ideal logic; it does not model electrical propagation or glitches.
+
 ## Operations
 
 The local worker remains single process. On restart it marks interrupted jobs failed and removes their identified temporary run and delivery directories. It does not resume work. Unidentified older temporary directories and uncommitted final videos require manual inspection. Do not run multiple backend instances against the same storage. The existing bounded subprocess and disk monitoring controls do not provide a security sandbox or a hard filesystem quota.

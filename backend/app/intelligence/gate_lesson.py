@@ -4,6 +4,17 @@ import re
 from itertools import product
 
 GATES = ("and", "or", "nand", "nor", "xor", "xnor", "not")
+SPOKEN_NAMES = {"xor": "exclusive OR", "xnor": "exclusive NOR", "and": "AND", "or": "OR",
+                "nand": "NAND", "nor": "NOR", "not": "NOT"}
+SPOKEN_RULES = {
+    "xor": "Think of it as a difference detector. Matching bits give zero; different bits give one.",
+    "xnor": "Think of it as a match detector. Matching bits give one; different bits give zero.",
+    "and": "The output turns on only when both inputs are one.",
+    "or": "The output turns on when at least one input is one.",
+    "nand": "The output is zero only when both inputs are one.",
+    "nor": "The output is one only when both inputs are zero.",
+    "not": "The output is always the opposite of the input.",
+}
 
 
 def normalized(text):
@@ -116,6 +127,9 @@ def gate_lesson(blocks):
     if len(names) != 1:
         return None
     gate = names.pop()
+    for block in blocks:
+        if block != metadata and block.kind != "code":
+            relation_rule(block.text, gate)
     tables = [(b, t) for b in blocks if b != metadata and b.kind != "code" for t in markdown_tables(b.text)
               if tuple(x.upper() for x in t.headers) in (("A", "B", "Y"), ("A", "Y"))]
     if len(tables) != 1:
@@ -255,15 +269,51 @@ def spoken_expression(text, gate):
     parts = expression[1].split("=")
     rhs = re.sub(r"[\s·*]", "", parts[-1]).upper()
     if rhs == ("NOTA" if gate == "not" else "A" + gate.upper() + "B"):
-        return "Y is the inverse of A." if gate == "not" else f"Y equals A {gate} B."
+        return "Y is the inverse of A." if gate == "not" else f"Y equals A {SPOKEN_NAMES[gate]} B."
     words = []
     for term in rhs.split("+"):
         literals = re.findall(r"[AB]'?", term)
         if not literals or "".join(literals) != term:
             return f"The expression describes the {gate.upper()} output."
         words.append(" and ".join(f"{x[0]} is {'zero' if x.endswith(chr(39)) else 'one'}" for x in literals))
-    prefix = f"Y equals A {gate} B. " if len(parts) > 1 and gate != "not" else ""
+    prefix = f"Y equals A {SPOKEN_NAMES[gate]} B. " if len(parts) > 1 and gate != "not" else ""
+    if "'" in rhs:
+        prefix += "An apostrophe means NOT. "
+    if "+" in rhs:
+        prefix += "The plus sign means OR. "
     return prefix + "Y is one when " + ", or when ".join(words) + "."
+
+
+def spoken_rows(lesson):
+    """Narrate verified rows using the same input phrases as the visual scheduler."""
+    bits = ("zero", "one")
+    lines = ["Read this truth table from inputs to output."]
+    for row in lesson.rows:
+        inputs = f"A is {bits[row[0]]}"
+        if len(row) == 3:
+            inputs += f" and B is {bits[row[1]]}"
+        lines.append(f"When {inputs}, Y is {bits[row[-1]]}.")
+    return " ".join(lines)
+
+
+def relation_rule(text, gate):
+    """Recognize explicit equal/different output pairs for comparator gates."""
+    if gate not in ("xor", "xnor"):
+        return False
+    pattern = (r"(?i)(?:the\s+)?output\s+is\s+(high|low)(?:\s*\(([01])\))?\s+when\s+"
+               r"(?:the\s+two|the|both)\s+inputs\s+are\s+(equal|different)\s*[.!]")
+    matches = list(re.finditer(pattern, text))
+    if not matches:
+        return False
+    for match in matches:
+        level, bit, relation = match.groups()
+        value = int(level.casefold() == "high")
+        if bit is not None and int(bit) != value:
+            raise ValueError("Gate output level conflicts with its bit value.")
+        if any(row[-1] != value for row in expected_rows(gate)
+               if (row[0] == row[1]) == (relation.casefold() == "equal")):
+            raise ValueError("Gate input relationship conflicts with its Boolean behavior.")
+    return True
 
 
 def presentation(block, lesson=None):
@@ -277,7 +327,7 @@ def presentation(block, lesson=None):
     if tables:
         table = tables[0]
         if lesson and block.start == lesson.table_start:
-            script = f"The {lesson.gate.upper()} truth table shows the output for each input combination."
+            script = spoken_rows(lesson)
             lines = block.text.splitlines()
             before = teaching_body("\n".join(lines[:table.first_line]))
             after = teaching_body("\n".join(lines[table.end_line:]))
@@ -290,6 +340,13 @@ def presentation(block, lesson=None):
         return " ".join(x for x in (before, "Data table", after) if x), script, {
             "mode": "table", "headers": list(table.headers), "rows": [list(r) for r in table.rows]}
     if lesson:
+        text = teaching_body(block.text) or text
+        if re.fullmatch(rf"(?i)\s*#{{1,6}}\s+{lesson.gate}\s+gate(?:\s*[—–:-].*)?\s*", block.text):
+            row = next(i for i, values in enumerate(lesson.rows) if values[-1] == 1)
+            return text, f"Let's look at the {lesson.gate.upper()} gate.", {
+                "mode": "row", "gate": lesson.gate, "row": row}
+        if relation_rule(text, lesson.gate):
+            return text, text, {"mode": "cycle", "gate": lesson.gate}
         if re.search(r"(?im)^\s*Y\s*=", text):
             spoken = re.sub(r"(?im)^[ \t]*Y[ \t]*=[^\r\n]+",
                             lambda m: spoken_expression(m[0], lesson.gate), block.text)
@@ -326,6 +383,7 @@ def presentation(block, lesson=None):
             return text, teaching_body(block.text) + f" For example, {inputs}, so Y is one.", {
                 "mode": "row", "gate": lesson.gate, "row": index}
         if role_for(lesson.objectives.get(block.start, "")) == "definition":
-            return text, teaching_body(block.text), {"mode": "cycle", "gate": lesson.gate}
+            return text, teaching_body(block.text) + " " + SPOKEN_RULES[lesson.gate], {
+                "mode": "cycle", "gate": lesson.gate}
         return text, teaching_body(block.text), None
     return text, text, None

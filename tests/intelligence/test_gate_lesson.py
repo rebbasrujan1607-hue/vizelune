@@ -5,7 +5,7 @@ import pytest
 from backend.app.engines.teaching_visuals import panel, validate_visual, visual_boundaries
 from backend.app.intelligence import plan_intelligence
 from backend.app.intelligence.gate_lesson import (expected_rows, gate_lesson, instructions_supported,
-    markdown_tables, presentation, verify_expression, verify_working)
+    markdown_tables, presentation, relation_rule, spoken_expression, verify_expression, verify_working)
 from backend.app.intelligence.models import IntelligenceInput
 from backend.app.intelligence.parsing import blocks
 from backend.app.engines.media import subtitle_cues
@@ -155,6 +155,23 @@ def test_gate_expression_alias_must_match_the_table():
         verify_expression("Y = A AND B = A'B + AB'", "xor")
 
 
+def test_gate_titles_and_explicit_relationships_use_verified_visuals():
+    lesson = gate_lesson(blocks(LESSON, "src_primary", 240))
+    title = blocks("# XOR Gate — Digital Electronics", "src_primary", 240)[0]
+    assert presentation(title, lesson)[2] == {"mode": "row", "gate": "xor", "row": 1}
+    text = "The output is HIGH (1) when the two inputs are different. The output is LOW (0) when both inputs are equal."
+    assert relation_rule(text, "xor")
+    assert not relation_rule("A gate has two inputs.", "xor")
+    with pytest.raises(ValueError):
+        relation_rule(text, "xnor")
+    with pytest.raises(ValueError):
+        relation_rule(text.replace("HIGH (1)", "HIGH (0)"), "xor")
+    contradictory = LESSON.replace("two-input logic gate.", "two-input logic gate.\n" +
+        "The output is HIGH (1) when both inputs are equal.")
+    plan = plan_intelligence(IntelligenceInput(job_id=uuid4(), explanation=contradictory), block_chars=240)
+    assert not plan.review_passed
+
+
 def test_markdown_inside_code_is_not_a_visual_or_checklist():
     fence = chr(96) * 3
     source = fence + "python\n# Learning Objectives\n# | A | B |\n# |---|---|\n" + fence
@@ -203,6 +220,8 @@ def test_expression_narration_retains_adjacent_source_explanation():
     expression = next(b for b in source if "Y = A XOR" in b.text)
     _, spoken, _ = presentation(expression, lesson)
     assert "The two terms are combined with OR." in spoken
+    assert "An apostrophe means NOT." in spoken and "The plus sign means OR." in spoken
+    assert "exclusive OR" in spoken_expression("Y = A XOR B", "xor")
 
 
 def test_captions_break_at_meaningful_phrases_without_losing_words():
