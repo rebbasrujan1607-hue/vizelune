@@ -43,10 +43,20 @@ class ObjectTrack(Model):
     closed: bool = False
     layer: int = Field(default=0, ge=0, le=9)
     row_index: int | None = Field(default=None, ge=0, le=3)
+    active_only: bool = False
+    glow: bool = False
+    pulse_stage: int | None = Field(default=None, ge=0, le=17)
+    pulse_count: int | None = Field(default=None, ge=1, le=18)
     poses: list[Pose] = Field(min_length=1, max_length=16)
 
     @model_validator(mode="after")
     def valid_track(self):
+        if self.active_only and self.row_index is None:
+            raise ValueError("Active-only tracks need a row index")
+        if (self.pulse_stage is None) != (self.pulse_count is None) or (
+            self.pulse_stage is not None and self.pulse_stage >= self.pulse_count
+        ):
+            raise ValueError("Invalid signal propagation stage")
         if any(a.at >= b.at for a, b in zip(self.poses, self.poses[1:])):
             raise ValueError("Object keyframes must be strictly ordered")
         if self.shape == "path" and (len(self.points) < 2 or (self.target and len(self.target) != len(self.points))):
@@ -77,6 +87,11 @@ class Anchor(Model):
     phrase: str = Field(min_length=3, max_length=60)
 
 
+class StateCue(Model):
+    phrase: str = Field(min_length=8, max_length=50)
+    row: int = Field(ge=0, le=3)
+
+
 class CreativeAdvice(Model):
     """Optional semantic advice cannot change source, states or executable code."""
     strategy: Literal["trace", "compare", "construct"]
@@ -99,6 +114,8 @@ class Storyboard(Model):
     concept_ids: list[str] = Field(default_factory=list, max_length=100)
     objective_ids: list[str] = Field(default_factory=list, max_length=100)
     anchors: list[Anchor] = Field(default_factory=list, max_length=8)
+    state_cues: list[StateCue] = Field(default_factory=list, max_length=4)
+    transition: Literal["cut", "fade"] = "cut"
     backend: Literal["vector", "manim"] = "vector"
     objects: list[ObjectTrack] = Field(min_length=1, max_length=100)
     camera: list[CameraPose] = Field(min_length=1, max_length=12)
@@ -112,6 +129,13 @@ class Storyboard(Model):
         if any(a.at >= b.at for a,b in zip(self.anchors,self.anchors[1:])) or any(
                 a.phrase.casefold() not in self.narration.casefold() for a in self.anchors):
             raise ValueError("Visual anchors must follow the narration")
+        if self.state_cues:
+            positions = [self.narration.find(c.phrase) for c in self.state_cues]
+            if (not self.motion.gate or any(p < 0 for p in positions)
+                    or any(a >= b for a,b in zip(positions,positions[1:]))
+                    or any(self.narration.count(c.phrase) != 1 for c in self.state_cues)
+                    or [c.row for c in self.state_cues] != self.motion.order):
+                raise ValueError("State cues must follow the verified narration and rows")
         if not self.motion.gate and any(o.signal for o in self.objects):
             raise ValueError("Signal bindings require a verified gate")
         if any(o.state_labels and (not self.motion.gate or len(o.state_labels) != len(self.motion.rows))

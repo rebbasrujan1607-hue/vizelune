@@ -67,12 +67,15 @@ def evaluate(board, frame, frames, events, anchors=()):
     signals = logical_signals(board.motion,index) if board.motion.gate else {}
     camera = interpolate(board.camera,u,("x","y","zoom"))
     zoom = camera["zoom"]
+    fade = (min(1, frame/max(1,min(10,frames*.04)),
+                (frames-1-frame)/max(1,min(10,frames*.04))) if board.transition == "fade" else 1)
     def project(x,y):
         return (480+(x-camera["x"])*zoom, 240+(y-camera["y"])*zoom)
     result = []
     for obj in sorted(board.objects,key=lambda o:o.layer):
         p = interpolate(obj.poses,u,FIELDS)
-        if p["opacity"] < .015 or (obj.row_index is not None and obj.row_index > index):
+        if (p["opacity"] < .015 or (obj.row_index is not None and obj.row_index > index)
+                or (obj.active_only and obj.row_index != index)):
             continue
         if board.motion.kind == "gate_step" and obj.id in ("signal.y","value.y","label.y"):
             p["opacity"] *= max(0,min(1,(u-.62)/.16))
@@ -102,8 +105,9 @@ def evaluate(board, frame, frames, events, anchors=()):
         if obj.row_index is not None and obj.row_index == index:
             color = HIGH
         item = {"id":obj.id,"shape":obj.shape,"x":x,"y":y,"scale":scale,"points":pts,
-                "closed":obj.closed and p["reveal"] >= .999,"opacity":p["opacity"],
+                "closed":obj.closed and p["reveal"] >= .999,"opacity":p["opacity"]*fade,
                 "stroke":color,"fill":obj.fill,"width":obj.stroke_width*scale,
+                "glow":obj.glow,
                 "radius":obj.radius*scale,"font_size":obj.font_size*scale,
                 "text":obj.state_labels[index] if obj.state_labels else str(signal) if obj.value_text else obj.text,
                 "signal":signal,"role":obj.signal,
@@ -111,17 +115,38 @@ def evaluate(board, frame, frames, events, anchors=()):
         result.append(item)
         if (obj.shape == "path" and obj.signal and signal and not obj.closed and len(pts)>1
                 and (board.motion.kind != "gate_step" or u >= (.60 if obj.id == "wire.y" else .12))):
-            stage = (2 if obj.id.startswith("net.term") else 1 if obj.id.endswith(".out") else
-                     3 if obj.id == "wire.y" else 0)
-            phase = ((frame/30/2.2) % 1)*4-stage
+            if obj.pulse_stage is not None:
+                if p["reveal"] < .999:
+                    continue
+                event_start = next(start for start, _ in reversed(events) if start <= frame)
+                cycle = obj.pulse_count*.55+.5
+                phase = (((frame-event_start)/30) % cycle)/.55-obj.pulse_stage
+            else:
+                stage = (2 if obj.id.startswith("net.term") else 1 if obj.id.endswith(".out") else
+                         3 if obj.id == "wire.y" else 0)
+                phase = ((frame/30/2.2) % 1)*4-stage
             if not 0 < phase < 1:
                 continue
             sx,sy = position_on_path(pts,phase)
             result.append({"id":obj.id+".pulse","shape":"circle","x":sx,"y":sy,"scale":scale,
-                "points":[],"closed":False,"opacity":p["opacity"]*math.sin(math.pi*phase),
+                "points":[],"closed":False,"opacity":p["opacity"]*fade*math.sin(math.pi*phase),
                 "stroke":HIGH,"fill":"#d5fff3","width":1,"radius":5*scale,
                 "font_size":0,"text":"","signal":None,"active":False})
     return result
+
+
+def storyboard_events(board, frames, cues):
+    """Resolve authored logical state changes against the available speech cues."""
+    from .motion import event_schedule
+    from .gate_animation import cue_frame
+    from .common import ExperimentError
+    if not board.state_cues:
+        return event_schedule(board.motion,frames,cues)
+    starts = [cue_frame(cues,c.phrase) for c in board.state_cues]
+    if (any(s is None or not 0 <= s < frames for s in starts)
+            or any(a >= b for a,b in zip(starts,starts[1:]))):
+        raise ExperimentError("Narration state anchors are unavailable or ambiguous")
+    return [(0 if i == 0 else start,c.row) for i,(start,c) in enumerate(zip(starts,board.state_cues))]
 
 
 def cue_anchors(board, frames, cues):

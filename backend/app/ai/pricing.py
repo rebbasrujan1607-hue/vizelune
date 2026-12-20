@@ -9,7 +9,7 @@ from typing import Literal
 ModelId = Literal["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]
 NANOS_PER_USD = 1_000_000_000
 MAX_INPUT_TOKENS = 32_000
-MAX_OUTPUT_TOKENS = 8_192
+MAX_OUTPUT_TOKENS = 24_576
 PRICE_VALID_THROUGH = date(2027, 1, 18)
 
 

@@ -32,9 +32,12 @@ class SemanticRequest(Model):
     advanced: bool = False
     model: ModelId | None = None
     max_output_tokens: Annotated[int, Field(strict=True, ge=1, le=MAX_OUTPUT_TOKENS)] = 2048
+    reasoning_effort: Literal["none", "low", "medium", "high", "xhigh", "max"] | None = None
 
     @model_validator(mode="after")
     def selected_context(self):
+        if self.max_output_tokens > 8192 and self.task != "scene_strategy":
+            raise ValueError("Extended output is restricted to scene planning")
         required = set(self.required_objective_ids)
         covered = {o for excerpt in self.excerpts for o in excerpt.objective_ids}
         if not required <= covered or len(required) != len(self.required_objective_ids):

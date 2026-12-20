@@ -64,7 +64,37 @@ def graph_points(text):
         raise GenerationError("Provide bounded numeric graph points, for example Graph: (0, 1), (1, 2).") from None
 
 
-def build(job_id, explanation, instructions, supporting, snapshot, images=(), creative_advice=None):
+def reframe_creative(plan, direction):
+    """Regroup source scenes without changing concepts, objectives or the decision engine."""
+    from ..intelligence.creative_contract import CreativeDirection
+    direction = CreativeDirection.model_validate(direction)
+    decision, bundle = plan.decision, plan.decision.bundle
+    old = bundle.scene_plan.scenes
+    if any(len(s.concept_ids) != 1 or s.dependency_ids for s in old):
+        raise GenerationError("Creative regrouping requires independent source scenes.")
+    ids = [s.concept_ids[0] for s in old]
+    direction.validate_lesson(ids)
+    by_id = {s.concept_ids[0]:s for s in old}
+    scenes, mapping = [], {}
+    for i, authored in enumerate(direction.scenes):
+        members = [by_id[c] for c in authored.concept_ids]
+        first = members[0]
+        union = lambda field: list(dict.fromkeys(v for s in members for v in getattr(s,field)))
+        scene = first.model_copy(update={"concept_ids":authored.concept_ids,
+            "objective_ids":union("objective_ids"),"strategy_ids":union("strategy_ids"),"order":i,
+            "purpose":authored.teaching_goal,"dependency_ids":[]})
+        scenes.append(scene)
+        for member in members:
+            mapping[member.scene_id] = scene.scene_id
+    scene_plan = bundle.scene_plan.model_copy(update={"scenes":scenes})
+    bundle = bundle.model_copy(update={"scene_plan":scene_plan})
+    coverage = [c.model_copy(update={"scene_ids":list(dict.fromkeys(mapping[s] for s in c.scene_ids))})
+                for c in decision.coverage]
+    return plan.model_copy(update={"decision":decision.model_copy(update={"bundle":bundle,"coverage":coverage})}), direction
+
+
+def build(job_id, explanation, instructions, supporting, snapshot, images=(), creative_advice=None,
+          creative_direction=None):
     plan = plan_intelligence(IntelligenceInput(job_id=job_id, explanation=explanation,
         instructions=instructions or "", supporting=supporting, language="en-US"), snapshot=snapshot, block_chars=240)
     if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
@@ -73,6 +103,10 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     if not plan.review_passed or not plan.decision or plan.decision.feasibility != "feasible":
         raise GenerationError("The explanation has unresolved objectives or unsupported requirements. Review its structure and instructions.",
                               report=plan_summary(plan))
+    if creative_direction is not None:
+        if creative_advice or supporting or images:
+            raise GenerationError("Creative direction requires the original local gate lesson only.")
+        plan, creative_direction = reframe_creative(plan, creative_direction)
     scenes = plan.decision.bundle.scene_plan.scenes
     if not 1 <= len(scenes) <= 16:
         raise GenerationError("This local renderer supports at most 16 scenes per job.", report=plan_summary(plan))
@@ -88,7 +122,8 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         raise GenerationError("Creative advice refers to an unknown source concept.", report=plan_summary(plan))
     used_advice = set()
     lesson = gate_lesson(list(blocks.values()))
-    for scene in scenes:
+    for scene_index, scene in enumerate(scenes):
+        authored = creative_direction.scenes[scene_index] if creative_direction else None
         caps = {c.capability for c in scene.contributions}
         if caps - {"screen_content", "code_analysis", "math_calculation", "mind_map_specification",
                    "diagram_specification", "narration_specification", "subtitle_specification"}:
@@ -109,19 +144,21 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         supporting_text = source[len(scene.concept_ids):]
         visual = "\n".join([*visuals, *supporting_text])
         script = "\n".join([*scripts, *(narration_text(s) for s in supporting_text)])
-        if len(visual_specs) > 1:
+        if len(visual_specs) > 1 and not authored:
             raise GenerationError("A scene contains multiple structured visuals.", report=plan_summary(plan))
         visual_spec = visual_specs[0] if visual_specs else None
+        if authored:
+            script = " ".join(b.narration for b in authored.beats)
         if not script or len(script) > 600 or len(visual) > 1200:
             raise GenerationError("A scene exceeds the local narration or display limit.", report=plan_summary(plan))
         code = any(blocks[c].kind == "code" for c in scene.concept_ids)
         math = any(blocks[c].kind == "calculation" for c in scene.concept_ids)
         # Use the vector director only for a single, locally checked concept.
         # Other scenes keep the existing renderer and source-linked narration.
-        motion = (direct_scene(visual, visual_spec, code) if len(scene.concept_ids) == 1
+        motion = (direct_scene(visual, visual_spec, code) if not authored and len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
         scene_advice = advice.get(scene.concept_ids[0]) if len(scene.concept_ids) == 1 else None
-        if motion:
+        if motion and not authored:
             script = directed_narration(motion, script)
             cue = narration_cue(motion, scene_advice.narration_style) if scene_advice else ""
             if cue:
@@ -129,7 +166,11 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             if len(script) > 600:
                 raise GenerationError("Directed narration exceeds the local scene limit.", report=plan_summary(plan))
         cinema = None
-        if motion:
+        if authored:
+            from ..intelligence.creative_contract import compile_scene
+            cinema = compile_scene(authored,scene.concept_ids,scene.objective_ids)
+            motion = cinema.motion
+        elif motion:
             backend = os.getenv("VIZELUNE_CINEMATIC_BACKEND", "vector")
             if backend not in ("vector", "manim"):
                 raise GenerationError("Unknown local cinematic backend.", report=plan_summary(plan))
@@ -144,7 +185,13 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         gate_names = {m.group(1).lower() for m in gates if m}
         if len(gate_names) > 1:
             raise GenerationError("A scene contains multiple gate types; separate them into sections.", report=plan_summary(plan))
-        if visual_spec:
+        if authored:
+            # Bind the authored visuals to the same independently computed table
+            # required by E23; never bypass the existing simulation consistency check.
+            gate = "xor"
+            visual_spec = {"mode":"sequence", "gate":gate,
+                           "order":list(dict.fromkeys(b.row for b in authored.beats))}
+        elif visual_spec:
             gate = visual_spec.get("gate")
         elif lesson:
             gate = None

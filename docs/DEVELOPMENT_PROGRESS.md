@@ -18,6 +18,10 @@
 - Phase 9 — local multimedia pipeline implemented and verified for supported examples. See [pipeline guide](generation/README.md) and [verification report](generation/verification.md).
 - Phase 10 — quality evaluation and local optimizations implemented for review. See the [methodology](quality/README.md) and [verification report](quality/verification.md). Broader use remains limited by the risks recorded there.
 - Cinematic direction upgrade — local storyboard and renderer experiments implemented for review. The XOR benchmark and cross-domain probes are reproducible in the [cinematic guide](cinematic/README.md). The subsequent [live Luna experiment](cinematic/luna.md) used three authorized requests; independent video review remains pending.
+- Creative intelligence upgrade — [live authored XOR direction](cinematic/creative_intelligence.md)
+  and bounded still review completed. Local corrections and decoded transition
+  checks are documented there. Independent review of the final video and
+  narration remains pending; no premium acceptance is claimed.
 
 This project is approved for local development, not described as production-ready.
 

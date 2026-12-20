@@ -12,7 +12,7 @@ from PIL import Image, ImageColor, ImageDraw, ImageFont
 from resvg_py import svg_to_bytes
 
 from ..intelligence.cinematic import Storyboard
-from .cinematic_state import cue_anchors, evaluate
+from .cinematic_state import cue_anchors, evaluate, storyboard_events
 from .common import ExperimentError
 from .motion import FPS, H, W, caption_lines, event_schedule, font_config
 
@@ -60,6 +60,8 @@ def draw_items(image, items):
             d.ellipse(box,fill=fill,outline=stroke,width=w)
         elif obj["shape"] == "path":
             points = [(x*2,y*2) for x,y in obj["points"]]
+            if obj.get("glow") and obj.get("signal") == 1 and len(points) > 1:
+                d.line(points,fill=rgba("#58e2c3",alpha*.16),width=w+9,joint="curve")
             if obj["closed"] and fill:
                 d.polygon(points,fill=fill)
             if len(points)>1:
@@ -117,7 +119,7 @@ def render_cinematic(ctx, board, manifest, audio_key, path):
     frames, cues = manifest["frames"], manifest["cues"]
     if manifest["fps"] != FPS:
         raise ExperimentError("Cinematic rendering requires 30 fps")
-    events = event_schedule(board.motion,frames,cues)
+    events = storyboard_events(board,frames,cues)
     anchors = cue_anchors(board,frames,cues)
     issues = layout_report(board,frames,events,anchors)
     # One deterministic correction: use an unwarped clock if cue warping causes overlap.

@@ -36,27 +36,29 @@ class Quote:
     request_digest: str
 
 
-def prepare(request, authorization=None, image=None):
+def prepare(request, authorization=None, image=None, output_type=SemanticOutput, instructions=INSTRUCTIONS):
     decision = route(request, authorization)
     if decision.model is None:
         raise AIError("use_local_engine")
     if image is not None and (not isinstance(image, ImageEvidence) or request.task != "quality_review"
                               or decision.model != "gpt-6-luna"):
         raise AIError("image_not_authorized")
-    schema = SemanticOutput.model_json_schema()
+    schema = output_type.model_json_schema()
     content = json.dumps({
         "task": request.task, "engine": decision.engine, "justification": request.justification,
         "required_objective_ids": request.required_objective_ids,
         "excerpts": [e.model_dump() for e in request.excerpts],
     }, ensure_ascii=False, separators=(",", ":"))
-    estimate = estimate_input(INSTRUCTIONS + content, json.dumps(schema, separators=(",", ":")))
+    estimate = estimate_input(instructions + content, json.dumps(schema, separators=(",", ":")))
     if image is not None:
         estimate += IMAGE_INPUT_ALLOWANCE
     if estimate > MAX_INPUT_TOKENS:
         raise AIError("context_limit")
-    values = [decision.model, request.max_output_tokens, INSTRUCTIONS, content, schema]
+    values = [decision.model, request.max_output_tokens, instructions, content, schema]
     if image is not None:
         values.append(image.digest)
+    if request.reasoning_effort is not None:
+        values.append({"reasoning_effort": request.reasoning_effort})
     fingerprint = json.dumps(values,
                              sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     digest = hashlib.sha256(fingerprint.encode("utf-8")).hexdigest()
@@ -65,17 +67,26 @@ def prepare(request, authorization=None, image=None):
     return quote, content, schema
 
 
+@dataclass(frozen=True)
+class TypedSemanticResult:
+    output: object
+    model: str
+    reservation_id: str
+    estimated_cost_nanos: int
+
+
 class SemanticService:
     def __init__(self, ledger: Ledger, provider: Provider | None = None, live_enabled=None):
         self.ledger = ledger
         self.provider = provider or OpenAIProvider()
         self.live_enabled = live_enabled_from_environment() if live_enabled is None else live_enabled
 
-    async def execute(self, request: SemanticRequest, authorization: SpendAuthorization | None = None, image=None):
+    async def execute(self, request: SemanticRequest, authorization: SpendAuthorization | None = None, image=None,
+                      output_type=SemanticOutput, instructions=INSTRUCTIONS, capture_output=None):
         request = SemanticRequest.model_validate(request.model_dump())
         if authorization is not None:
             authorization = SpendAuthorization.model_validate(authorization.model_dump())
-        quote, content, schema = prepare(request, authorization, image)
+        quote, content, schema = prepare(request, authorization, image, output_type, instructions)
         if not self.live_enabled or authorization is None:
             raise AIError("live_not_authorized")
         if authorization.request_digest != quote.request_digest:
@@ -84,11 +95,15 @@ class SemanticService:
             raise AIError("pricing_review_required")
         price = PRICES[quote.model]
         reservation = self.ledger.reserve(quote.reserved_nanos, quote.model, authorization)
-        permit = _issue_permit(quote.model, INSTRUCTIONS, content, schema, request.max_output_tokens, image)
+        permit = _issue_permit(quote.model, instructions, content, schema, request.max_output_tokens, image,
+                               request.reasoning_effort)
         try:
-            async with asyncio.timeout(35):
+            async with asyncio.timeout(180 if request.max_output_tokens > 8192 else
+                                       130 if request.reasoning_effort in ("high", "xhigh", "max") else 35):
                 image_arg = {"image": image} if image is not None else {}
-                reply = await self.provider.generate(model=quote.model, instructions=INSTRUCTIONS,
+                if request.reasoning_effort is not None:
+                    image_arg["reasoning_effort"] = request.reasoning_effort
+                reply = await self.provider.generate(model=quote.model, instructions=instructions,
                     content=content, schema=schema, max_output_tokens=request.max_output_tokens, permit=permit, **image_arg)
         except ProviderFailure as exc:
             if exc.rejected:
@@ -122,12 +137,16 @@ class SemanticService:
             raise AIError("usage_exceeded_reservation")
         if reply.refused:
             raise AIError("refusal")
+        # Optional trusted local diagnostic sink, never included in logs or errors.
+        if capture_output is not None:
+            capture_output(reply.text)
         if reply.status != "completed":
             raise AIError("incomplete")
         try:
-            output = SemanticOutput.model_validate_json(reply.text)
+            output = output_type.model_validate_json(reply.text)
             output.validate_references(request)
         except ValueError:
             raise AIError("invalid_structured_output") from None
-        return SemanticResult(output=output, model=quote.model, reservation_id=reservation,
+        result_type = SemanticResult if output_type is SemanticOutput else TypedSemanticResult
+        return result_type(output=output, model=quote.model, reservation_id=reservation,
                               estimated_cost_nanos=cost)

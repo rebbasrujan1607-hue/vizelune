@@ -133,3 +133,9 @@ animation tasks. Vector rendering is the default; a trusted, optional Manim
 worker consumes data only. Internal creative advice can select emphasis and
 framing within local constraints. It cannot change source or logical state.
 See the [cinematic guide](cinematic/README.md) for evaluation and limits.
+
+The [creative intelligence experiment](cinematic/creative_intelligence.md)
+adds a source-bound, typed scene direction path for the supported Boolean
+lesson. It regroups consecutive source concepts and compiles to the existing
+E12 storyboard and E07 task graph. Local validation controls topology, signal
+values, geometry and timing; the public API and default local path are unchanged.

@@ -37,10 +37,12 @@ class ProviderFailure(AIError):
         self.diagnostics = diagnostics or {}
 
 
-def _fingerprint(model, instructions, content, schema, max_output_tokens, image=None):
+def _fingerprint(model, instructions, content, schema, max_output_tokens, image=None, reasoning_effort=None):
     values = [model, instructions, content, schema, max_output_tokens]
     if image is not None:
         values.append(image.digest)
+    if reasoning_effort is not None:
+        values.append({"reasoning_effort": reasoning_effort})
     raw = json.dumps(values,
                      sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(raw.encode()).digest()
@@ -51,20 +53,20 @@ class _LivePermit:
     fingerprint: bytes = field(repr=False)
     used: bool = False
 
-    def consume(self, model, instructions, content, schema, max_output_tokens, image=None):
-        if self.used or self.fingerprint != _fingerprint(model, instructions, content, schema, max_output_tokens, image):
+    def consume(self, model, instructions, content, schema, max_output_tokens, image=None, reasoning_effort=None):
+        if self.used or self.fingerprint != _fingerprint(model, instructions, content, schema, max_output_tokens, image, reasoning_effort):
             raise ProviderFailure("live_not_authorized", rejected=True)
         self.used = True
 
 
-def _issue_permit(model, instructions, content, schema, max_output_tokens, image=None):
+def _issue_permit(model, instructions, content, schema, max_output_tokens, image=None, reasoning_effort=None):
     # Called only after the service has checked approval and reserved the budget.
-    return _LivePermit(_fingerprint(model, instructions, content, schema, max_output_tokens, image))
+    return _LivePermit(_fingerprint(model, instructions, content, schema, max_output_tokens, image, reasoning_effort))
 
 
 class Provider(Protocol):
     async def generate(self, *, model: ModelId, instructions: str, content: str,
-                       schema: dict, max_output_tokens: int, permit: _LivePermit, image=None) -> Reply: ...
+                       schema: dict, max_output_tokens: int, permit: _LivePermit, image=None, reasoning_effort=None) -> Reply: ...
 
 
 class OpenAIProvider:
@@ -72,10 +74,10 @@ class OpenAIProvider:
         # Dependency injection permits offline SDK boundary tests with no network client.
         self._client_factory = client_factory
 
-    async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None, image=None):
+    async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None, image=None, reasoning_effort=None):
         if not isinstance(permit, _LivePermit):
             raise ProviderFailure("live_not_authorized", rejected=True)
-        permit.consume(model, instructions, content, schema, max_output_tokens, image)
+        permit.consume(model, instructions, content, schema, max_output_tokens, image, reasoning_effort)
         input_data = content
         if image is not None:
             url = "data:image/png;base64," + base64.b64encode(image.png).decode("ascii")
@@ -85,18 +87,20 @@ class OpenAIProvider:
 
         try:
             factory = self._client_factory or openai.AsyncOpenAI
-            client = factory(base_url="https://api.openai.com/v1", max_retries=0, timeout=30.0)
+            timeout = 165.0 if max_output_tokens > 8192 else 120.0 if reasoning_effort in ("high", "xhigh", "max") else 30.0
+            client = factory(base_url="https://api.openai.com/v1", max_retries=0, timeout=timeout)
         except openai.OpenAIError as exc:
             raise ProviderFailure("credentials_unavailable", rejected=True,
                                   diagnostics=from_sdk_exception(exc)) from None
         try:
             # No SDK retries: an ambiguous retry could incur a second charge.
             async with client:
+                reasoning = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else {}
                 response = await client.responses.create(
                     model=model, instructions=instructions, input=input_data,
                     text={"format": {"type": "json_schema", "name": "semantic_output",
                                      "strict": True, "schema": schema}},
-                    max_output_tokens=max_output_tokens, store=False, service_tier="default",
+                    max_output_tokens=max_output_tokens, store=False, service_tier="default", **reasoning,
                 )
         except openai.APITimeoutError as exc:
             raise ProviderFailure("provider_timeout", diagnostics=from_sdk_exception(exc)) from None

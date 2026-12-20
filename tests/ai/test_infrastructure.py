@@ -76,6 +76,17 @@ def test_routes_prefer_local_and_require_justification():
     assert route(request(model="gpt-6.2-sol"), auth(allow_sol=True)).model == "gpt-6.2-sol"
 
 
+def test_reasoning_and_extended_ceiling_are_bound_to_the_approval():
+    base = request(task="scene_strategy", model="gpt-6-luna", max_output_tokens=24576)
+    high = SemanticRequest.model_validate({**base.model_dump(), "reasoning_effort":"high"})
+    assert prepare(base)[0].request_digest != prepare(high)[0].request_digest
+    permit = _issue_permit("gpt-6-luna","instructions","content",{},24576,reasoning_effort="high")
+    with pytest.raises(ProviderFailure,match="live_not_authorized"):
+        permit.consume("gpt-6-luna","instructions","content",{},24576,reasoning_effort="low")
+    with pytest.raises(ValidationError):
+        request(task="quality_review",max_output_tokens=24576)
+
+
 def test_selected_context_requires_all_objectives_and_never_truncates():
     with pytest.raises(ValidationError):
         request(required_objective_ids=["obj_one", "obj_two"])
