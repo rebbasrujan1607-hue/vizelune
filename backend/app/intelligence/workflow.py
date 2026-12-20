@@ -3,6 +3,7 @@ import asyncio
 from ..decision.planner import plan
 from ..orchestration.registry import registry
 from .knowledge import key, organize
+from .gate_lesson import gate_lesson, objective_checklist, role_for, verify_expression, verify_working
 from .models import Annotation, Finding, IntelligenceInput, IntelligencePlan, SemanticFixture
 from .parsing import ParseLimit, parse_input
 from .review import restore_source_parts, review
@@ -29,7 +30,29 @@ def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None, bl
         return IntelligencePlan(original=data, blocks=[], findings=[Finding(concept_id="con_input",
             category="coverage", detail=str(exc))], annotations=[], semantic_results=[], decision=None,
             review_passed=False, limitations=LIMITATIONS[:])
-    decision_input, findings, notes, math_operations = organize(data, primary, selected, block_chars < 3500)
+    try:
+        metadata, _ = objective_checklist(primary)
+        lesson = gate_lesson(primary)
+        if metadata and not lesson:
+            raise ValueError("Learning objectives cannot be mapped to supported teaching sections.")
+        if lesson:
+            verify_expression(data.explanation, lesson.gate)
+            verify_working(data.explanation, lesson.gate,
+                           require_all=any(role_for(o) in ("table", "behavior") for o in lesson.objectives.values()))
+            if selected.get(metadata.start):
+                raise ValueError("Supporting content linked to the objective checklist needs review.")
+    except ValueError as exc:
+        return IntelligencePlan(original=data, blocks=primary, findings=[Finding(concept_id="con_input",
+            category="coverage", detail=str(exc))], annotations=[], semantic_results=[], decision=None,
+            review_passed=False, limitations=LIMITATIONS[:])
+    teaching = [b for b in primary if not metadata or b.start != metadata.start]
+    decision_input, findings, notes, math_operations = organize(data, teaching, selected, block_chars < 3500, lesson)
+    primary_source = primary
+    primary = teaching
+    if metadata:
+        notes.append(Annotation(concept_id="con_input", responsibility="E21",
+            text="Learning objective checklist mapped to teaching sections; retained as source metadata.",
+            sources=[metadata.reference()], provenance="deterministic", verification="structural_only"))
     decision_input.language = data.language
     for problem in problems:
         findings.append(Finding(concept_id="con_input", category="missing_context", detail=problem))
@@ -67,7 +90,7 @@ def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None, bl
     notes.append(Annotation(concept_id="con_input", responsibility="E21",
         text="Structural review passed." if passed else "Structural review requires attention.",
         provenance="deterministic", verification="structural_only"))
-    all_blocks = primary + [b for group in selected.values() for b in group]
+    all_blocks = primary_source + [b for group in selected.values() for b in group]
     return IntelligencePlan(original=data, blocks=all_blocks, findings=findings, annotations=notes,
         semantic_results=semantic, decision=decision, prepared=decision_input, math_operations=math_operations,
         validation_requests=requests, validation_results=results, corrections=corrections, correction_results=corrected,

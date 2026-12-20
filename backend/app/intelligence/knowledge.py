@@ -10,6 +10,7 @@ from ..engines.technical import LANGUAGES
 from ..engines.technical import DigitalAdapter
 from .models import Annotation, Finding
 from .parsing import SUPPORTED_CODE, closed_fence, code_body, title
+from .gate_lesson import instructions_supported
 import hashlib
 
 
@@ -61,7 +62,7 @@ def polynomial(text):
         return None
 
 
-def organize(data, primary, selected, allow_continuations=False):
+def organize(data, primary, selected, allow_continuations=False, lesson=None):
     sources = [Source(source_id="src_primary", kind="primary", label="Primary explanation", job_id=data.job_id)]
     sources += [Source(source_id=s.source_id, kind="code" if s.kind == "code" else "document",
                        label=s.label, job_id=data.job_id) for s in data.supporting]
@@ -69,7 +70,7 @@ def organize(data, primary, selected, allow_continuations=False):
     if data.instructions.strip():
         sources.append(Source(source_id="src_instructions", kind="instructions", label="User instructions", job_id=data.job_id))
         refs = [SourceReference(source_id="src_instructions")]
-        instructions = Instructions(sources=refs, uninterpreted=refs)
+        instructions = Instructions(sources=refs, uninterpreted=[] if instructions_supported(data.instructions, lesson) else refs)
     concepts, structures, findings, notes, math_operations = [], [], [], [], {}
     names = {}
     labels = {key("con", b): title(b) for b in primary}
@@ -82,7 +83,8 @@ def organize(data, primary, selected, allow_continuations=False):
         provenance = {"origin": "user_provided", "sources": [ref.model_dump()]}
         explicit = [m.group(1).strip() for m in re.finditer(
             r"(?im)^\s*(?:[-*]\s*)?(?:learning\s+)?objective\s*:\s*([^\n]+)", block.text)]
-        objective_texts = explicit or ["Explain " + label]
+        objective_texts = ([lesson.objectives[block.start]] if lesson and block.start in lesson.objectives
+                           else explicit or ["Explain " + label])
         objectives = [oid if i == 0 else oid + "_" + str(i) for i in range(len(objective_texts))]
         concept = dict(contract_version="1.0.0", concept_id=cid, title=label,
                        description=block.text, importance="core", source_references=[ref],

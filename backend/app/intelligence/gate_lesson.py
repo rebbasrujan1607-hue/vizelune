@@ -1,0 +1,325 @@
+"""Deterministic presentation of explicitly structured Boolean gate lessons."""
+from dataclasses import dataclass
+import re
+from itertools import product
+
+GATES = ("and", "or", "nand", "nor", "xor", "xnor", "not")
+
+
+def normalized(text):
+    return " ".join(text.casefold().split()).replace("’", "'")
+
+
+def gate_value(gate, a, b=0):
+    if gate == "not":
+        return 1 - a
+    return int({"and": a and b, "or": a or b, "nand": not (a and b),
+                "nor": not (a or b), "xor": a != b, "xnor": a == b}[gate])
+
+
+def expected_rows(gate):
+    if gate == "not":
+        return [(a, gate_value(gate, a)) for a in (0, 1)]
+    return [(a, b, gate_value(gate, a, b)) for a, b in product((0, 1), repeat=2)]
+
+
+@dataclass(frozen=True)
+class MarkdownTable:
+    headers: tuple[str, ...]
+    rows: tuple[tuple[str, ...], ...]
+    first_line: int
+    end_line: int
+
+
+def markdown_tables(text):
+    """Recognize bounded pipe tables with a real Markdown separator."""
+    lines = text.splitlines()
+    def cells(line):
+        return tuple(c.strip() for c in line.strip().strip("|").split("|"))
+    found, i = [], 0
+    while i + 1 < len(lines):
+        header, separator = lines[i].strip(), lines[i+1].strip()
+        if not (header.startswith("|") and header.endswith("|") and separator.startswith("|")
+                and separator.endswith("|") and all(re.fullmatch(r":?-{3,}:?", c) for c in cells(separator))):
+            i += 1
+            continue
+        heads = cells(header)
+        if not 1 <= len(heads) <= 12 or len(cells(separator)) != len(heads):
+            raise ValueError("Unsupported Markdown table columns.")
+        start, i, rows = i, i+2, []
+        while i < len(lines) and lines[i].strip().startswith("|"):
+            line = lines[i].strip()
+            row = cells(line)
+            if not line.endswith("|") or len(row) != len(heads) or len(rows) >= 100:
+                raise ValueError("Malformed or oversized Markdown table.")
+            rows.append(row)
+            i += 1
+        if not rows:
+            raise ValueError("Markdown table has no data rows.")
+        found.append(MarkdownTable(heads, tuple(rows), start, i))
+    return found
+
+
+def objective_checklist(blocks):
+    candidates = [b for b in blocks if b.kind != "code"
+                  and re.search(r"(?im)^\s*#{1,6}\s+learning objectives\s*$", b.text)]
+    if not candidates:
+        return None, []
+    if len(candidates) != 1:
+        raise ValueError("Multiple learning objective checklists need review.")
+    block = candidates[0]
+    lines = [line.strip() for line in block.text.splitlines() if line.strip()]
+    if not lines or not re.fullmatch(r"#{1,6}\s+learning objectives", lines[0], re.I):
+        raise ValueError("Unsupported learning objective checklist.")
+    items = []
+    for line in lines[1:]:
+        m = re.fullmatch(r"(?:([0-9]+)[.)]|[-*])\s+(.+)", line)
+        if not m or (m[1] and int(m[1]) != len(items) + 1):
+            raise ValueError("Learning objectives must be a complete ordered list.")
+        items.append(m[2])
+    if not 1 <= len(items) <= 20:
+        raise ValueError("Unsupported learning objective count.")
+    return block, items
+
+
+@dataclass(frozen=True)
+class GateLesson:
+    gate: str
+    objectives: dict[int, str]
+    table_start: int
+    metadata_start: int
+    rows: tuple[tuple[int, ...], ...]
+
+
+def role_for(text):
+    s = normalized(text).rstrip(".!")
+    patterns = {
+        "definition": r"(?:define|describe the definition of) (?:the )?(?:(?:and|or|nand|nor|xor|xnor|not) )?gate",
+        "expression": r"(?:explain|describe) (?:its|the) boolean (?:expression|equation|formula)",
+        "table": r"(?:explain|describe) (?:every|each) row of (?:the|its) truth table",
+        "behavior": r"(?:demonstrate|explain|describe) how (?:input changes|changing inputs|inputs) affect(?:s)? (?:the|its) output",
+        "application": r"(?:explain|describe) (?:one|a|an) (?:practical )?(?:application|example|use case)",
+    }
+    for role, pattern in patterns.items():
+        if re.fullmatch(pattern, s):
+            return role
+    return None
+
+
+def gate_lesson(blocks):
+    """Return a fully mapped lesson, or None for layouts outside this subset."""
+    metadata, items = objective_checklist(blocks)
+    if metadata is None:
+        return None
+    names = {m.group(1).lower() for b in blocks if b != metadata and b.kind != "code" for m in re.finditer(
+        r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s*(?:\(Exclusive OR\)\s*)?gate\b", b.text)}
+    if len(names) != 1:
+        return None
+    gate = names.pop()
+    tables = [(b, t) for b in blocks if b != metadata and b.kind != "code" for t in markdown_tables(b.text)
+              if tuple(x.upper() for x in t.headers) in (("A", "B", "Y"), ("A", "Y"))]
+    if len(tables) != 1:
+        return None
+    table_block, table = tables[0]
+    headers = tuple(x.upper() for x in table.headers)
+    if headers != (("A", "Y") if gate == "not" else ("A", "B", "Y")):
+        raise ValueError("Gate table inputs do not match the gate.")
+    try:
+        rows = tuple(tuple(int(x) for x in row) for row in table.rows)
+    except ValueError:
+        raise ValueError("Gate table must contain binary values.") from None
+    if any(x not in (0, 1) for row in rows for x in row) or sorted(rows) != expected_rows(gate):
+        raise ValueError("The gate truth table conflicts with its Boolean behavior.")
+    def unique(pattern):
+        matches = [b for b in blocks if b != metadata and b.kind != "code" and re.search(pattern, b.text, re.I | re.M)]
+        return matches[0] if len(matches) == 1 else None
+    sections = {
+        "definition": unique(r"\b(?:AND|OR|NAND|NOR|XOR|XNOR|NOT)\s*(?:\(Exclusive OR\)\s*)?gate\s+(?:is|outputs|produces|returns|has|takes)\b"),
+        "expression": unique(r"^\s*Y\s*="),
+        "table": table_block,
+        "behavior": unique(r"^\s*#{1,6}\s+(?:Working Explanation|Input Changes|Gate Behavior)\b"),
+        "application": unique(r"^\s*#{1,6}\s+(?:Example|Application|Practical Application)\b"),
+    }
+    mapping = {}
+    for item in items:
+        role = role_for(item)
+        named = re.search(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", item)
+        if named and named[1].lower() != gate:
+            raise ValueError("A learning objective names a different gate.")
+        target = sections.get(role)
+        if not target or target.start in mapping:
+            return None
+        mapping[target.start] = item
+    if len(mapping) != len(items):
+        return None
+    # Source order must agree with the explicitly requested teaching order.
+    if list(mapping) != sorted(mapping):
+        return None
+    return GateLesson(gate, mapping, table_block.start, metadata.start, tuple(sorted(rows)))
+
+
+def verify_expression(text, gate):
+    """Evaluate a bounded sum of products with A/B and postfix complement."""
+    matches = re.findall(r"(?im)^\s*Y\s*=\s*([^\r\n]+)", text)
+    if not matches:
+        return
+    for expression in matches:
+        parts = expression.upper().split("=")
+        if len(parts) > 2:
+            raise ValueError("Unsupported Boolean expression.")
+        if len(parts) == 2 and re.sub(r"\s+", "", parts[0]) != (
+            "NOTA" if gate == "not" else "A" + gate.upper() + "B"
+        ):
+            raise ValueError("Boolean expression names a different gate.")
+        rhs = parts[-1].strip()
+        compact_rhs = re.sub(r"\s+", "", rhs)
+        if compact_rhs == ("NOTA" if gate == "not" else "A" + gate.upper() + "B"):
+            continue
+        rhs = re.sub(r"[\s·*]", "", rhs)
+        terms = rhs.split("+")
+        if not 1 <= len(terms) <= 4:
+            raise ValueError("Unsupported Boolean expression.")
+        parsed = []
+        for term in terms:
+            literals = re.findall(r"[AB]'?", term)
+            if not literals or "".join(literals) != term or len(literals) > 2:
+                raise ValueError("Unsupported Boolean expression.")
+            parsed.append(literals)
+        for row in expected_rows(gate):
+            values = {"A": row[0], "B": row[1] if gate != "not" else 0}
+            actual = int(any(all((1-values[x[0]]) if x.endswith("'") else values[x] for x in term)
+                             for term in parsed))
+            if actual != row[-1]:
+                raise ValueError("Boolean expression conflicts with the gate.")
+
+
+def verify_working(text, gate, require_all=False):
+    pattern = r"(?im)^\s*when\s+A\b[^\r\n]*"
+    rows = []
+    for line in re.findall(pattern, text):
+        m = re.fullmatch(r"(?i)\s*when\s+A\s*=\s*([01])(?:\s+and\s+B\s*=\s*([01]))?,\s*(?:the\s+)?output\s+is\s+([01])[.!]?\s*", line)
+        if not m:
+            raise ValueError("Unsupported gate working example.")
+        a, b, y = m.groups()
+        if (gate == "not") != (b is None) or gate_value(gate, int(a), int(b or 0)) != int(y):
+            raise ValueError("Working example conflicts with the gate.")
+        rows.append((int(a), int(y)) if b is None else (int(a), int(b), int(y)))
+    if require_all and sorted(rows) != expected_rows(gate):
+        raise ValueError("The working explanation must cover every gate input combination.")
+
+
+def instructions_supported(text, lesson):
+    if not text.strip():
+        return True
+    if not lesson:
+        return False
+    count = len(lesson.objectives)
+    number = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(count, str(count))
+    allowed = {
+        "create a complete educational explanation video.",
+        f"explain all {number} learning objectives in order.",
+        "use a truth table and an appropriate visual demonstration of the gate's behavior.",
+        "make the narration clear and avoid unnecessary animation.",
+        "use a truth table.",
+    }
+    clauses = re.findall(r"[^.!?]+[.!?]", normalized(text))
+    return bool(clauses) and "".join(clauses).replace(" ", "") == normalized(text).replace(" ", "") and all(
+        clause.strip() in allowed for clause in clauses)
+
+
+def present_table(table):
+    return " ".join(f"{', '.join(f'{h}: {v}' for h, v in zip(table.headers, row))}." for row in table.rows)
+
+
+def clean_heading(text):
+    return re.sub(r"(?m)^\s{0,3}#{1,6}\s+", "", text).strip()
+
+
+def teaching_body(text):
+    generic = {"concept", "boolean expression", "truth table", "working explanation",
+               "input changes", "gate behavior", "example", "application", "practical application"}
+    lines = []
+    for line in text.splitlines():
+        heading = re.fullmatch(r"\s*#{1,6}\s+(.+?)\s*", line)
+        if heading and heading[1].casefold() in generic:
+            continue
+        if line.strip():
+            lines.append(clean_heading(line))
+    return " ".join(lines)
+
+
+def spoken_expression(text, gate):
+    expression = re.search(r"(?im)^\s*Y\s*=\s*([^\r\n]+)", text)
+    if not expression:
+        return text
+    parts = expression[1].split("=")
+    rhs = re.sub(r"[\s·*]", "", parts[-1]).upper()
+    if rhs == ("NOTA" if gate == "not" else "A" + gate.upper() + "B"):
+        return "Y is the inverse of A." if gate == "not" else f"Y equals A {gate} B."
+    words = []
+    for term in rhs.split("+"):
+        literals = re.findall(r"[AB]'?", term)
+        if not literals or "".join(literals) != term:
+            return f"The expression describes the {gate.upper()} output."
+        words.append(" and ".join(("not " + x[0] if x.endswith("'") else x) for x in literals))
+    prefix = f"Y equals A {gate} B. " if len(parts) > 1 and gate != "not" else ""
+    return prefix + "The sum of products is " + " or ".join(words) + "."
+
+
+def presentation(block, lesson=None):
+    """Return display text, narration and an optional validated visual instruction."""
+    if block.kind == "code":
+        return block.text, block.text, None
+    text = clean_heading(block.text)
+    tables = markdown_tables(block.text)
+    if len(tables) > 1:
+        raise ValueError("Only one table per scene is supported.")
+    if tables:
+        table = tables[0]
+        if lesson and block.start == lesson.table_start:
+            script = f"The {lesson.gate.upper()} truth table shows the output for each input combination."
+            lines = block.text.splitlines()
+            before = teaching_body("\n".join(lines[:table.first_line]))
+            after = teaching_body("\n".join(lines[table.end_line:]))
+            return " ".join(x for x in (before, "Truth table", after) if x), " ".join(
+                x for x in (before, script, after) if x), {"mode": "cycle", "gate": lesson.gate}
+        lines = block.text.splitlines()
+        before = clean_heading("\n".join(lines[:table.first_line]))
+        after = clean_heading("\n".join(lines[table.end_line:]))
+        script = " ".join(x for x in (before, present_table(table), after) if x)
+        return " ".join(x for x in (before, "Data table", after) if x), script, {
+            "mode": "table", "headers": list(table.headers), "rows": [list(r) for r in table.rows]}
+    if lesson:
+        if re.search(r"(?im)^\s*Y\s*=", text):
+            return text, spoken_expression(text, lesson.gate), None
+        matches = list(re.finditer(r"(?i)when\s+A\s*=\s*([01])(?:\s+and\s+B\s*=\s*([01]))?,\s*(?:the\s+)?output\s+is\s+([01])[.!]?", text))
+        if matches:
+            names = ("zero", "one")
+            script, indices = teaching_body(block.text), []
+            for m in matches:
+                a, b, y = m.groups()
+                row = (int(a), int(b), int(y)) if b is not None else (int(a), int(y))
+                indices.append(lesson.rows.index(row))
+                sentence = f"When A is {names[int(a)]}"
+                if b is not None:
+                    sentence += f" and B is {names[int(b)]}"
+                sentence += f", Y is {names[int(y)]}."
+                script = script.replace(m[0], sentence)
+            spec = ({"mode": "row", "gate": lesson.gate, "row": indices[0]} if len(indices) == 1 else
+                    {"mode": "sequence", "gate": lesson.gate, "order": indices})
+            return text, script, spec
+        if lesson.gate in ("xor", "xnor") and re.search(r"(?i)\b(?:inequality|equality) detector\b", text):
+            different = "inequality detector" in text.casefold()
+            if (different and lesson.gate != "xor") or (not different and lesson.gate != "xnor"):
+                raise ValueError("The detector example conflicts with the gate.")
+            example = "For A zero and B one, the bits differ."
+            example += " Y is one." if different else " Y is zero."
+            return text + "\nA = 0, B = 1, Y = " + str(int(different)), teaching_body(block.text) + " " + example, {
+                "mode": "row", "gate": lesson.gate, "row": 1}
+        if role_for(lesson.objectives.get(block.start, "")) == "application":
+            index, row = next((i, r) for i, r in enumerate(lesson.rows) if r[-1] == 1)
+            inputs = " and ".join(f"{name} is {('zero', 'one')[bit]}" for name, bit in zip(("A", "B"), row[:-1]))
+            return text, teaching_body(block.text) + f" For example, {inputs}, so Y is one.", {
+                "mode": "row", "gate": lesson.gate, "row": index}
+        return text, teaching_body(block.text), None
+    return text, text, None

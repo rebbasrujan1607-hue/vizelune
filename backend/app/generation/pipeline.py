@@ -8,6 +8,7 @@ from ..contracts.engines import BINDINGS, EngineRequest
 from ..intelligence import plan_intelligence
 from ..intelligence.execution import prepare_invocations, request_id
 from ..intelligence.knowledge import key
+from ..intelligence.gate_lesson import gate_lesson, presentation
 from ..intelligence.models import IntelligenceInput
 from ..decision.prepared import GraphInput
 from ..orchestration.compiler import compile_plan
@@ -76,6 +77,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
     inv = prepare_invocations(plan)
     extras, rendered, validations = [], [], []
     blocks = {key("con", b): b for b in plan.blocks if b.source_id == "src_primary"}
+    lesson = gate_lesson(list(blocks.values()))
     for scene in scenes:
         caps = {c.capability for c in scene.contributions}
         if caps - {"screen_content", "code_analysis", "math_calculation", "mind_map_specification",
@@ -85,8 +87,21 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         for st in plan.prepared.structures:
             if st.concept_id in scene.concept_ids:
                 source.extend(p.text for p in st.parts if any(r.source_id != "src_primary" for r in p.sources))
-        visual = "\n".join(source)
-        script = narration_text(visual)
+        visuals, scripts, visual_specs = [], [], []
+        for cid in scene.concept_ids:
+            block = blocks[cid]
+            display, spoken, spec = presentation(block, lesson)
+            visuals.append(display if spec or lesson else block.text)
+            scripts.append(spoken if spec or lesson else narration_text(block.text))
+            if spec:
+                visual_specs.append(spec)
+        # Supporting text remains source linked and is never interpreted as markup.
+        supporting_text = source[len(scene.concept_ids):]
+        visual = "\n".join([*visuals, *supporting_text])
+        script = "\n".join([*scripts, *(narration_text(s) for s in supporting_text)])
+        if len(visual_specs) > 1:
+            raise GenerationError("A scene contains multiple structured visuals.", report=plan_summary(plan))
+        visual_spec = visual_specs[0] if visual_specs else None
         if not script or len(script) > 600 or len(visual) > 1200:
             raise GenerationError("A scene exceeds the local narration or display limit.", report=plan_summary(plan))
         code = any(blocks[c].kind == "code" for c in scene.concept_ids)
@@ -96,7 +111,12 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         gate_names = {m.group(1).lower() for m in gates if m}
         if len(gate_names) > 1:
             raise GenerationError("A scene contains multiple gate types; separate them into sections.", report=plan_summary(plan))
-        gate = next(iter(gate_names), None)
+        if visual_spec:
+            gate = visual_spec.get("gate")
+        elif lesson:
+            gate = None
+        else:
+            gate = next(iter(gate_names), None)
         if gate:
             from .quality import explicit_gate_claim
             if explicit_gate_claim(visual, gate) is False:
@@ -150,12 +170,13 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         layout_deps = dep(*(t for t in (math_task, gate_task) if t))
         def layout(field):
             return {"$layout": {"mode": "text", "scene_id": scene.scene_id,
-                "plan_id": plan.decision.bundle.scene_plan.plan_id, "text": script,
+                "plan_id": plan.decision.bundle.scene_plan.plan_id, "text": visual,
                 "duration_us": ref(voice, "duration_us"), "audio": asset(voice), "cues": ref(subs, "cues"),
                 "field": field, "kind": "code" if code else "formula" if math else "text",
-                "gate": gate, "gate_table": ref(gate_task, "truth_table") if gate_task else None,
+                "gate": None if visual_spec else gate,
+                "gate_table": ref(gate_task, "truth_table") if gate_task and not visual_spec else None,
                 "result": ref(math_task, "exact") if math_task else None,
-                "image": bool(image_task or diagram_task)}}
+                "image": bool(image_task or diagram_task or visual_spec)}}
         compose = add("composition_specification", {"timeline_id": tid},
             {"timeline": layout("timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
              "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
@@ -169,6 +190,8 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
              "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
              "renderer": "ffmpeg", "diagram_key": asset(diagram_task) if diagram_task else None,
              "diagram_data": {"$ref": diagram_task, "path": []} if diagram_task else None,
+             "structured_visual": ({**visual_spec, "rows": ref(gate_task, "truth_table")}
+                                   if gate_task and visual_spec else visual_spec),
              "image_key": asset(image_task) if image_task else None},
             [*dep(sync, voice, subs), *layout_deps, *(dep(image_task) if image_task else []),
              *(dep(diagram_task) if diagram_task else [])])

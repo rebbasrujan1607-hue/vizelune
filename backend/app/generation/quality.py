@@ -4,6 +4,7 @@ import re
 import ast
 
 from ..intelligence.knowledge import key
+from ..intelligence.gate_lesson import gate_lesson, presentation, role_for
 from .pipeline import GenerationError, narration_text
 
 
@@ -63,6 +64,8 @@ def audit(plan, execution, results, renders):
     structures = {s.concept_id: s for s in plan.prepared.structures}
     concepts = {c.concept_id: c for c in plan.decision.bundle.concepts}
     scenes = plan.decision.bundle.scene_plan.scenes
+    primary = [b for b in plan.blocks if b.source_id == "src_primary"]
+    lesson = gate_lesson(primary)
     objective_rows, checks, audiovisual = {}, [], []
     originals = {"src_primary": plan.original.explanation, **{s.source_id: s.text for s in plan.original.supporting}}
     for scene, render_id in zip(scenes, renders, strict=True):
@@ -127,7 +130,20 @@ def audit(plan, execution, results, renders):
             for objective in concepts[cid].learning_objectives:
                 rows = objective_rows.setdefault(objective.objective_id, [])
                 for ref, text in source:
-                    expected = compact(narration_text(text))
+                    display = spoken = narration_text(text)
+                    spec = None
+                    if ref.source_id == "src_primary" and (lesson or "|" in text):
+                        rendered, narrated, spec = presentation(blocks[cid], lesson)
+                        if lesson or spec:
+                            display, spoken = rendered, narrated
+                    if spec:
+                        actual = manifest.get("structured_visual") or {}
+                        if any(actual.get(k) != v for k, v in spec.items()):
+                            raise GenerationError("The structured visual differs from the source presentation.")
+                        if "gate" in spec and sorted(map(tuple, actual.get("rows", []))) != list(lesson.rows):
+                            raise GenerationError("The displayed gate rows differ from the source.")
+                    expected = compact(display)
+                    expected_spoken = compact(spoken)
                     locator = ref.model_dump(mode="json").get("locator") or {}
                     original = originals.get(ref.source_id, "")
                     present = (locator.get("kind") == "text_range"
@@ -135,8 +151,8 @@ def audit(plan, execution, results, renders):
                     row = {"scene_id": scene.scene_id, "source": ref.model_dump(mode="json"),
                            "source_present": bool(expected and present), "extracted": True, "planned": True,
                            "render_manifest": bool(expected and expected in layers),
-                           "narration_script": bool(expected and expected in script),
-                           "caption_text": bool(expected and expected in captions),
+                           "narration_script": bool(expected_spoken and expected_spoken in script),
+                           "caption_text": bool(expected_spoken and expected_spoken in captions),
                            "semantic_correctness": "unverified", "spoken_audio": "not_transcribed"}
                     if not all(row[k] for k in ("source_present", "render_manifest", "narration_script", "caption_text")):
                         raise GenerationError("A source passage is missing from a rendered scene or narration script.")
@@ -144,5 +160,22 @@ def audit(plan, execution, results, renders):
     expected_ids = {o.objective_id for c in concepts.values() for o in c.learning_objectives}
     if set(objective_rows) != expected_ids:
         raise GenerationError("A learning objective is missing from the executed scenes.")
-    return {"objectives": objective_rows, "domain_checks": checks, "audiovisual": audiovisual,
+    metadata = []
+    if lesson:
+        checklist = next(b for b in primary if b.start == lesson.metadata_start)
+        for start, description in lesson.objectives.items():
+            block = next(b for b in primary if b.start == start)
+            cid = key("con", block)
+            objective = next(o for o in concepts[cid].learning_objectives if o.description == description)
+            pos = checklist.text.index(description)
+            related = {cid}
+            if role_for(description) in ("table", "behavior"):
+                # The table and each worked input pair jointly teach these objectives.
+                related.update(key("con", b) for b in primary if b.kind != "code"
+                               and re.search(r"(?im)^\s*when\s+A\s*=", b.text))
+                related.add(key("con", next(b for b in primary if b.start == lesson.table_start)))
+            metadata.append({"objective_id": objective.objective_id, "description": description,
+                "source_start": checklist.start + pos, "source_end": checklist.start + pos + len(description),
+                "scene_ids": [s.scene_id for s in scenes if related.intersection(s.concept_ids)]})
+    return {"objectives": objective_rows, "objective_metadata": metadata, "domain_checks": checks, "audiovisual": audiovisual,
             "scope": "Manifest and script evidence; rendered pixels and spoken meaning are not independently verified."}

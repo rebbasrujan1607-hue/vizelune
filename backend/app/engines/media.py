@@ -1,5 +1,6 @@
 """E12, E17–E20 and E23: local, manually specified multimedia experiments."""
 import json
+import re
 import math
 import subprocess
 import wave
@@ -82,6 +83,9 @@ def subtitle_cues(text, duration_us, max_chars=42):
         raise ExperimentError("Word exceeds subtitle line limit")
     lines, current = [], ""
     for word in words:
+        if max_chars >= 60 and current and len(current) >= 25 and re.search(r"[.!?;:]$", current):
+            lines.append(current)
+            current = ""
         if current and len(current)+1+len(word) > max_chars:
             lines.append(current)
             current = ""
@@ -336,12 +340,17 @@ def synchronization(request, context, timeline: TimelineSpec, audio_key=None,
 
 
 def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, audio_key=None, fps=24,
-           diagram_key=None, renderer="remotion", image_key=None, diagram_data=None):
+           diagram_key=None, renderer="remotion", image_key=None, diagram_data=None, structured_visual=None):
     def operation(req, ctx, publish):
         if timeline.timeline_id != req.payload.timeline_id or timeline.state == "planned":
             raise ExperimentError("Rendering requires the referenced resolved timeline")
         validate_scene_intervals(timeline, layers, cues, duration_us, audio_key)
         manifest = scene_manifest(layers, cues, duration_us, fps)
+        if structured_visual:
+            from .teaching_visuals import validate_visual
+            if renderer != "ffmpeg" or image_key or diagram_key:
+                raise ExperimentError("Structured visuals require the local text renderer and a free panel")
+            manifest["structured_visual"] = validate_visual(structured_visual)
         if renderer == "ffmpeg":
             from .text_render import render_text
             if diagram_key and (diagram_key not in ctx.published or ctx.source(diagram_key).suffix != ".svg"):

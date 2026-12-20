@@ -24,6 +24,14 @@ env -u OPENAI_API_KEY VIZELUNE_ENABLE_LIVE_AI=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OF
 
 The quality suite expects explicit failures for contradictions, unsupported simulation, an incorrect gate claim and a missing prerequisite. Outputs, SQLite databases, contact sheets and metrics stay in ignored local storage. Use `/usr/bin/time -l` on macOS to record process-level CPU and memory observations; worker RSS excludes child processes.
 
+## Structured gate lessons
+
+For an explicit learning-objective checklist, the local planner maps supported gate objectives to their source sections. The checklist remains source metadata and is not narrated. The report records each item's source range and scene IDs. Unsupported or ambiguous mappings fail review.
+
+Markdown pipe tables with a separator are parsed as data. The local visual renderer supports up to four readable columns and pages longer tables. For supported ideal Boolean gates, the E10 truth table drives a labeled gate diagram, signal states and the highlighted row. The planner checks the source table, supported Boolean expressions and all stated working rows. It requires complete working rows for the supported gate lesson format.
+
+Captions use phrase boundaries and a bounded two-line safe area. Timing remains model-predicted or proportional; it is not acoustic word alignment. The gate diagram represents ideal logic, without physical propagation delays.
+
 ## Operations
 
 The local worker remains single process. On restart it marks interrupted jobs failed and removes their identified temporary run and delivery directories. It does not resume work. Unidentified older temporary directories and uncommitted final videos require manual inspection. Do not run multiple backend instances against the same storage. The existing bounded subprocess and disk monitoring controls do not provide a security sandbox or a hard filesystem quota.

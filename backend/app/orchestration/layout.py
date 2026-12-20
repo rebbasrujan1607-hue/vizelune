@@ -35,8 +35,20 @@ def text_scene_layout(scene_id, plan_id, text, duration_us, audio, cues=(), fiel
         half = duration_us // 2
         layers = [{**layer, "start_us": half + layer["start_us"] // 2,
                    "end_us": half + layer["end_us"] // 2} for layer in layers]
-        layers += [{"kind": "text", "text": label, "x": 160 if image else 320, "y": 30 + i*45,
-                    "start_us": 0, "end_us": half} for i, label in enumerate(labels)]
+        if gate == "xor":
+            # Step through the ideal rows; the marker identifies the current
+            # input pair without inventing physical propagation timing.
+            for row_index in range(len(gate_table)):
+                start = round(row_index * half / len(gate_table))
+                end = round((row_index + 1) * half / len(gate_table))
+                shown = labels[:2] + [("> " if i == row_index else "  ") + row
+                                      for i, row in enumerate(labels[2:])]
+                layers += [{"kind": "text", "text": label, "x": 160 if image else 320,
+                            "y": 30 + i*45, "start_us": start, "end_us": end}
+                           for i, label in enumerate(shown)]
+        else:
+            layers += [{"kind": "text", "text": label, "x": 160 if image else 320, "y": 30 + i*45,
+                        "start_us": 0, "end_us": half} for i, label in enumerate(labels)]
     if result is not None:
         if not isinstance(result, str) or not 1 <= len(result) <= 48:
             raise ValueError("Calculated result exceeds display bounds")

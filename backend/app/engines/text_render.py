@@ -108,9 +108,18 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
             panel = source.convert("RGB")
             panel.thumbnail((280, 240))
     fps, frames = manifest["fps"], manifest["frames"]
+    structured = manifest.get("structured_visual")
+    if structured and panel:
+        raise ExperimentError("Only one visual panel is supported")
+    if structured:
+        from .teaching_visuals import visual_steps
+        steps = visual_steps(structured)
+    else:
+        steps = 1
     reveal = bool(diagram_data and "points" in diagram_data and frames >= 3)
     boundaries = sorted({0, frames, *(l[k] for l in manifest["layers"] for k in ("start", "end")),
                          *(c[k] for c in manifest["cues"] for k in ("start", "end")),
+                         *(math.ceil(i*frames/steps) for i in range(1, steps)),
                          *([frames//3, 2*frames//3] if reveal else [])})
     if len(boundaries) > 240 or boundaries[0] != 0 or boundaries[-1] != frames:
         raise ExperimentError("Text scene exceeds frame bounds")
@@ -124,12 +133,16 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
             if panel:
                 shown = diagram_panel(diagram_data, (start+1)/frames) if reveal else panel
                 image.paste(shown, (480 - shown.width//2, 150 - shown.height//2))
+            if structured:
+                from .teaching_visuals import panel as teaching_panel
+                step = min(steps-1, start*steps//frames)
+                image.paste(teaching_panel(structured, step), (325, 15))
             for layer in manifest["layers"]:
                 if layer["start"] <= start < layer["end"]:
                     value = layer.get("text", "")
                     size = 20
                     face = font(size, layer["kind"] == "code")
-                    width = 280 if panel else 590
+                    width = 280 if panel or structured else 590
                     while draw.textlength(value, font=face) > width and size > 12:
                         size -= 1
                         face = font(size, layer["kind"] == "code")
@@ -144,9 +157,17 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
                         draw.text((layer["x"], layer["y"]), value, font=face, anchor="mm", fill="#282039")
             for cue in manifest["cues"]:
                 if cue["start"] <= start < cue["end"]:
-                    caption = "\n".join(textwrap.wrap(cue["text"], width=42))
-                    draw.rectangle((12, 292, 628, 354), fill="#eee7ff")
-                    draw.multiline_text((320, 323), caption, font=font(16), anchor="mm", align="center", fill="#282039")
+                    from .teaching_visuals import caption_lines
+                    size = 21
+                    caption = caption_lines(cue["text"], font(size))
+                    while len(caption) > 2 and size > 18:
+                        size -= 1
+                        caption = caption_lines(cue["text"], font(size))
+                    if len(caption) > 2:
+                        raise ExperimentError("Caption exceeds readable safe area")
+                    draw.rounded_rectangle((18, 291, 622, 356), radius=10, fill="#eee7ff")
+                    draw.multiline_text((320, 323), "\n".join(caption), font=font(size), anchor="mm",
+                                        align="center", spacing=3, fill="#282039")
             name = f"frame_{i:03d}.png"
             image.save(root / name)
             entries.extend([f"file '{name}'", f"duration {(end-start)/fps:.9f}"])
