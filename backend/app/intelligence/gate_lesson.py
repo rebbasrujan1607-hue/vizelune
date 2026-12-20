@@ -261,9 +261,9 @@ def spoken_expression(text, gate):
         literals = re.findall(r"[AB]'?", term)
         if not literals or "".join(literals) != term:
             return f"The expression describes the {gate.upper()} output."
-        words.append(" and ".join(("not " + x[0] if x.endswith("'") else x) for x in literals))
+        words.append(" and ".join(f"{x[0]} is {'zero' if x.endswith(chr(39)) else 'one'}" for x in literals))
     prefix = f"Y equals A {gate} B. " if len(parts) > 1 and gate != "not" else ""
-    return prefix + "The sum of products is " + " or ".join(words) + "."
+    return prefix + "Y is one when " + ", or when ".join(words) + "."
 
 
 def presentation(block, lesson=None):
@@ -291,7 +291,9 @@ def presentation(block, lesson=None):
             "mode": "table", "headers": list(table.headers), "rows": [list(r) for r in table.rows]}
     if lesson:
         if re.search(r"(?im)^\s*Y\s*=", text):
-            return text, spoken_expression(text, lesson.gate), None
+            spoken = re.sub(r"(?im)^[ \t]*Y[ \t]*=[^\r\n]+",
+                            lambda m: spoken_expression(m[0], lesson.gate), block.text)
+            return text, teaching_body(spoken), {"mode": "cycle", "gate": lesson.gate}
         matches = list(re.finditer(r"(?i)when\s+A\s*=\s*([01])(?:\s+and\s+B\s*=\s*([01]))?,\s*(?:the\s+)?output\s+is\s+([01])[.!]?", text))
         if matches:
             names = ("zero", "one")
@@ -312,14 +314,18 @@ def presentation(block, lesson=None):
             different = "inequality detector" in text.casefold()
             if (different and lesson.gate != "xor") or (not different and lesson.gate != "xnor"):
                 raise ValueError("The detector example conflicts with the gate.")
-            example = "For A zero and B one, the bits differ."
-            example += " Y is one." if different else " Y is zero."
-            return text + "\nA = 0, B = 1, Y = " + str(int(different)), teaching_body(block.text) + " " + example, {
-                "mode": "row", "gate": lesson.gate, "row": 1}
+            equal_output = 0 if different else 1
+            different_output = 1 - equal_output
+            example = (f"Compare zero with zero. The bits are equal, so Y is {('zero', 'one')[equal_output]}. "
+                       f"Compare zero with one. The bits differ, so Y is {('zero', 'one')[different_output]}.")
+            return (text + "\nCompare 0 with 0; then 0 with 1.",
+                    teaching_body(block.text) + " " + example, {"mode": "compare", "gate": lesson.gate})
         if role_for(lesson.objectives.get(block.start, "")) == "application":
             index, row = next((i, r) for i, r in enumerate(lesson.rows) if r[-1] == 1)
             inputs = " and ".join(f"{name} is {('zero', 'one')[bit]}" for name, bit in zip(("A", "B"), row[:-1]))
             return text, teaching_body(block.text) + f" For example, {inputs}, so Y is one.", {
                 "mode": "row", "gate": lesson.gate, "row": index}
+        if role_for(lesson.objectives.get(block.start, "")) == "definition":
+            return text, teaching_body(block.text), {"mode": "cycle", "gate": lesson.gate}
         return text, teaching_body(block.text), None
     return text, text, None

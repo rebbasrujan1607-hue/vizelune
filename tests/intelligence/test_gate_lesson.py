@@ -2,7 +2,7 @@ from uuid import uuid4
 
 import pytest
 
-from backend.app.engines.teaching_visuals import panel, validate_visual
+from backend.app.engines.teaching_visuals import panel, validate_visual, visual_boundaries
 from backend.app.intelligence import plan_intelligence
 from backend.app.intelligence.gate_lesson import (expected_rows, gate_lesson, instructions_supported,
     markdown_tables, presentation, verify_expression, verify_working)
@@ -168,3 +168,47 @@ def test_objective_cannot_name_a_different_gate():
     plan = plan_intelligence(IntelligenceInput(job_id=uuid4(), explanation=text), block_chars=240)
     assert not plan.review_passed
     assert any("different gate" in f.detail for f in plan.findings)
+
+
+def test_detector_comparison_and_expression_are_explained_visually():
+    source = blocks(LESSON, "src_primary", 240)
+    lesson = gate_lesson(source)
+    expression = next(b for b in source if "Y = A XOR" in b.text)
+    _, spoken, spec = presentation(expression, lesson)
+    assert spec == {"mode": "cycle", "gate": "xor"}
+    assert "A is zero and B is one" in spoken
+    assert "A is one and B is zero" in spoken
+    example = next(b for b in source if "inequality detector" in b.text)
+    _, spoken, spec = presentation(example, lesson)
+    assert spec == {"mode": "compare", "gate": "xor"}
+    assert "bits are equal, so Y is zero" in spoken
+    assert "bits differ, so Y is one" in spoken
+    visual = validate_visual({**spec, "rows": [list(r) for r in lesson.rows]})
+    assert panel(visual, 0).tobytes() != panel(visual, 1).tobytes()
+    with pytest.raises(Exception):
+        validate_visual({"mode": "compare", "gate": "and",
+                         "rows": [list(r) for r in expected_rows("and")]})
+    reversed_rows = [list(r) for r in reversed(lesson.rows)]
+    assert validate_visual({**spec, "rows": reversed_rows})["rows"] == [list(r) for r in lesson.rows]
+    cues = [{"start": 0, "text": "Compare zero with zero."},
+            {"start": 75, "text": "Compare zero with one."}]
+    assert visual_boundaries(visual, 100, cues) == [0, 75, 100]
+    assert visual_boundaries(visual, 100, []) == [0, 50, 100]
+
+
+def test_expression_narration_retains_adjacent_source_explanation():
+    source = blocks(LESSON.replace("A'B + AB'", "A'B + AB'\nThe two terms are combined with OR."),
+                    "src_primary", 240)
+    lesson = gate_lesson(source)
+    expression = next(b for b in source if "Y = A XOR" in b.text)
+    _, spoken, _ = presentation(expression, lesson)
+    assert "The two terms are combined with OR." in spoken
+
+
+def test_captions_break_at_meaningful_phrases_without_losing_words():
+    spoken = "Y equals A xor B. Y is one when A is zero and B is one, or when A is one and B is zero."
+    cues = subtitle_cues(spoken, 8_000_000, 68)
+    assert " ".join(c["text"] for c in cues) == spoken
+    assert all(len(c["text"]) <= 68 for c in cues)
+    assert any(c["text"].endswith("one,") for c in cues)
+    assert all(a["end_us"] == b["start_us"] for a, b in zip(cues, cues[1:]))

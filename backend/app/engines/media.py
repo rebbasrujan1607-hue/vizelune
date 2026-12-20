@@ -82,16 +82,37 @@ def subtitle_cues(text, duration_us, max_chars=42):
     if any(len(word) > max_chars for word in words):
         raise ExperimentError("Word exceeds subtitle line limit")
     lines, current = [], ""
-    for word in words:
-        if max_chars >= 60 and current and len(current) >= 25 and re.search(r"[.!?;:]$", current):
+    if max_chars >= 60:
+        # Prefer complete phrases over cutting immediately before a short tail.
+        start = 0
+        while start < len(words):
+            end, width = start, 0
+            while end < len(words) and width + len(words[end]) + (end > start) <= max_chars:
+                width += len(words[end]) + (end > start)
+                end += 1
+            sentence, phrase = [], []
+            for i in range(start + 1, min(end + 1, len(words))):
+                chunk = " ".join(words[start:i])
+                if len(chunk) < 20:
+                    continue
+                if re.search(r"[.!?;:]$", words[i-1]):
+                    sentence.append(i)
+                elif words[i-1].endswith(",") or words[i].casefold() in {"and", "or", "but", "so"}:
+                    phrase.append(i)
+            if sentence:
+                end = sentence[-1]
+            elif end < len(words) and phrase:
+                end = min(phrase, key=lambda i: abs(len(" ".join(words[start:i])) - max_chars * .75))
+            lines.append(" ".join(words[start:end]))
+            start = end
+    else:
+        for word in words:
+            if current and len(current)+1+len(word) > max_chars:
+                lines.append(current)
+                current = ""
+            current = (current + " " + word).strip()
+        if current:
             lines.append(current)
-            current = ""
-        if current and len(current)+1+len(word) > max_chars:
-            lines.append(current)
-            current = ""
-        current = (current + " " + word).strip()
-    if current:
-        lines.append(current)
     weight = sum(len(line) for line in lines)
     if duration_us < len(lines)*1000:
         raise ExperimentError("Duration too short for cues")

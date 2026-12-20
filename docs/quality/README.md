@@ -30,6 +30,8 @@ For an explicit learning-objective checklist, the local planner maps supported g
 
 Markdown pipe tables with a separator are parsed as data. The local visual renderer supports up to four readable columns and pages longer tables. For supported ideal Boolean gates, the E10 truth table drives a labeled gate diagram, signal states and the highlighted row. The planner checks the source table, supported Boolean expressions and all stated working rows. It requires complete working rows for the supported gate lesson format.
 
+Gate definitions and expressions also show the ideal signal states. Equality and inequality detector examples compare equal and different bit pairs in the same panel, switching at the relevant caption cue when available. Expression narration preserves adjacent source explanation, and the panel uses canonical input order for row selection.
+
 Captions use phrase boundaries and a bounded two-line safe area. Timing remains model-predicted or proportional; it is not acoustic word alignment. The gate diagram represents ideal logic, without physical propagation delays.
 
 ## Operations

@@ -4,6 +4,7 @@ import tempfile
 import textwrap
 import re
 import math
+from bisect import bisect_right
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -112,14 +113,14 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
     if structured and panel:
         raise ExperimentError("Only one visual panel is supported")
     if structured:
-        from .teaching_visuals import visual_steps
-        steps = visual_steps(structured)
+        from .teaching_visuals import visual_boundaries
+        steps = visual_boundaries(structured, frames, manifest["cues"])
     else:
-        steps = 1
+        steps = [0, frames]
     reveal = bool(diagram_data and "points" in diagram_data and frames >= 3)
     boundaries = sorted({0, frames, *(l[k] for l in manifest["layers"] for k in ("start", "end")),
                          *(c[k] for c in manifest["cues"] for k in ("start", "end")),
-                         *(math.ceil(i*frames/steps) for i in range(1, steps)),
+                         *steps,
                          *([frames//3, 2*frames//3] if reveal else [])})
     if len(boundaries) > 240 or boundaries[0] != 0 or boundaries[-1] != frames:
         raise ExperimentError("Text scene exceeds frame bounds")
@@ -135,7 +136,7 @@ def render_text(ctx, manifest, audio_key, image_key=None, diagram_data=None):
                 image.paste(shown, (480 - shown.width//2, 150 - shown.height//2))
             if structured:
                 from .teaching_visuals import panel as teaching_panel
-                step = min(steps-1, start*steps//frames)
+                step = bisect_right(steps, start) - 1
                 image.paste(teaching_panel(structured, step), (325, 15))
             for layer in manifest["layers"]:
                 if layer["start"] <= start < layer["end"]:

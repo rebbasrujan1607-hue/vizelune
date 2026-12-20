@@ -11,7 +11,7 @@ from .common import ExperimentError
 
 
 class GateVisual(Model):
-    mode: Literal["cycle", "row", "sequence"]
+    mode: Literal["cycle", "row", "sequence", "compare"]
     gate: Literal["and", "or", "nand", "nor", "xor", "xnor", "not"]
     rows: list[list[int]]
     row: int = Field(default=0, ge=0, le=3)
@@ -38,9 +38,13 @@ def validate_visual(data):
         if (any(type(x) is not int for row in v.rows for x in row)
                 or sorted(map(tuple, v.rows)) != expected_rows(v.gate)
                 or v.row >= len(v.rows)
+                or (v.mode == "compare" and v.gate not in ("xor", "xnor"))
                 or (v.mode == "sequence" and (not v.order or len(set(v.order)) != len(v.order)
                     or any(type(i) is not int or not 0 <= i < len(v.rows) for i in v.order)))):
             raise ExperimentError("Gate visual differs from the ideal truth table")
+        # Row references use canonical input order, even if an adapter returns
+        # the same valid table in a different order.
+        v.rows = sorted(v.rows)
     return v.model_dump()
 
 
@@ -51,9 +55,25 @@ def visual_steps(data):
         return len(data["rows"])
     if data["mode"] == "sequence":
         return len(data["order"])
+    if data["mode"] == "compare":
+        return 2
     if data["mode"] == "table":
         return max(1, math.ceil(len(data["rows"]) / 8))
     return 1
+
+
+def visual_boundaries(data, frames, cues):
+    """Prefer the caption cue for the second comparison when timing is available."""
+    if data["mode"] == "compare":
+        words = " ".join(c["text"] for c in cues)
+        position = words.casefold().find("compare zero with one")
+        offset = 0
+        for cue in cues:
+            if offset <= position < offset + len(cue["text"]) and 0 < cue["start"] < frames:
+                return [0, cue["start"], frames]
+            offset += len(cue["text"]) + 1
+    steps = visual_steps(data)
+    return sorted({0, frames, *(math.ceil(i * frames / steps) for i in range(1, steps))})
 
 
 def panel(data, step):
@@ -78,7 +98,7 @@ def panel(data, step):
                 d.text((10+width*(j+.5), y+13), value, font=font(15), anchor="mm", fill=ink)
         return image
     rows = data["rows"]
-    index = (step if data["mode"] == "cycle" else data["order"][step] if data["mode"] == "sequence"
+    index = (step if data["mode"] in ("cycle", "compare") else data["order"][step] if data["mode"] == "sequence"
              else data.get("row", 0))
     row = rows[index]
     gate = data["gate"]
@@ -117,7 +137,8 @@ def panel(data, step):
         d.text((12, y-13), f"{label}={bit}", font=font(15), anchor="lm", fill=ink)
     d.text((296, 55), f"Y={out}", font=font(15), anchor="rm", fill=ink)
     headers = ("A", "Y") if unary else ("A", "B", "Y")
-    d.text((155, 130), "Ideal truth table", font=font(15), anchor="mm", fill=muted)
+    title = ("Bit comparison: equal" if a == b else "Bit comparison: different") if data["mode"] == "compare" else "Ideal truth table"
+    d.text((155, 130), title, font=font(15), anchor="mm", fill=muted)
     for i, values in enumerate([headers, *rows]):
         y = 145 + i*23
         if i == index+1:
