@@ -146,6 +146,24 @@ def direct_scene(visual, spec=None, code=False):
     return None
 
 
+def narration_cue(plan, style):
+    """Choose a checked teaching prompt; original source narration is retained."""
+    if style == "direct" or not plan:
+        return ""
+    cues = {
+        "gate_intro": ("What goes into the gate?", "Start with the input signals."),
+        "gate_rule": ("How do the input bits compare?", "The input values determine the result."),
+        "gate_circuit": ("How do the branches produce the result?", "An AND branch contributes only when both its inputs are high."),
+        "gate_table": ("How do the input pairs map to outputs?", "Each table row records one input pair and its output."),
+        "gate_step": ("What does this input pair produce?", "Follow this input pair to its output."),
+        "gate_compare": ("Do the expected and observed bits match?", "Compare the expected bit with the observed bit."),
+        "linear": ("How does the line change?", "The slope governs the change in the line."),
+        "stack": ("Which value leaves the stack next?", "The last value added is the first one removed."),
+    }
+    pair = cues.get(plan.kind)
+    return pair[0 if style == "question" else 1] if pair else ""
+
+
 def directed_narration(plan, original):
     """Add checked teaching context without sending source to a provider."""
     if not plan:

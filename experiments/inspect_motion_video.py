@@ -16,6 +16,7 @@ def main():
                         help="Include late circuit, table and comparison states")
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
+    report = report.get("generation", report)
     job = args.report.stem
     video = args.report.parent / "videos" / job / "video.mp4"
     args.output.mkdir(parents=True, exist_ok=True)

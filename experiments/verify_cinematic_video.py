@@ -38,6 +38,7 @@ def ring_state(image, check):
 
 
 def verify(report, video, gate):
+    report = report.get("generation", report)
     checks, offset = {}, 0
     for scene in report["quality"]["audiovisual"]:
         if scene["fps"] != 30:

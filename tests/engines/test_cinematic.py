@@ -101,3 +101,13 @@ def test_easing_and_anchor_clock_are_bounded():
     assert blend(0,1,.5) == pytest.approx(.5)
     assert warp_time(.6,[(.3,.5)]) == pytest.approx(.44)
     assert warp_time(.5,[(.3,.5)]) == pytest.approx(.3)
+
+
+@pytest.mark.parametrize("gate", ["xor", "xnor"])
+def test_expanded_formula_and_circuit_remain_visible_after_construction(gate):
+    board = storyboard(gate_plan(gate))
+    items = {o["id"]:o for o in evaluate(board,86,101,[(0,0)])}
+    for name in ("formula.term1", "formula.term2", "formula.equals", "formula.plus",
+                 "product.1", "product.2", "logic.or.name"):
+        assert items[name]["opacity"] > .99
+    assert items["formula.term1"]["x"] < items["formula.plus"]["x"] < items["formula.term2"]["x"]

@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 import hashlib
 import json
+import base64
 from typing import Protocol
 
 from .diagnostics import from_sdk_exception
@@ -36,8 +37,11 @@ class ProviderFailure(AIError):
         self.diagnostics = diagnostics or {}
 
 
-def _fingerprint(model, instructions, content, schema, max_output_tokens):
-    raw = json.dumps([model, instructions, content, schema, max_output_tokens],
+def _fingerprint(model, instructions, content, schema, max_output_tokens, image=None):
+    values = [model, instructions, content, schema, max_output_tokens]
+    if image is not None:
+        values.append(image.digest)
+    raw = json.dumps(values,
                      sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(raw.encode()).digest()
 
@@ -47,20 +51,20 @@ class _LivePermit:
     fingerprint: bytes = field(repr=False)
     used: bool = False
 
-    def consume(self, model, instructions, content, schema, max_output_tokens):
-        if self.used or self.fingerprint != _fingerprint(model, instructions, content, schema, max_output_tokens):
+    def consume(self, model, instructions, content, schema, max_output_tokens, image=None):
+        if self.used or self.fingerprint != _fingerprint(model, instructions, content, schema, max_output_tokens, image):
             raise ProviderFailure("live_not_authorized", rejected=True)
         self.used = True
 
 
-def _issue_permit(model, instructions, content, schema, max_output_tokens):
+def _issue_permit(model, instructions, content, schema, max_output_tokens, image=None):
     # Called only after the service has checked approval and reserved the budget.
-    return _LivePermit(_fingerprint(model, instructions, content, schema, max_output_tokens))
+    return _LivePermit(_fingerprint(model, instructions, content, schema, max_output_tokens, image))
 
 
 class Provider(Protocol):
     async def generate(self, *, model: ModelId, instructions: str, content: str,
-                       schema: dict, max_output_tokens: int, permit: _LivePermit) -> Reply: ...
+                       schema: dict, max_output_tokens: int, permit: _LivePermit, image=None) -> Reply: ...
 
 
 class OpenAIProvider:
@@ -68,10 +72,15 @@ class OpenAIProvider:
         # Dependency injection permits offline SDK boundary tests with no network client.
         self._client_factory = client_factory
 
-    async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None):
+    async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None, image=None):
         if not isinstance(permit, _LivePermit):
             raise ProviderFailure("live_not_authorized", rejected=True)
-        permit.consume(model, instructions, content, schema, max_output_tokens)
+        permit.consume(model, instructions, content, schema, max_output_tokens, image)
+        input_data = content
+        if image is not None:
+            url = "data:image/png;base64," + base64.b64encode(image.png).decode("ascii")
+            input_data = [{"role": "user", "content": [{"type": "input_text", "text": content},
+                           {"type": "input_image", "image_url": url, "detail": "high"}]}]
         import openai
 
         try:
@@ -84,7 +93,7 @@ class OpenAIProvider:
             # No SDK retries: an ambiguous retry could incur a second charge.
             async with client:
                 response = await client.responses.create(
-                    model=model, instructions=instructions, input=content,
+                    model=model, instructions=instructions, input=input_data,
                     text={"format": {"type": "json_schema", "name": "semantic_output",
                                      "strict": True, "schema": schema}},
                     max_output_tokens=max_output_tokens, store=False, service_tier="default",

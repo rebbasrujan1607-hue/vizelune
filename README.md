@@ -14,8 +14,9 @@ The [vector motion upgrade](docs/motion/README.md) adds local, checked scene dir
 
 The [cinematic direction experiments](docs/cinematic/README.md) add persistent
 storyboard objects, camera and signal choreography, and an optional trusted
-Manim adapter. The vector backend remains the default. Live creative assistance
-was unavailable in the verification environment; the comparison uses offline fixtures.
+Manim adapter. The vector backend remains the default. A [live Luna direction
+experiment](docs/cinematic/luna.md) now records its validated storyboard, frame
+review, cost and limits. Live execution remains disabled by default.
 
 The versioned Phase 3 interchange models, schema export and validation boundaries are described in [contract overview](docs/contracts/OVERVIEW.md). The local pipeline compiles these contracts into E07 tasks.
 

@@ -11,7 +11,7 @@ from ..intelligence import plan_intelligence
 from ..intelligence.execution import prepare_invocations, request_id
 from ..intelligence.knowledge import key
 from ..intelligence.gate_lesson import gate_lesson, presentation
-from ..intelligence.director import direct_scene, directed_narration
+from ..intelligence.director import direct_scene, directed_narration, narration_cue
 from ..intelligence.cinematic import CreativeAdvice, storyboard
 from ..intelligence.models import IntelligenceInput
 from ..decision.prepared import GraphInput
@@ -120,8 +120,12 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         # Other scenes keep the existing renderer and source-linked narration.
         motion = (direct_scene(visual, visual_spec, code) if len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
+        scene_advice = advice.get(scene.concept_ids[0]) if len(scene.concept_ids) == 1 else None
         if motion:
             script = directed_narration(motion, script)
+            cue = narration_cue(motion, scene_advice.narration_style) if scene_advice else ""
+            if cue:
+                script = cue + " " + script
             if len(script) > 600:
                 raise GenerationError("Directed narration exceeds the local scene limit.", report=plan_summary(plan))
         cinema = None
@@ -129,7 +133,6 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             backend = os.getenv("VIZELUNE_CINEMATIC_BACKEND", "vector")
             if backend not in ("vector", "manim"):
                 raise GenerationError("Unknown local cinematic backend.", report=plan_summary(plan))
-            scene_advice = advice.get(scene.concept_ids[0]) if len(scene.concept_ids) == 1 else None
             if scene_advice:
                 used_advice.add(scene.concept_ids[0])
             cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,

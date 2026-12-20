@@ -81,6 +81,9 @@ class CreativeAdvice(Model):
     """Optional semantic advice cannot change source, states or executable code."""
     strategy: Literal["trace", "compare", "construct"]
     focus: Literal["signals", "relationships", "formula"]
+    composition: Literal["balanced", "focal", "spatial"] = "balanced"
+    choreography: Literal["steady", "progressive", "pulse"] = "steady"
+    narration_style: Literal["direct", "causal", "question"] = "direct"
     rationale: str = Field(min_length=1, max_length=240)
 
 
@@ -260,8 +263,8 @@ def gate_story(motion, advice=None):
     if expanded:
         objs.extend(circuit_tracks(gate))
         objs.append(txt("logic.or.name", "OR", [pose(0,480,235,opacity=0),pose(.12,480,235,opacity=0),
-            pose(.32,700,235,scale=.63),pose(.74,700,235,scale=.63),
-            pose(.87,700,235,scale=.63,opacity=0),
+            pose(.32,700,235,scale=.63),pose(.90,700,235,scale=.63),
+            pose(.98,700,235,scale=.63,opacity=0),
             pose(1,480,235,opacity=0)],
             font_size=31,stroke="#edf4ff",layer=5))
     if table:
@@ -345,10 +348,12 @@ def comparison_focus(objects, motion):
             obj.poses = [pose(0,0,0),pose(.32,0,0,morph=1),pose(.82,0,0,morph=1),pose(1,0,0)]
         elif prefix == "logic":
             first = obj.poses[0]
-            obj.poses = [first,pose(.24,first.x,first.y,opacity=0),
-                         pose(.84,first.x,first.y,opacity=0),pose(1,first.x,first.y)]
+            obj.poses = [first,pose(.06,first.x,first.y,opacity=0),
+                         pose(.94,first.x,first.y,opacity=0),pose(1,first.x,first.y)]
     labels = ["=" if a == b else "≠" for a,b,_ in motion.rows]
-    objects.append(track("compare.symbol","text",appearing(480,170),state_labels=labels,
+    symbol = [pose(0,480,170,opacity=0),pose(.15,480,170,opacity=0),pose(.32,480,170),
+              pose(.78,480,170),pose(.93,480,170,opacity=0),pose(1,480,170,opacity=0)]
+    objects.append(track("compare.symbol","text",symbol,state_labels=labels,
                          font_size=42,stroke="#c7bbff",layer=6))
     return objects
 
@@ -363,7 +368,7 @@ def circuit_tracks(gate):
     objs = []
     def visible(x=0, y=0):
         return [pose(0,x,y,opacity=0),pose(.30,x,y,opacity=0),pose(.44,x,y),
-                pose(.74,x,y),pose(.87,x,y,opacity=0),pose(1,x,y,opacity=0)]
+                pose(.90,x,y),pose(.98,x,y,opacity=0),pose(1,x,y,opacity=0)]
     def line(id, points, signal):
         objs.append(path(id, points, visible(), signal=signal, stroke="#58e2c3", layer=1))
     def shape(id, points, x, y, signal, name):
@@ -372,8 +377,8 @@ def circuit_tracks(gate):
         objs.append(txt(id+".name", name, visible(x,y+6), font_size=17, stroke="#edf4ff", layer=6))
     def source(id, signal, y):
         ps = [pose(0, 140, 163 if signal == "A" else 307, opacity=0),
-              pose(.30, 88, y, opacity=0), pose(.44, 88, y), pose(.74, 88, y),
-              pose(.87, 88, y, opacity=0), pose(1, 140, 163 if signal == "A" else 307, opacity=0)]
+              pose(.30, 88, y, opacity=0), pose(.44, 88, y), pose(.90, 88, y),
+              pose(.98, 88, y, opacity=0), pose(1, 140, 163 if signal == "A" else 307, opacity=0)]
         objs.append(track(id, "circle", ps, radius=28, signal=signal, fill="#142e37",
                           stroke="#58e2c3", layer=4))
         objs.append(track(id+".value", "text", ps, signal=signal, value_text=True,
@@ -382,7 +387,7 @@ def circuit_tracks(gate):
                         font_size=19, stroke="#a99aff", layer=6))
         origin_y = 121 if signal == "A" else 265
         objs[-1].poses = [pose(0,140,origin_y,opacity=0),pose(.32,88,y-42,opacity=0),
-                          pose(.45,88,y-42),pose(.74,88,y-42),pose(.87,88,y-42,opacity=0),
+                          pose(.45,88,y-42),pose(.90,88,y-42),pose(.98,88,y-42,opacity=0),
                           pose(1,140,origin_y,opacity=0)]
     source("branch.a", "A", 288)
     source("branch.b", "B", 360)
@@ -418,10 +423,12 @@ def circuit_tracks(gate):
                                               (156,324), (405,555))):
         ps = [pose(0,535,y-54,opacity=0), pose(.30,535,y-54,opacity=0),
               pose(.46,535,y-54), pose(.62,550+i*90,395), pose(.76,dest,426),
-              pose(.80,dest,426), pose(.87,dest,426,opacity=0), pose(1,535,y-54,opacity=0)]
+              pose(.80,dest,426), pose(.96,dest,426), pose(1,dest,426,opacity=0)]
         objs.append(txt("formula.term"+str(i+1), label, ps, font_size=26, stroke="#c7bbff", layer=6))
     for id, text, x in (("equals","Y =",315),("plus","+",480)):
-        objs.append(txt("formula."+id, text, visible(x,426), font_size=27, stroke="#edf4ff", layer=6))
+        ps = [pose(0,x,426,opacity=0),pose(.76,x,426,opacity=0),pose(.80,x,426),
+              pose(.96,x,426),pose(1,x,426,opacity=0)]
+        objs.append(txt("formula."+id, text, ps, font_size=27, stroke="#edf4ff", layer=6))
     return objs
 
 
@@ -524,6 +531,49 @@ def storyboard(motion, advice=None, narration="", concept_ids=(), objective_ids=
         advice = CreativeAdvice.model_validate(advice)
     base = (gate_story(motion, advice) if motion.gate else
             linear_story(motion) if motion.kind == "linear" else stack_story(motion))
+    if motion.gate and advice and advice.composition == "spatial" and motion.kind == "gate_compare":
+        objects = [o for o in base.objects if o.id not in
+                   ("compare.expected","compare.observed","compare.rule")]
+        objects = comparison_focus(objects,motion)
+        def comparison_label(x0,y0,x1):
+            return [pose(0,x0,y0),pose(.05,x0,y0),pose(.18,x0,y0,opacity=0),
+                    pose(.32,x1,90,opacity=0),pose(.44,x1,90),pose(.70,x1,90),
+                    pose(.82,x1,90,opacity=0),pose(.94,x0,y0,opacity=0),pose(1,x0,y0)]
+        objects.extend([
+            txt("compare.expected","Expected",comparison_label(140,115,280),
+                font_size=22,stroke="#c7bbff",layer=6),
+            txt("compare.observed","Observed",comparison_label(140,355,680),
+                font_size=22,stroke="#c7bbff",layer=6),
+            track("compare.result","text",appearing(480,426),
+                state_labels=["Match" if a == b else "Mismatch" for a,b,_ in motion.rows],
+                font_size=25,stroke="#58e2c3",layer=6)])
+        base = base.model_copy(update={"objects":objects})
+    if advice and advice.composition == "focal":
+        # Keep the expanded circuit inside the frame while enlarging compact views.
+        zoom = 1.02 if motion.kind in ("gate_circuit","gate_table") else 1.08
+        base = base.model_copy(update={"camera":[CameraPose(at=0,x=480,y=240),
+            CameraPose(at=.38,x=480,y=240,zoom=zoom),CameraPose(at=.75,x=480,y=240,zoom=zoom),
+            CameraPose(at=1,x=480,y=240)]})
+    if advice and advice.composition in ("focal","spatial"):
+        objects = [o.model_copy(update={"font_size":min(80,o.font_size*1.12)})
+                   if o.shape == "text" and not o.value_text and not o.id.endswith(".label")
+                   else o for o in base.objects]
+        base = base.model_copy(update={"objects":objects})
+    if advice and advice.choreography == "pulse":
+        objects = [o.model_copy(update={"stroke_width":min(16,o.stroke_width*1.35)})
+                   if o.signal and o.shape == "path" and not o.closed else o for o in base.objects]
+        base = base.model_copy(update={"objects":objects})
+    if advice and advice.choreography == "progressive" and motion.kind == "gate_circuit":
+        objects = []
+        for obj in base.objects:
+            delay = (.14 if obj.id.startswith("net.term") else .08 if obj.id.startswith("product.")
+                     else 0)
+            if delay and len(obj.poses) == 6:
+                poses = [p.model_copy(update={"at":p.at+delay}) if p.at in (.30,.44) else p
+                         for p in obj.poses]
+                obj = obj.model_copy(update={"poses":poses})
+            objects.append(obj)
+        base = base.model_copy(update={"objects":objects})
     if not motion.gate and advice and advice.strategy == base.strategy:
         # Advice changes emphasis and framing only; geometry and verified data
         # remain controlled by the local director.
