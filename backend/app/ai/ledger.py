@@ -18,9 +18,11 @@ class Ceilings:
     live_test: int = NANOS_PER_USD // 4
     key_monthly: int = NANOS_PER_USD
     project_monthly: int = 4 * NANOS_PER_USD
+    cinematic_upgrade: int = NANOS_PER_USD // 10
 
     def __post_init__(self):
-        maxima = (3 * NANOS_PER_USD, NANOS_PER_USD // 4, NANOS_PER_USD, 4 * NANOS_PER_USD)
+        maxima = (3 * NANOS_PER_USD, NANOS_PER_USD // 4, NANOS_PER_USD, 4 * NANOS_PER_USD,
+                  NANOS_PER_USD // 10)
         if any(type(v) is not int or not 0 <= v <= m for v, m in zip(self.__dict__.values(), maxima)):
             raise ValueError("Financial ceilings may only be reduced")
 
@@ -83,10 +85,12 @@ class Ledger:
                     FROM reservations WHERE status IN ('reserved','uncertain','settled')""").fetchall()
                 total = sum(r[2] for r in rows)
                 live = sum(r[2] for r in rows if r[1] == "live_test")
+                cinematic = sum(r[2] for r in rows if r[1] == "cinematic_upgrade")
                 monthly = sum(r[2] for r in rows if r[0] == month)
                 c = self.ceilings
                 if (total + amount > c.cumulative or monthly + amount > min(c.key_monthly, c.project_monthly)
-                        or (authorization.scope == "live_test" and live + amount > c.live_test)):
+                        or (authorization.scope == "live_test" and live + amount > c.live_test)
+                        or (authorization.scope == "cinematic_upgrade" and cinematic + amount > c.cinematic_upgrade)):
                     raise AIError("budget_exhausted")
                 db.execute("INSERT INTO reservations (id,month,scope,model,approval_id,status,reserved) "
                            "VALUES (?,?,?,?,?,'reserved',?)",

@@ -1,5 +1,17 @@
 # Phase 7: external semantic assistance
 
+## Cinematic experiment authorization
+
+The `cinematic_upgrade` ledger scope caps cumulative new reservations and costs
+at $0.10 within the existing $3 cumulative ceiling. The experiment permits at
+most $0.01 per request, uses Luna only, and requires a validated smoke result
+before a separate storyboard request. Approval IDs are single use. Unknown
+outcomes retain their reservations. No live request was made during the
+cinematic verification: the backend environment lacked a credential and
+project permissions could not be checked. The existing $0.00151125 uncertain
+reservation remains untouched. Offline comparisons use a synthetic SDK fixture.
+See the [cinematic guide](../cinematic/README.md).
+
 Implemented for offline review. V3.3, E01–E24, contract 1.0.0 and the public job API remain unchanged. Phase 8 uses the provider boundary with offline fixtures only; no public generation endpoint is implemented.
 
 ## Boundaries

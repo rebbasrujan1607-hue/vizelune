@@ -255,13 +255,21 @@ def render_scene(ctx, manifest, audio_key=None, diagram_key=None):
     return path
 
 
-def animation(request, context, layers, duration_us, fps=24, motion_plan=None):
+def animation(request, context, layers, duration_us, fps=24, motion_plan=None, storyboard=None):
     def operation(req, ctx, publish):
         manifest = scene_manifest(layers, [], duration_us, fps)
         if motion_plan:
-            from .motion import render_motion
             manifest["motion_plan"] = motion_plan.model_dump()
-            path = render_motion(ctx, motion_plan, manifest, None, ctx.destination("mp4"))
+            if storyboard:
+                from .cinematic_render import render_cinematic
+                if storyboard.motion != motion_plan:
+                    raise ExperimentError("Storyboard and motion states differ")
+                manifest["storyboard"] = storyboard.model_dump()
+                path, manifest["cinematic_validation"] = render_cinematic(
+                    ctx, storyboard, manifest, None, ctx.destination("mp4"))
+            else:
+                from .motion import render_motion
+                path = render_motion(ctx, motion_plan, manifest, None, ctx.destination("mp4"))
         else:
             path = render_scene(ctx, manifest)
         size = (1920, 1080) if motion_plan else (640, 360)
@@ -370,7 +378,7 @@ def synchronization(request, context, timeline: TimelineSpec, audio_key=None,
 
 def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, audio_key=None, fps=24,
            diagram_key=None, renderer="remotion", image_key=None, diagram_data=None, structured_visual=None,
-           motion_plan=None):
+           motion_plan=None, storyboard=None):
     def operation(req, ctx, publish):
         if timeline.timeline_id != req.payload.timeline_id or timeline.state == "planned":
             raise ExperimentError("Rendering requires the referenced resolved timeline")
@@ -382,14 +390,22 @@ def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, 
                 raise ExperimentError("Structured visuals require the local text renderer and a free panel")
             manifest["structured_visual"] = validate_visual(structured_visual)
         if motion_plan:
-            from .motion import render_motion
             if renderer != "ffmpeg" or image_key or diagram_key or diagram_data or not audio_key:
                 raise ExperimentError("Vector motion requires an independent narrated scene")
             if motion_plan.gate and (not structured_visual or motion_plan.gate != manifest["structured_visual"]["gate"]
                                      or motion_plan.rows != manifest["structured_visual"]["rows"]):
                 raise ExperimentError("Motion and simulation states differ")
             manifest["motion_plan"] = motion_plan.model_dump()
-            path = render_motion(ctx, motion_plan, manifest, audio_key, ctx.destination("mp4"))
+            if storyboard:
+                from .cinematic_render import render_cinematic
+                if storyboard.motion != motion_plan:
+                    raise ExperimentError("Storyboard and motion states differ")
+                manifest["storyboard"] = storyboard.model_dump()
+                path, manifest["cinematic_validation"] = render_cinematic(
+                    ctx, storyboard, manifest, audio_key, ctx.destination("mp4"))
+            else:
+                from .motion import render_motion
+                path = render_motion(ctx, motion_plan, manifest, audio_key, ctx.destination("mp4"))
         elif renderer == "ffmpeg":
             from .text_render import render_text
             if diagram_key and (diagram_key not in ctx.published or ctx.source(diagram_key).suffix != ".svg"):

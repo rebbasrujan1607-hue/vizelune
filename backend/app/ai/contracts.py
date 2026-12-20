@@ -8,7 +8,7 @@ from .pricing import ModelId, MAX_OUTPUT_TOKENS
 TaskKind = Literal["concept_extraction", "knowledge_synthesis", "scene_strategy",
                    "code_explanation", "mind_map_structure", "narration_script",
                    "quality_review", "correction_proposal"]
-Scope = Literal["live_test", "application"]
+Scope = Literal["live_test", "application", "cinematic_upgrade"]
 
 ENGINE_FOR_TASK = {
     "concept_extraction": "E04", "knowledge_synthesis": "E05", "scene_strategy": "E06",

@@ -150,6 +150,14 @@ def directed_narration(plan, original):
     """Add checked teaching context without sending source to a provider."""
     if not plan:
         return original
+    if plan.kind == "gate_circuit" and plan.gate in ("xor", "xnor"):
+        branch = ("Each AND branch checks one way the bits can differ." if plan.gate == "xor" else
+                  "Each AND branch checks one way the bits can match.")
+        return f"{branch} {original} The final OR joins the two branches."
+    if plan.kind == "gate_compare" and plan.gate in ("xor", "xnor"):
+        recap = ("In short, a one flags a difference." if plan.gate == "xor" else
+                 "In short, a one flags a match.")
+        return f"{original} {recap}"
     if plan.kind == "stack":
         phrases = ["Start with an empty stack. The most recently added value is on top."]
         for op, state in zip(plan.operations, plan.stacks):

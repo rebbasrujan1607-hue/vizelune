@@ -1,0 +1,133 @@
+"""Pure frame evaluation shared by the vector and trusted Manim adapters."""
+import math
+
+from ..intelligence.cinematic import interpolate
+from ..intelligence.gate_lesson import gate_value
+
+LOW, HIGH = "#647897", "#58e2c3"
+FIELDS = ("x", "y", "scale", "opacity", "reveal", "morph", "travel", "rotation")
+
+
+def logical_signals(motion, index):
+    if not motion.gate:
+        return {}
+    row = motion.rows[index]
+    a, b = row[0], row[1] if len(row) == 3 else 0
+    y = gate_value(motion.gate, a, b)
+    if y != row[-1]:
+        raise ValueError("Storyboard state conflicts with the verified gate")
+    terms = ((1-a)&b, a&(1-b)) if motion.gate == "xor" else ((1-a)&(1-b), a&b)
+    return {"A":a,"B":b,"Y":y,"notA":1-a,"notB":1-b,"term1":terms[0],"term2":terms[1]}
+
+
+def warp_time(at, anchors):
+    if not anchors:
+        return at
+    points = [(0,0), *anchors, (1,1)]
+    for (a,b),(c,d) in zip(points,points[1:]):
+        if at <= d:
+            return a+(c-a)*(at-b)/max(1e-9,d-b)
+    return 1
+
+
+def partial_path(points, fraction, closed=False):
+    if fraction >= .999:
+        return [*points, points[0]] if closed else points
+    if fraction <= 0:
+        return []
+    pts = [*points,points[0]] if closed else points
+    lengths = [math.dist(a,b) for a,b in zip(pts,pts[1:])]
+    left, out = sum(lengths)*fraction, [pts[0]]
+    for a,b,n in zip(pts,pts[1:],lengths):
+        if left >= n:
+            out.append(b)
+            left -= n
+        else:
+            t = left/max(n,1e-9)
+            out.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))
+            break
+    return out
+
+
+def position_on_path(points, t):
+    lengths = [math.dist(a,b) for a,b in zip(points,points[1:])]
+    left = sum(lengths)*max(0,min(1,t))
+    for a,b,n in zip(points,points[1:],lengths):
+        if left <= n:
+            f = left/max(n,1e-9)
+            return (a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)
+        left -= n
+    return points[-1]
+
+
+def evaluate(board, frame, frames, events, anchors=()):
+    """Return screen-space primitives. Logical values switch together on event frames."""
+    u = warp_time(frame/max(1,frames-1), anchors)
+    index = next((i for start,i in reversed(events) if start <= frame), events[0][1])
+    signals = logical_signals(board.motion,index) if board.motion.gate else {}
+    camera = interpolate(board.camera,u,("x","y","zoom"))
+    zoom = camera["zoom"]
+    def project(x,y):
+        return (480+(x-camera["x"])*zoom, 240+(y-camera["y"])*zoom)
+    result = []
+    for obj in sorted(board.objects,key=lambda o:o.layer):
+        p = interpolate(obj.poses,u,FIELDS)
+        if p["opacity"] < .015 or (obj.row_index is not None and obj.row_index > index):
+            continue
+        if board.motion.kind == "gate_step" and obj.id in ("signal.y","value.y","label.y"):
+            p["opacity"] *= max(0,min(1,(u-.62)/.16))
+            if p["opacity"] < .015:
+                continue
+        signal = signals.get(obj.signal) if obj.signal else None
+        position = position_on_path(obj.travel_path,p["travel"]) if obj.travel_path else (p["x"],p["y"])
+        x,y = project(*position)
+        scale = p["scale"]*zoom
+        angle = math.radians(p["rotation"])
+        co, si = math.cos(angle), math.sin(angle)
+        pts = []
+        for j,(px,py) in enumerate(obj.points):
+            if obj.target:
+                qx,qy = obj.target[j]
+                px,py = px+(qx-px)*p["morph"],py+(qy-py)*p["morph"]
+            pts.append((x+scale*(px*co-py*si),y+scale*(px*si+py*co)))
+        if obj.shape == "path":
+            pts = partial_path(pts,p["reveal"],obj.closed)
+            if len(pts) < 2:
+                continue
+        color = (HIGH if signal else LOW) if obj.signal and not obj.value_text else obj.stroke
+        if board.motion.kind == "gate_step" and obj.id in ("wire.a","wire.b","wire.y"):
+            threshold = .60 if obj.id == "wire.y" else .12
+            if u < threshold:
+                color = LOW
+        if obj.row_index is not None and obj.row_index == index:
+            color = HIGH
+        item = {"id":obj.id,"shape":obj.shape,"x":x,"y":y,"scale":scale,"points":pts,
+                "closed":obj.closed and p["reveal"] >= .999,"opacity":p["opacity"],
+                "stroke":color,"fill":obj.fill,"width":obj.stroke_width*scale,
+                "radius":obj.radius*scale,"font_size":obj.font_size*scale,
+                "text":obj.state_labels[index] if obj.state_labels else str(signal) if obj.value_text else obj.text,
+                "signal":signal,"role":obj.signal,
+                "active":obj.row_index == index if obj.row_index is not None else False}
+        result.append(item)
+        if (obj.shape == "path" and obj.signal and signal and not obj.closed and len(pts)>1
+                and (board.motion.kind != "gate_step" or u >= (.60 if obj.id == "wire.y" else .12))):
+            stage = (2 if obj.id.startswith("net.term") else 1 if obj.id.endswith(".out") else
+                     3 if obj.id == "wire.y" else 0)
+            phase = ((frame/30/2.2) % 1)*4-stage
+            if not 0 < phase < 1:
+                continue
+            sx,sy = position_on_path(pts,phase)
+            result.append({"id":obj.id+".pulse","shape":"circle","x":sx,"y":sy,"scale":scale,
+                "points":[],"closed":False,"opacity":p["opacity"]*math.sin(math.pi*phase),
+                "stroke":HIGH,"fill":"#d5fff3","width":1,"radius":5*scale,
+                "font_size":0,"text":"","signal":None,"active":False})
+    return result
+
+
+def cue_anchors(board, frames, cues):
+    from .gate_animation import cue_frame
+    resolved = [(a.at, cue_frame(cues,a.phrase)) for a in board.anchors]
+    if any(f is None or not 0 < f < frames-1 for _,f in resolved):
+        return []
+    values = [(a,f/(frames-1)) for a,f in resolved]
+    return values if all(b<d for (_,b),(_,d) in zip(values,values[1:])) else []

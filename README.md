@@ -12,6 +12,11 @@ See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_C
 
 The [vector motion upgrade](docs/motion/README.md) adds local, checked scene direction for supported gates, linear plots and stack traces. It is ready for visual review; subjective quality remains unverified.
 
+The [cinematic direction experiments](docs/cinematic/README.md) add persistent
+storyboard objects, camera and signal choreography, and an optional trusted
+Manim adapter. The vector backend remains the default. Live creative assistance
+was unavailable in the verification environment; the comparison uses offline fixtures.
+
 The versioned Phase 3 interchange models, schema export and validation boundaries are described in [contract overview](docs/contracts/OVERVIEW.md). The local pipeline compiles these contracts into E07 tasks.
 
 ## Requirements

@@ -3,6 +3,7 @@ import hashlib
 import re
 import ast
 import importlib.util
+import os
 from uuid import uuid4
 
 from ..contracts.engines import BINDINGS, EngineRequest
@@ -11,6 +12,7 @@ from ..intelligence.execution import prepare_invocations, request_id
 from ..intelligence.knowledge import key
 from ..intelligence.gate_lesson import gate_lesson, presentation
 from ..intelligence.director import direct_scene, directed_narration
+from ..intelligence.cinematic import CreativeAdvice, storyboard
 from ..intelligence.models import IntelligenceInput
 from ..decision.prepared import GraphInput
 from ..orchestration.compiler import compile_plan
@@ -62,7 +64,7 @@ def graph_points(text):
         raise GenerationError("Provide bounded numeric graph points, for example Graph: (0, 1), (1, 2).") from None
 
 
-def build(job_id, explanation, instructions, supporting, snapshot, images=()):
+def build(job_id, explanation, instructions, supporting, snapshot, images=(), creative_advice=None):
     plan = plan_intelligence(IntelligenceInput(job_id=job_id, explanation=explanation,
         instructions=instructions or "", supporting=supporting, language="en-US"), snapshot=snapshot, block_chars=240)
     if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
@@ -79,6 +81,12 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
     inv = prepare_invocations(plan)
     extras, rendered, validations = [], [], []
     blocks = {key("con", b): b for b in plan.blocks if b.source_id == "src_primary"}
+    # Only trusted internal callers may supply advice, already obtained through
+    # the separately authorized provider. It cannot add source or change states.
+    advice = {cid: CreativeAdvice.model_validate(value) for cid, value in (creative_advice or {}).items()}
+    if not set(advice) <= set(blocks):
+        raise GenerationError("Creative advice refers to an unknown source concept.", report=plan_summary(plan))
+    used_advice = set()
     lesson = gate_lesson(list(blocks.values()))
     for scene in scenes:
         caps = {c.capability for c in scene.contributions}
@@ -112,10 +120,21 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         # Other scenes keep the existing renderer and source-linked narration.
         motion = (direct_scene(visual, visual_spec, code) if len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
-        if motion and motion.kind in ("stack", "linear"):
+        if motion:
             script = directed_narration(motion, script)
             if len(script) > 600:
                 raise GenerationError("Directed narration exceeds the local scene limit.", report=plan_summary(plan))
+        cinema = None
+        if motion:
+            backend = os.getenv("VIZELUNE_CINEMATIC_BACKEND", "vector")
+            if backend not in ("vector", "manim"):
+                raise GenerationError("Unknown local cinematic backend.", report=plan_summary(plan))
+            scene_advice = advice.get(scene.concept_ids[0]) if len(scene.concept_ids) == 1 else None
+            if scene_advice:
+                used_advice.add(scene.concept_ids[0])
+            cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,
+                                objective_ids=scene.objective_ids)
+            cinema = cinema.model_copy(update={"backend": backend})
         fps = 30 if motion else 24
         gates = [re.search(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", blocks[c].text)
                  for c in scene.concept_ids]
@@ -201,6 +220,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
             {"timeline": ref(sync, "timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
              "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
              "renderer": "ffmpeg", "fps": fps, "motion_plan": motion.model_dump() if motion else None,
+             "storyboard": cinema.model_dump() if cinema else None,
              "diagram_key": asset(diagram_task) if diagram_task else None,
              "diagram_data": {"$ref": diagram_task, "path": []} if diagram_task else None,
              "structured_visual": ({**visual_spec, "rows": ref(gate_task, "truth_table")}
@@ -215,6 +235,8 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
                 ["subtitle_intervals", ref(subs, "cues"), ref(voice, "duration_us")]]}, dep(render, subs, voice))
         rendered.append(render)
         validations.append(validation)
+    if set(advice) != used_advice:
+        raise GenerationError("Creative advice has no supported visual scene.", report=plan_summary(plan))
     limits = Limits(concurrency=2, max_tasks=200, run_seconds=1800)
     execution = compile_plan(plan.decision, snapshot, inv, uuid4(), limits, extras=extras)
     if execution.unresolved:

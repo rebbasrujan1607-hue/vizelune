@@ -6,6 +6,7 @@ import ast
 from ..intelligence.knowledge import key
 from ..intelligence.gate_lesson import gate_lesson, presentation, role_for
 from ..intelligence.director import MotionPlan, directed_narration
+from ..intelligence.cinematic import Storyboard
 from .pipeline import GenerationError, narration_text
 
 
@@ -77,6 +78,14 @@ def audit(plan, execution, results, renders):
         voice = next(t for t in scene_tasks if t.request.capability == "narration_specification")
         script = compact(voice.request.payload.content)
         motion = MotionPlan.model_validate(manifest["motion_plan"]) if manifest.get("motion_plan") else None
+        board = Storyboard.model_validate(manifest["storyboard"]) if manifest.get("storyboard") else None
+        if board and (board.motion != motion or set(board.concept_ids) != set(scene.concept_ids)
+                      or set(board.objective_ids) != set(scene.objective_ids)
+                      or compact(board.narration) != script):
+            raise GenerationError("The cinematic storyboard differs from the source plan.")
+        if board:
+            checks.append({"scene_id": scene.scene_id, "check": "cinematic_layout",
+                           **manifest.get("cinematic_validation", {})})
         if motion and motion.gate:
             from ..engines.motion import gate_state
             if not verify_gate(motion.gate, motion.rows):
@@ -100,13 +109,28 @@ def audit(plan, execution, results, renders):
         if any(not 0 <= layer["y"] < 280 for layer in manifest["layers"]):
             raise GenerationError("A visual layer exceeds the subtitle safe area.")
         motion_events = []
+        frame_checks = []
         if motion:
             from ..engines.motion import event_schedule
             motion_events = [{"frame": frame, "state_index": index} for frame, index in
                              event_schedule(motion, manifest["frames"], cues)]
+            if board and motion.gate:
+                from ..engines.cinematic_state import evaluate
+                events = [(e["frame"],e["state_index"]) for e in motion_events]
+                anchors = manifest.get("cinematic_validation", {}).get("cue_anchors", [])
+                for i,(start,index) in enumerate(events):
+                    end = events[i+1][0] if i+1 < len(events) else manifest["frames"]
+                    frame = (start+end)//2
+                    for obj in evaluate(board,frame,manifest["frames"],events,anchors):
+                        if (obj["shape"] == "circle" and obj.get("role") and obj["opacity"] > .95
+                                and obj["id"] in ("signal.a","signal.b","signal.y")):
+                            frame_checks.append({"frame":frame,"state_index":index,"object":obj["id"],
+                                "role":obj["role"],"value":obj["signal"],"x":obj["x"],"y":obj["y"],
+                                "radius":obj["radius"],"stroke":obj["width"]})
         audiovisual.append({"scene_id": scene.scene_id, "narration_us": voice_data["duration_us"],
             "frames": manifest["frames"], "fps": manifest["fps"], "cue_count": len(cues),
             "motion_kind": motion.kind if motion else None, "motion_events": motion_events,
+            "decoded_frame_checks":frame_checks,
             "scene_padding_us": round(manifest["frames"] * 1_000_000 / manifest["fps"]) - voice_data["duration_us"],
             "cue_intervals_frames": [[c["start"], c["end"]] for c in cues],
             "max_caption_gap_frames": max(gaps), "caption_intervals_valid": True,
@@ -155,7 +179,7 @@ def audit(plan, execution, results, renders):
                         rendered, narrated, spec = presentation(blocks[cid], lesson)
                         if lesson or spec:
                             display, spoken = rendered, narrated
-                    if motion and motion.kind in ("stack", "linear") and ref.source_id == "src_primary":
+                    if motion and ref.source_id == "src_primary":
                         spoken = directed_narration(motion, spoken)
                     if spec:
                         actual = manifest.get("structured_visual") or {}

@@ -124,3 +124,12 @@ the same vector renderer. Existing rendering paths remain available. The
 [motion guide](motion/README.md) documents tool evaluation, synchronization,
 validation boundaries, benchmarks and reproducible examples. No provider calls
 are required for these paths.
+
+## Cinematic direction
+
+E04/E06 produce source-bound declarative storyboards for supported motion plans.
+E07 passes the same validated geometry and state to E23, and E12 accepts it for
+animation tasks. Vector rendering is the default; a trusted, optional Manim
+worker consumes data only. Internal creative advice can select emphasis and
+framing within local constraints. It cannot change source or logical state.
+See the [cinematic guide](cinematic/README.md) for evaluation and limits.

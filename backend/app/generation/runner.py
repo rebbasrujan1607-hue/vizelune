@@ -12,7 +12,7 @@ from .pipeline import GenerationError, build, plan_summary
 from .quality import audit
 
 
-async def generate(job_id, explanation, instructions, supporting, storage, cancel, progress):
+async def generate(job_id, explanation, instructions, supporting, storage, cancel, progress, creative_advice=None):
     start = time.monotonic()
     stages = {}
     snapshot = registry()
@@ -22,7 +22,7 @@ async def generate(job_id, explanation, instructions, supporting, storage, cance
     tick = time.monotonic()
     await progress("planning", 5)
     plan, execution, renders, validations = await asyncio.to_thread(
-        build, UUID(job_id), explanation, instructions, supporting, snapshot, images)
+        build, UUID(job_id), explanation, instructions, supporting, snapshot, images, creative_advice)
     stages["planning"] = time.monotonic() - tick
     if cancel.is_set():
         raise asyncio.CancelledError()
