@@ -43,7 +43,7 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
         raise GenerationError("A delivery already exists for this job.")
     with tempfile.TemporaryDirectory(prefix=f".delivery-{job_id}-", dir=video_root) as temp:
         staging = Path(temp)
-        names, total, expected_seconds, high_resolution = [], 0, 0.0, False
+        names, total, expected_seconds, high_resolution, premium = [], 0, 0.0, False, False
         for i, task in enumerate(renders):
             aid = results[task]["assets"][0]["asset_id"]
             entry = assets[aid]
@@ -57,6 +57,7 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
             if not video or not audio or not 0 < float(video.get("duration", 0)) <= 31:
                 raise GenerationError("A rendered scene has invalid media streams.")
             high_resolution |= (video.get("width"), video.get("height")) == (960, 540)
+            premium |= (video.get("width"), video.get("height")) == (1920, 1080)
             expected_seconds += max(float(video["duration"]), float(audio.get("duration", 0)))
             total += source.stat().st_size
             if total > MAX_VIDEO_BYTES:
@@ -73,18 +74,20 @@ async def deliver(job_id, root, run_root, report, results, renders, cancel):
         # concatenation misinterprets their timestamps, so normalize each input.
         inputs = [arg for name in names for arg in ("-threads", "2", "-i", name)]
         filters = []
-        width, height = (960, 540) if high_resolution else (640, 360)
+        width, height = (1920, 1080) if premium else (960, 540) if high_resolution else (640, 360)
+        fps = 30 if premium else 24
         for i in range(len(names)):
-            filters.extend([f"[{i}:v]fps=24,scale={width}:{height},setsar=1,setpts=PTS-STARTPTS[v{i}]",
+            filters.extend([f"[{i}:v]fps={fps},scale={width}:{height},setsar=1,setpts=PTS-STARTPTS[v{i}]",
                 f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,asetpts=PTS-STARTPTS[a{i}]"])
         pairs = "".join(f"[v{i}][a{i}]" for i in range(len(names)))
         filters.append(f"{pairs}concat=n={len(names)}:v=1:a=1[v][a]")
         await command(["ffmpeg", "-v", "error", *inputs, "-filter_complex_threads", "2", "-filter_complex",
             ";".join(filters), "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
-            "-preset", "veryfast" if high_resolution else "ultrafast",
-            "-pix_fmt", "yuv420p", "-threads", "2", "-r", "24", "-video_track_timescale", "24000",
+            "-preset", "ultrafast" if premium else "veryfast" if high_resolution else "ultrafast",
+            *(["-crf", "18"] if premium else []),
+            "-pix_fmt", "yuv420p", "-threads", "2", "-r", str(fps), "-video_track_timescale", "24000",
             "-c:a", "aac", "-ar", "24000", "-ac", "1", "-movflags", "+faststart", "video.mp4"],
-            staging, cancel, timeout=300)
+            staging, cancel, timeout=600 if premium else 300)
         output = staging / "video.mp4"
         if not output.is_file() or output.stat().st_size > MAX_VIDEO_BYTES:
             raise GenerationError("Final video exceeds the local output limit.")

@@ -1,4 +1,4 @@
-# Optional Phase 4 experiments; the API does not require these packages.
+# Optional local engine and vector rendering dependencies; the API can run without them.
 -r requirements.lock
 httpx==0.29.0
 pypdf==6.21.4
@@ -13,3 +13,4 @@ tree-sitter-c==0.24.2
 tree-sitter-cpp==0.23.4
 sympy==1.14.0
 numpy==2.5.5
+resvg-py==0.5.0

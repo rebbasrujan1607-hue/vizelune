@@ -2,6 +2,7 @@
 import hashlib
 import re
 import ast
+import importlib.util
 from uuid import uuid4
 
 from ..contracts.engines import BINDINGS, EngineRequest
@@ -9,6 +10,7 @@ from ..intelligence import plan_intelligence
 from ..intelligence.execution import prepare_invocations, request_id
 from ..intelligence.knowledge import key
 from ..intelligence.gate_lesson import gate_lesson, presentation
+from ..intelligence.director import direct_scene, directed_narration
 from ..intelligence.models import IntelligenceInput
 from ..decision.prepared import GraphInput
 from ..orchestration.compiler import compile_plan
@@ -106,6 +108,15 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
             raise GenerationError("A scene exceeds the local narration or display limit.", report=plan_summary(plan))
         code = any(blocks[c].kind == "code" for c in scene.concept_ids)
         math = any(blocks[c].kind == "calculation" for c in scene.concept_ids)
+        # Use the vector director only for a single, locally checked concept.
+        # Other scenes keep the existing renderer and source-linked narration.
+        motion = (direct_scene(visual, visual_spec, code) if len(scene.concept_ids) == 1
+                  and not supporting_text and importlib.util.find_spec("resvg_py") else None)
+        if motion and motion.kind in ("stack", "linear"):
+            script = directed_narration(motion, script)
+            if len(script) > 600:
+                raise GenerationError("Directed narration exceeds the local scene limit.", report=plan_summary(plan))
+        fps = 30 if motion else 24
         gates = [re.search(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", blocks[c].text)
                  for c in scene.concept_ids]
         gate_names = {m.group(1).lower() for m in gates if m}
@@ -180,15 +191,17 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=()):
         compose = add("composition_specification", {"timeline_id": tid},
             {"timeline": layout("timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
              "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
+             "fps": fps,
              "diagram_key": asset(diagram_task) if diagram_task else None},
             [*dep(voice, subs, screen), *layout_deps, *(dep(diagram_task) if diagram_task else [])])
         sync = add("timeline_specification", {"timeline_id": tid},
-            {"timeline": ref(compose, "timeline"), "audio_key": asset(voice), "cues": ref(subs, "cues")},
+            {"timeline": ref(compose, "timeline"), "audio_key": asset(voice), "cues": ref(subs, "cues"), "fps": fps},
             dep(compose, voice, subs))
         render = add("render_manifest", {"timeline_id": tid},
             {"timeline": ref(sync, "timeline"), "layers": layout("layers"), "cues": ref(subs, "cues"),
              "duration_us": ref(voice, "duration_us"), "audio_key": asset(voice),
-             "renderer": "ffmpeg", "diagram_key": asset(diagram_task) if diagram_task else None,
+             "renderer": "ffmpeg", "fps": fps, "motion_plan": motion.model_dump() if motion else None,
+             "diagram_key": asset(diagram_task) if diagram_task else None,
              "diagram_data": {"$ref": diagram_task, "path": []} if diagram_task else None,
              "structured_visual": ({**visual_spec, "rows": ref(gate_task, "truth_table")}
                                    if gate_task and visual_spec else visual_spec),

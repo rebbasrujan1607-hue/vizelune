@@ -7,6 +7,7 @@ from ..contracts.common import Model
 from ..contracts.concepts import ConceptSpec
 from ..contracts.timelines import TimelineSpec
 from ..engines import inputs, media, quality, technical, visual
+from ..intelligence.director import MotionPlan
 from .registry import MODEL
 
 
@@ -90,6 +91,7 @@ class Animation(Model):
     layers: list[Layer] = Field(min_length=1, max_length=100)
     duration_us: int = Field(gt=0, le=30_000_000)
     fps: int = Field(default=24, ge=12, le=30)
+    motion_plan: MotionPlan | None = None
 
 
 class Subtitles(Model):
@@ -150,7 +152,7 @@ def invoke(request, context, arguments):
         return technical.mathematics(request, context, args.tree, args.operation, args.value)
     if cap == "animation_specification":
         return media.animation(request, context, [x.model_dump(exclude_none=True) for x in args.layers],
-                               args.duration_us, args.fps)
+                               args.duration_us, args.fps, args.motion_plan)
     if cap in ("mind_map_specification", "diagram_specification"):
         fn = visual.mind_map if cap == "mind_map_specification" else visual.diagram
         return fn(request, context, args.nodes, args.edges)
@@ -172,7 +174,8 @@ def invoke(request, context, arguments):
     if cap in ("composition_specification", "render_manifest"):
         fn = media.composition if cap == "composition_specification" else media.render
         options = {"renderer": args.renderer, "image_key": args.image_key,
-                   "diagram_data": args.diagram_data, "structured_visual": args.structured_visual} if cap == "render_manifest" else {}
+                   "diagram_data": args.diagram_data, "structured_visual": args.structured_visual,
+                   "motion_plan": args.motion_plan} if cap == "render_manifest" else {}
         return fn(request, context, args.timeline, [x.model_dump(exclude_none=True) for x in args.layers],
                   [x.model_dump() for x in args.cues], args.duration_us, audio_key=args.audio_key,
                   fps=args.fps, diagram_key=args.diagram_key, **options)

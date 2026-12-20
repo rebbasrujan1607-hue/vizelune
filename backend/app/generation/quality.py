@@ -5,6 +5,7 @@ import ast
 
 from ..intelligence.knowledge import key
 from ..intelligence.gate_lesson import gate_lesson, presentation, role_for
+from ..intelligence.director import MotionPlan, directed_narration
 from .pipeline import GenerationError, narration_text
 
 
@@ -75,6 +76,18 @@ def audit(plan, execution, results, renders):
         scene_tasks = [t for t in tasks.values() if t.scene_id == scene.scene_id]
         voice = next(t for t in scene_tasks if t.request.capability == "narration_specification")
         script = compact(voice.request.payload.content)
+        motion = MotionPlan.model_validate(manifest["motion_plan"]) if manifest.get("motion_plan") else None
+        if motion and motion.gate:
+            from ..engines.motion import gate_state
+            if not verify_gate(motion.gate, motion.rows):
+                raise GenerationError("The motion truth table is invalid.")
+            for i, row in enumerate(motion.rows):
+                if gate_state(motion, i)[-1] != row[-1]:
+                    raise GenerationError("A motion state conflicts with the gate table.")
+            checks.append({"scene_id": scene.scene_id, "check": "motion_gate_states",
+                           "state": "passed", "states": len(motion.rows)})
+        if motion and manifest["fps"] != 30:
+            raise GenerationError("Vector motion timing differs from the approved frame rate.")
         voice_data = results[voice.task_id]["data"]
         cues = manifest["cues"]
         previous, gaps = 0, []
@@ -86,8 +99,14 @@ def audit(plan, execution, results, renders):
         gaps.append(manifest["frames"] - previous)
         if any(not 0 <= layer["y"] < 280 for layer in manifest["layers"]):
             raise GenerationError("A visual layer exceeds the subtitle safe area.")
+        motion_events = []
+        if motion:
+            from ..engines.motion import event_schedule
+            motion_events = [{"frame": frame, "state_index": index} for frame, index in
+                             event_schedule(motion, manifest["frames"], cues)]
         audiovisual.append({"scene_id": scene.scene_id, "narration_us": voice_data["duration_us"],
             "frames": manifest["frames"], "fps": manifest["fps"], "cue_count": len(cues),
+            "motion_kind": motion.kind if motion else None, "motion_events": motion_events,
             "scene_padding_us": round(manifest["frames"] * 1_000_000 / manifest["fps"]) - voice_data["duration_us"],
             "cue_intervals_frames": [[c["start"], c["end"]] for c in cues],
             "max_caption_gap_frames": max(gaps), "caption_intervals_valid": True,
@@ -136,6 +155,8 @@ def audit(plan, execution, results, renders):
                         rendered, narrated, spec = presentation(blocks[cid], lesson)
                         if lesson or spec:
                             display, spoken = rendered, narrated
+                    if motion and motion.kind in ("stack", "linear") and ref.source_id == "src_primary":
+                        spoken = directed_narration(motion, spoken)
                     if spec:
                         actual = manifest.get("structured_visual") or {}
                         if any(actual.get(k) != v for k, v in spec.items()):

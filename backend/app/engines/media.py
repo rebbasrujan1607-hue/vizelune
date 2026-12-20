@@ -30,7 +30,8 @@ def verify_video(path, manifest, expect_audio=False):
     video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     audio = any(s["codec_type"] == "audio" for s in info["streams"])
     expected = Fraction(manifest["frames"], manifest["fps"])
-    size = (960, 540) if (manifest.get("structured_visual") or {}).get("gate") else (640, 360)
+    size = ((1920, 1080) if manifest.get("motion_plan") else
+            (960, 540) if (manifest.get("structured_visual") or {}).get("gate") else (640, 360))
     if (not video or (video["width"], video["height"]) != size
             or Fraction(video["r_frame_rate"]) != manifest["fps"]
             or abs(Fraction(video["duration"])-expected) > Fraction(1, manifest["fps"])
@@ -254,11 +255,17 @@ def render_scene(ctx, manifest, audio_key=None, diagram_key=None):
     return path
 
 
-def animation(request, context, layers, duration_us, fps=24):
+def animation(request, context, layers, duration_us, fps=24, motion_plan=None):
     def operation(req, ctx, publish):
         manifest = scene_manifest(layers, [], duration_us, fps)
-        path = render_scene(ctx, manifest)
-        publish(path, "animation", "mp4", "video/mp4", {"width": 640, "height": 360})
+        if motion_plan:
+            from .motion import render_motion
+            manifest["motion_plan"] = motion_plan.model_dump()
+            path = render_motion(ctx, motion_plan, manifest, None, ctx.destination("mp4"))
+        else:
+            path = render_scene(ctx, manifest)
+        size = (1920, 1080) if motion_plan else (640, 360)
+        publish(path, "animation", "mp4", "video/mp4", {"width": size[0], "height": size[1]})
         return {"manifest": manifest, "media": verify_video(path, manifest)}
     return run(request, context, "animation_specification", operation)
 
@@ -362,7 +369,8 @@ def synchronization(request, context, timeline: TimelineSpec, audio_key=None,
 
 
 def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, audio_key=None, fps=24,
-           diagram_key=None, renderer="remotion", image_key=None, diagram_data=None, structured_visual=None):
+           diagram_key=None, renderer="remotion", image_key=None, diagram_data=None, structured_visual=None,
+           motion_plan=None):
     def operation(req, ctx, publish):
         if timeline.timeline_id != req.payload.timeline_id or timeline.state == "planned":
             raise ExperimentError("Rendering requires the referenced resolved timeline")
@@ -373,7 +381,16 @@ def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, 
             if renderer != "ffmpeg" or image_key or diagram_key:
                 raise ExperimentError("Structured visuals require the local text renderer and a free panel")
             manifest["structured_visual"] = validate_visual(structured_visual)
-        if renderer == "ffmpeg":
+        if motion_plan:
+            from .motion import render_motion
+            if renderer != "ffmpeg" or image_key or diagram_key or diagram_data or not audio_key:
+                raise ExperimentError("Vector motion requires an independent narrated scene")
+            if motion_plan.gate and (not structured_visual or motion_plan.gate != manifest["structured_visual"]["gate"]
+                                     or motion_plan.rows != manifest["structured_visual"]["rows"]):
+                raise ExperimentError("Motion and simulation states differ")
+            manifest["motion_plan"] = motion_plan.model_dump()
+            path = render_motion(ctx, motion_plan, manifest, audio_key, ctx.destination("mp4"))
+        elif renderer == "ffmpeg":
             from .text_render import render_text
             if diagram_key and (diagram_key not in ctx.published or ctx.source(diagram_key).suffix != ".svg"):
                 raise ExperimentError("Only generated diagram assets may be rendered")
@@ -387,7 +404,8 @@ def render(request, context, timeline: TimelineSpec, layers, cues, duration_us, 
         else:
             raise ExperimentError("Unknown renderer")
         info = verify_video(path, manifest, bool(audio_key))
-        size = (960, 540) if (manifest.get("structured_visual") or {}).get("gate") else (640, 360)
+        size = ((1920, 1080) if motion_plan else
+                (960, 540) if (manifest.get("structured_visual") or {}).get("gate") else (640, 360))
         aid = publish(path, "video_segment", "mp4", "video/mp4", {"width": size[0], "height": size[1]})
         return {"asset_id": aid, "manifest": manifest, "media": info}
     return run(request, context, "render_manifest", operation)

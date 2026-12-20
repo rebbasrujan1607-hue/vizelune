@@ -10,6 +10,8 @@ Vizelune is an engine-first, LLM-on-demand platform for turning a mandatory past
 
 See [architecture](docs/ARCHITECTURE.md), [API purchasing checkpoint](docs/API_CHECKPOINT.md), and [development progress](docs/DEVELOPMENT_PROGRESS.md).
 
+The [vector motion upgrade](docs/motion/README.md) adds local, checked scene direction for supported gates, linear plots and stack traces. It is ready for visual review; subjective quality remains unverified.
+
 The versioned Phase 3 interchange models, schema export and validation boundaries are described in [contract overview](docs/contracts/OVERVIEW.md). The local pipeline compiles these contracts into E07 tasks.
 
 ## Requirements
@@ -27,6 +29,7 @@ From the repository root on macOS/Linux:
 python3.12 --version  # verified: Python 3.12.16
 python3.12 -m venv .venv312
 .venv312/bin/python -m pip install -r requirements.lock
+.venv312/bin/python -m pip install -r requirements-engines.txt
 cd frontend
 npm ci
 ```

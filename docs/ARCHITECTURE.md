@@ -115,3 +115,12 @@ Input → parse → scope and knowledge checks → conditional retrieval/researc
 The job API queues a single local worker. E01–E04 intake and planning retain source relationships; E06 and the Decision Engine produce a capability-aware plan. E07 schedules only the selected allowlisted adapters, including local voice, visual content, timelines, scene rendering and structural validation. E24 assembles validated scenes into a private MP4. Persisted output records track progress, coverage and diagnostics. See the [pipeline guide](generation/README.md) for supported inputs and operational limits.
 
 E05 enrichment and paid inference are not invoked. The Phase 7 budget ledger and Phase 8 semantic boundary remain separate. Local rendering and structural checks do not establish factual or educational correctness. V3.3, E01–E24 and contract version 1.0.0 remain the architecture baseline.
+
+## Vector scene direction
+
+The local director selects typed motion plans for checked Boolean gates, affine
+lines and bounded stack traces. E07 passes these plans to E23; E12 also supports
+the same vector renderer. Existing rendering paths remain available. The
+[motion guide](motion/README.md) documents tool evaluation, synchronization,
+validation boundaries, benchmarks and reproducible examples. No provider calls
+are required for these paths.

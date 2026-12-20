@@ -159,3 +159,12 @@ Phase 2 is closed for local development with developer approval. Phase 3 — Uni
 3. Final review and closure.
 
 Avoid intermediate approval checkpoints for routine work within an approved scope.
+
+## Vector motion and scene direction upgrade
+
+Implemented for review: native 1080p/30 fps vector scenes for supported gates,
+linear relationships and bounded stack traces. The original XOR and a comparable
+AND lesson rendered locally; decoded marker checks passed. The formula and stack
+visual probes were rendered and inspected. See the [motion verification guide](motion/README.md)
+for timings, tool evaluation, test results and limits. No paid inference occurred.
+Independent viewing and listening remain necessary for final quality acceptance.
