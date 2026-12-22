@@ -1,0 +1,482 @@
+[
+  {
+    "dimension": "subject",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "topic",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "subtopic",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "concept_category",
+    "role": "target",
+    "training_use": "target_proxy",
+    "field": "category",
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "prerequisite_knowledge",
+    "role": "target",
+    "training_use": "target_proxy",
+    "field": "objectives[].depends_on (within-plan only)",
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "concept_complexity",
+    "role": "derived",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "concept_relationships",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "factual_accuracy",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "learning_objectives",
+    "role": "target",
+    "training_use": "target_proxy",
+    "field": "objectives[].quote",
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "knowledge_depth",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "education_level",
+    "role": "input",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "difficulty_level",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "prior_knowledge",
+    "role": "input",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "learning_pace",
+    "role": "input",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "cognitive_load",
+    "role": "derived",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "common_misconceptions",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "terminology_difficulty",
+    "role": "derived",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "abstraction_level",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "language_proficiency",
+    "role": "input",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "expected_learning_outcomes",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "teaching_methodology",
+    "role": "target",
+    "training_use": "target_proxy",
+    "field": "objectives[].method",
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "explanation_sequence",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "concept_decomposition",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "analogy_selection",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "example_selection",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "counterexamples",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "practical_applications",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "progressive_disclosure",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "theoretical_explanation",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "step_by_step_demonstration",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "visualization_necessity",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "visualization_type",
+    "role": "target",
+    "training_use": "target_proxy",
+    "field": "objectives[].visualization",
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "animation_necessity",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "simulation_requirements",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "diagram_requirements",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "graph_requirements",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "mathematical_representation",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "code_visualization",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "spatial_relationships",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "visual_abstraction",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "scene_grouping",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "scene_duration",
+    "role": "derived",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "information_density",
+    "role": "derived",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "visual_hierarchy",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "object_continuity",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "transition_strategy",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "narration_style",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "explanation_pacing",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "audiovisual_alignment",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "accessibility",
+    "role": "target",
+    "training_use": "not_trained",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "objective_coverage",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "conceptual_correctness",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "logical_consistency",
+    "role": "measured",
+    "training_use": "deterministic_only",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "mathematical_correctness",
+    "role": "measured",
+    "training_use": "deterministic_only",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "code_execution_correctness",
+    "role": "measured",
+    "training_use": "deterministic_only",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "source_fidelity",
+    "role": "measured",
+    "training_use": "deterministic_only",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "explanation_clarity",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "visual_correctness",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "redundancy_detection",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  },
+  {
+    "dimension": "pedagogical_effectiveness",
+    "role": "measured",
+    "training_use": "human_or_independent_evidence",
+    "field": null,
+    "unknown": "Use unknown when evidence is insufficient; never infer a learner trait.",
+    "not_applicable": "Use not_applicable only when the dimension does not apply."
+  }
+]

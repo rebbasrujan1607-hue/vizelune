@@ -2,6 +2,8 @@
 
 For the subsequent isolated smoke model and expanded dataset, see
 [dataset engineering and baseline training](dataset_training_v2.md). The
+subsequent [pretrained benchmark and trace work](pretrained_v3.md) evaluates
+local Qwen without fine-tuning or production integration. The
 foundation results below describe the earlier untrained stage.
 
 VEIM is an offline proposal and evaluation subsystem. It is **not trained**,

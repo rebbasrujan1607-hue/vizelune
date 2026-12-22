@@ -210,3 +210,11 @@ the 49 original examples and an isolated TF-IDF/logistic regression smoke model.
 The model underperforms the rules on these small holdouts and misses unsupported
 capabilities. No production integration, expert review or paid inference occurred.
 See [training and evaluation](veim/dataset_training_v2.md). Test 2 remains paused.
+
+## VEIM pretrained benchmark and execution traces
+
+The local Qwen benchmark validated 40/68 main blueprint drafts; its results do
+not establish educational generalization. Three bounded trace demonstrations
+passed decoded marker checks. Candidate training data is prepared but untrained
+and lacks independent expert review. No paid requests or production integration
+occurred. See [the benchmark report](veim/pretrained_v3.md). Test 2 remains paused.

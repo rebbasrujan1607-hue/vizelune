@@ -1,0 +1,669 @@
+{
+  "scope": "trusted synthetic fixtures; no source execution",
+  "demos": {
+    "scan": {
+      "path": "storage/veim/trace_demos_v3_final/scan.mp4",
+      "render": {
+        "seconds": 0.19711445801658556,
+        "frames": 63,
+        "fps": 15,
+        "sha256": "8a806bf7e40274ce9bc5b9c380f83aadac87401f927d8dc0b102f3aedec61bcd"
+      },
+      "validation": {
+        "states_checked": 7,
+        "pixel_checks": 91,
+        "state": "passed",
+        "scope": "marker pixels at event boundaries; text and between-frame semantics not verified"
+      },
+      "syntax_evidence": {
+        "engine": "E08",
+        "syntax_errors": false,
+        "scope": "syntax only; trace semantics checked separately"
+      },
+      "final_counts": {
+        "compare": 3,
+        "move": 2,
+        "highlight": 1
+      },
+      "media": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "duration": "4.200000"
+        }
+      ],
+      "trace": {
+        "version": "1.0.0",
+        "title": "Sequential scan: find 3",
+        "elements": [
+          {
+            "id": "item_0",
+            "value": 4
+          },
+          {
+            "id": "item_1",
+            "value": 8
+          },
+          {
+            "id": "item_2",
+            "value": 3
+          },
+          {
+            "id": "item_3",
+            "value": 6
+          }
+        ],
+        "pointers": {
+          "i": 0
+        },
+        "source_lines": [
+          "target = 3",
+          "for i in range(len(a)):",
+          "    if a[i] == target:",
+          "        break"
+        ],
+        "steps": [
+          {
+            "op": "compare",
+            "line": 2,
+            "indices": [
+              0,
+              2
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "greater"
+          },
+          {
+            "op": "move",
+            "line": 1,
+            "indices": [
+              1
+            ],
+            "pointer": "i",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 2,
+            "indices": [
+              1,
+              2
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "greater"
+          },
+          {
+            "op": "move",
+            "line": 1,
+            "indices": [
+              2
+            ],
+            "pointer": "i",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 2,
+            "indices": [
+              2,
+              2
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "equal"
+          },
+          {
+            "op": "highlight",
+            "line": 3,
+            "indices": [],
+            "pointer": null,
+            "bounds": null,
+            "result": null
+          }
+        ]
+      }
+    },
+    "selection": {
+      "path": "storage/veim/trace_demos_v3_final/selection.mp4",
+      "render": {
+        "seconds": 0.7395617500296794,
+        "frames": 252,
+        "fps": 15,
+        "sha256": "f180041ed91d9f84da6ed9c4db77d98cb352aef40ffaea1e1936ab3804d6c1d3"
+      },
+      "validation": {
+        "states_checked": 28,
+        "pixel_checks": 588,
+        "state": "passed",
+        "scope": "marker pixels at event boundaries; text and between-frame semantics not verified"
+      },
+      "syntax_evidence": {
+        "engine": "E08",
+        "syntax_errors": false,
+        "scope": "syntax only; trace semantics checked separately"
+      },
+      "final_counts": {
+        "move": 16,
+        "range": 4,
+        "compare": 6,
+        "swap": 1
+      },
+      "media": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "duration": "16.800000"
+        }
+      ],
+      "trace": {
+        "version": "1.0.0",
+        "title": "Selection sort: grow the sorted prefix",
+        "elements": [
+          {
+            "id": "item_0",
+            "value": 7
+          },
+          {
+            "id": "item_1",
+            "value": 2
+          },
+          {
+            "id": "item_2",
+            "value": 5
+          },
+          {
+            "id": "item_3",
+            "value": 1
+          }
+        ],
+        "pointers": {
+          "i": 0,
+          "j": 0,
+          "m": 0
+        },
+        "source_lines": [
+          "for i in range(len(a)):",
+          "    m = i",
+          "    for j in range(i + 1, len(a)):",
+          "        if a[j] < a[m]:",
+          "            m = j",
+          "    a[i], a[m] = a[m], a[i]"
+        ],
+        "steps": [
+          {
+            "op": "move",
+            "line": 0,
+            "indices": [
+              0
+            ],
+            "pointer": "i",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 1,
+            "indices": [
+              0
+            ],
+            "pointer": "m",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              0,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 2,
+            "indices": [
+              1
+            ],
+            "pointer": "j",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 3,
+            "indices": [
+              1,
+              0
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "less"
+          },
+          {
+            "op": "move",
+            "line": 4,
+            "indices": [
+              1
+            ],
+            "pointer": "m",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 2,
+            "indices": [
+              2
+            ],
+            "pointer": "j",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 3,
+            "indices": [
+              2,
+              1
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "greater"
+          },
+          {
+            "op": "move",
+            "line": 2,
+            "indices": [
+              3
+            ],
+            "pointer": "j",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 3,
+            "indices": [
+              3,
+              1
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "less"
+          },
+          {
+            "op": "move",
+            "line": 4,
+            "indices": [
+              3
+            ],
+            "pointer": "m",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "swap",
+            "line": 5,
+            "indices": [
+              0,
+              3
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 0,
+            "indices": [
+              1
+            ],
+            "pointer": "i",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 1,
+            "indices": [
+              1
+            ],
+            "pointer": "m",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              1,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 2,
+            "indices": [
+              2
+            ],
+            "pointer": "j",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 3,
+            "indices": [
+              2,
+              1
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "greater"
+          },
+          {
+            "op": "move",
+            "line": 2,
+            "indices": [
+              3
+            ],
+            "pointer": "j",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 3,
+            "indices": [
+              3,
+              1
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "greater"
+          },
+          {
+            "op": "move",
+            "line": 0,
+            "indices": [
+              2
+            ],
+            "pointer": "i",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 1,
+            "indices": [
+              2
+            ],
+            "pointer": "m",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              2,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 2,
+            "indices": [
+              3
+            ],
+            "pointer": "j",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "compare",
+            "line": 3,
+            "indices": [
+              3,
+              2
+            ],
+            "pointer": null,
+            "bounds": null,
+            "result": "greater"
+          },
+          {
+            "op": "move",
+            "line": 0,
+            "indices": [
+              3
+            ],
+            "pointer": "i",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 1,
+            "indices": [
+              3
+            ],
+            "pointer": "m",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              3,
+              4
+            ],
+            "result": null
+          }
+        ]
+      }
+    },
+    "queue": {
+      "path": "storage/veim/trace_demos_v3_final/queue.mp4",
+      "render": {
+        "seconds": 0.30397037498187274,
+        "frames": 117,
+        "fps": 15,
+        "sha256": "0d4cf76f1c7d5a0f8ce969118a2f28b08b73e98a72d5bf9f091700d5b71725c5"
+      },
+      "validation": {
+        "states_checked": 13,
+        "pixel_checks": 169,
+        "state": "passed",
+        "scope": "marker pixels at event boundaries; text and between-frame semantics not verified"
+      },
+      "syntax_evidence": {
+        "engine": "E08",
+        "syntax_errors": false,
+        "scope": "syntax only; trace semantics checked separately"
+      },
+      "final_counts": {
+        "highlight": 4,
+        "range": 4,
+        "move": 4
+      },
+      "media": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "duration": "7.800000"
+        }
+      ],
+      "trace": {
+        "version": "1.0.0",
+        "title": "Queue: consume items in arrival order",
+        "elements": [
+          {
+            "id": "item_0",
+            "value": 4
+          },
+          {
+            "id": "item_1",
+            "value": 8
+          },
+          {
+            "id": "item_2",
+            "value": 3
+          },
+          {
+            "id": "item_3",
+            "value": 6
+          }
+        ],
+        "pointers": {
+          "front": 0
+        },
+        "source_lines": [
+          "front = 0",
+          "while front < len(a):",
+          "    item = a[front]",
+          "    front += 1"
+        ],
+        "steps": [
+          {
+            "op": "highlight",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 3,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              1,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 3,
+            "indices": [
+              1
+            ],
+            "pointer": "front",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "highlight",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 3,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              2,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 3,
+            "indices": [
+              2
+            ],
+            "pointer": "front",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "highlight",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 3,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              3,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 3,
+            "indices": [
+              3
+            ],
+            "pointer": "front",
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "highlight",
+            "line": 2,
+            "indices": [],
+            "pointer": null,
+            "bounds": null,
+            "result": null
+          },
+          {
+            "op": "range",
+            "line": 3,
+            "indices": [],
+            "pointer": null,
+            "bounds": [
+              4,
+              4
+            ],
+            "result": null
+          },
+          {
+            "op": "move",
+            "line": 3,
+            "indices": [
+              4
+            ],
+            "pointer": "front",
+            "bounds": null,
+            "result": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "scope": "explicit source-linked synthetic labels only",
+  "cases": [
+    {
+      "id": "dep_fraction",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 1,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 0,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "dep_force",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 1,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 0,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "dep_loop",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 1,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 0,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "dep_cells",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 1,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 0,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "mis_zero",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 0,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 1,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "mis_mass",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 0,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 1,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "mis_probability",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 0,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 1,
+      "misconceptions_extra": 0
+    },
+    {
+      "id": "mis_bond",
+      "valid": false,
+      "validation_failure": "draft_schema",
+      "dependencies_correct": 0,
+      "dependencies_total": 0,
+      "misconceptions_correct": 0,
+      "misconceptions_expected": 1,
+      "misconceptions_extra": 0
+    }
+  ],
+  "totals": {
+    "dependencies_correct": 0,
+    "dependencies_total": 4,
+    "misconceptions_correct": 0,
+    "misconceptions_expected": 4,
+    "misconceptions_extra": 0
+  }
+}

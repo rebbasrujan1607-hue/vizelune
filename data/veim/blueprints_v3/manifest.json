@@ -1,0 +1,85 @@
+{
+  "counts": {
+    "train": 99,
+    "validation": 40
+  },
+  "excluded": {
+    "database_index_1": "Query-dependent behavior is oversimplified.",
+    "distance_plot_2": "Axis units alone do not establish a distance plot.",
+    "energy_3": "Measurement sequence omits the energy formula.",
+    "fraction_addition_3": "Numerator definition does not teach addition.",
+    "linear_equation_2": "Calculation lacks an expression and value.",
+    "network_links_2": "No concrete graph is provided.",
+    "queue_1": "Related family crosses original splits.",
+    "queue_2": "Related family crosses original splits.",
+    "queue_3": "Related family crosses original splits.",
+    "stack_1": "Related family crosses original splits.",
+    "stack_2": "Related family crosses original splits.",
+    "stack_3": "Related family crosses original splits."
+  },
+  "review": {
+    "train": {
+      "author_checked": 15,
+      "unreviewed": 84
+    },
+    "validation": {
+      "author_checked": 7,
+      "unreviewed": 33
+    }
+  },
+  "row_label_corrections": {
+    "atom_number_2": [
+      "example",
+      "worked_example",
+      "text"
+    ],
+    "conditional_probability_2": [
+      "definition",
+      "definition",
+      "text"
+    ],
+    "fraction_reciprocal_2": [
+      "example",
+      "worked_example",
+      "text"
+    ],
+    "percent_change_2": [
+      "example",
+      "worked_example",
+      "text"
+    ],
+    "ratio_unit_2": [
+      "example",
+      "worked_example",
+      "text"
+    ],
+    "sample_bias_2": [
+      "example",
+      "worked_example",
+      "text"
+    ],
+    "spring_force_2": [
+      "definition",
+      "definition",
+      "text"
+    ],
+    "triangle_area_2": [
+      "example",
+      "worked_example",
+      "text"
+    ],
+    "variance_calc_2": [
+      "example",
+      "worked_example",
+      "text"
+    ]
+  },
+  "sha256": {
+    "train.jsonl": "9a88e4eb38b24f2491dd00fb9349ff9223e634335138c1e4cd479769e87cfeb7",
+    "train_reference.jsonl": "ec0da0a95570191e557947b69756207f8e784f3b5aa0274330a42fca7f611c5a",
+    "valid.jsonl": "1587ad0f37494fa987ef64f6656fb4d0923ed9ebcd18736fc2d8f402aa08f090",
+    "validation_reference.jsonl": "da6c6a5663c86a446caf8183677ec9f47e92f022cd428839bd4fc9bb0e66229c"
+  },
+  "status": "candidate_only_no_training",
+  "version": "3.0.0"
+}

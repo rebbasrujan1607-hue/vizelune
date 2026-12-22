@@ -11,6 +11,39 @@ class EvidenceCheck(Model):
     evidence: list[str] = Field(default_factory=list)
 
 
+def assess_trace_requirement(blueprint, objective_id, trace=None, video=None):
+    """Experimental E21 gate for objectives explicitly requiring a dynamic trace.
+
+    Only trusted local trace/video inputs belong here. Source links and decoded
+    markers are necessary evidence, not proof of pedagogical or factual quality.
+    """
+    from .trace import Trace
+    from .trace_render import validate
+
+    def result(state, message):
+        return EvidenceCheck(criterion="rendered_trace", state=state, evidence=[message])
+
+    blueprint = type(blueprint).model_validate(blueprint.model_dump())
+    objective = next((o for o in blueprint.objectives if o.id == objective_id), None)
+    if objective is None:
+        return result("failed", "Unknown objective.")
+    if "code_trace" not in objective.required_capabilities:
+        return result("not_applicable", "Objective does not explicitly require a code trace.")
+    if trace is None or video is None:
+        return result("failed", "A source-linked trace and decoded video are required; text is insufficient.")
+    try:
+        trace = Trace.model_validate(trace)
+        source = "\n".join(trace.source_lines)
+        if not source.strip() or not any(source in blueprint.source[s.start:s.end] for s in objective.evidence):
+            return result("failed", "Trace source is not linked to this objective's evidence.")
+        checked = validate(trace, video)
+    except (ValueError, OSError, RuntimeError):
+        return result("failed", "Trace or decoded video validation failed.")
+    if checked.get("state") != "passed":
+        return result("failed", "Decoded validation did not pass.")
+    return result("passed", f"Decoded {checked['states_checked']} event boundaries; semantics and teaching remain unverified.")
+
+
 def missing_example(text, spans, instructions=""):
     directions = "\n".join([instructions, *(text[s.start:s.end] for s in spans if s.kind == "instruction")])
     content = "\n".join(text[s.start:s.end] for s in spans if s.kind in ("content", "code"))

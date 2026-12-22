@@ -167,3 +167,8 @@ retain their existing responsibilities.
 The [dataset and smoke training experiment](veim/dataset_training_v2.md) adds
 an isolated CPU classifier and unreviewed expansion. Its predictions cannot
 authorize execution or replace deterministic checks; no application loader exists.
+
+The [pretrained benchmark](veim/pretrained_v3.md) adds a local MLX evaluation
+and bounded trace evidence adapters at the E08/E09/E12/E20/E21/E22 boundaries.
+These are experimental and are not registered with the production executor.
+Model drafts require source validation and review; they cannot authorize tasks.

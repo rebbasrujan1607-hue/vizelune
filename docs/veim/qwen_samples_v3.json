@@ -1,0 +1,178 @@
+[
+  {
+    "id": "mod_remainder",
+    "valid": false,
+    "error": "ValidationError"
+  },
+  {
+    "id": "multiplexer",
+    "valid": true,
+    "blueprint": {
+      "version": "1.0.0",
+      "source": "A two-input multiplexer routes one of two data inputs to its output according to a select bit. A diagram shows the select line and both data links.",
+      "instructions": "",
+      "intent": "content",
+      "spans": [
+        {
+          "start": 0,
+          "end": 147,
+          "kind": "content"
+        }
+      ],
+      "learner_assumptions": [],
+      "misconceptions": [],
+      "requested_capabilities": [],
+      "objectives": [
+        {
+          "id": "obj_0",
+          "outcome": "Defines the function of a two-input multiplexer.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 147,
+              "kind": "content"
+            }
+          ],
+          "method": "definition",
+          "visualization": "text",
+          "animation": "unknown",
+          "worked_example": null,
+          "prerequisites": [],
+          "required_capabilities": [
+            "screen_content",
+            "diagram_specification"
+          ],
+          "correctness_evidence": [],
+          "confidence": "low"
+        },
+        {
+          "id": "obj_1",
+          "outcome": "Illustrates the physical components of a multiplexer.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 147,
+              "kind": "content"
+            }
+          ],
+          "method": "diagram",
+          "visualization": "diagram",
+          "animation": "unknown",
+          "worked_example": null,
+          "prerequisites": [
+            "obj_0"
+          ],
+          "required_capabilities": [
+            "screen_content",
+            "diagram_specification"
+          ],
+          "correctness_evidence": [],
+          "confidence": "low"
+        }
+      ],
+      "scene_requirements": [
+        {
+          "objective_ids": [
+            "obj_0"
+          ],
+          "visual": "text",
+          "state_evidence_required": false
+        },
+        {
+          "objective_ids": [
+            "obj_1"
+          ],
+          "visual": "diagram",
+          "state_evidence_required": false
+        }
+      ],
+      "unresolved": [],
+      "status": "needs_review",
+      "factual_correctness": "unverified"
+    }
+  },
+  {
+    "id": "catalyst",
+    "valid": true,
+    "blueprint": {
+      "version": "1.0.0",
+      "source": "A catalyst offers a reaction pathway with a lower activation barrier. It does not change the equilibrium constant at a fixed temperature.",
+      "instructions": "",
+      "intent": "content",
+      "spans": [
+        {
+          "start": 0,
+          "end": 137,
+          "kind": "content"
+        }
+      ],
+      "learner_assumptions": [],
+      "misconceptions": [],
+      "requested_capabilities": [],
+      "objectives": [
+        {
+          "id": "obj_0",
+          "outcome": "Students understand that catalysts provide an alternative reaction pathway with reduced activation energy.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 137,
+              "kind": "content"
+            }
+          ],
+          "method": "definition",
+          "visualization": "text",
+          "animation": "unknown",
+          "worked_example": null,
+          "prerequisites": [],
+          "required_capabilities": [
+            "screen_content",
+            "math_calculation"
+          ],
+          "correctness_evidence": [],
+          "confidence": "low"
+        },
+        {
+          "id": "obj_1",
+          "outcome": "Students recognize that catalysts do not affect the position of equilibrium in a reversible reaction.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 137,
+              "kind": "content"
+            }
+          ],
+          "method": "definition",
+          "visualization": "text",
+          "animation": "unknown",
+          "worked_example": null,
+          "prerequisites": [],
+          "required_capabilities": [
+            "screen_content"
+          ],
+          "correctness_evidence": [],
+          "confidence": "low"
+        }
+      ],
+      "scene_requirements": [
+        {
+          "objective_ids": [
+            "obj_0"
+          ],
+          "visual": "text",
+          "state_evidence_required": false
+        },
+        {
+          "objective_ids": [
+            "obj_1"
+          ],
+          "visual": "text",
+          "state_evidence_required": false
+        }
+      ],
+      "unresolved": [],
+      "status": "needs_review",
+      "factual_correctness": "unverified"
+    }
+  }
+]
