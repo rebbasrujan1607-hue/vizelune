@@ -1,5 +1,9 @@
 # VEIM V1.0 foundation (experimental)
 
+For the subsequent isolated smoke model and expanded dataset, see
+[dataset engineering and baseline training](dataset_training_v2.md). The
+foundation results below describe the earlier untrained stage.
+
 VEIM is an offline proposal and evaluation subsystem. It is **not trained**,
 connected to production generation, or an additional logical engine. V3.3,
 E01–E24, contract 1.0.0, the UI and the accepted XOR baseline remain unchanged.

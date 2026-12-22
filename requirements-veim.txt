@@ -1,0 +1,6 @@
+# Optional, offline experiment only; not required by the application.
+scikit-learn==1.8.0
+scipy==1.17.1
+numpy==2.5.5
+joblib==1.6.0
+threadpoolctl==3.6.0

@@ -202,3 +202,11 @@ blueprints, a synthetic seed and reproducible structural benchmarks. The
 [VEIM report](veim/README.md) records the Binary Search diagnosis, capability
 gaps, hardware and training prerequisites. No paid inference or production
 integration occurred; Test 2 remains paused.
+
+## VEIM dataset and baseline experiment
+
+Added 168 unreviewed synthetic examples, a separate challenge set, an audit of
+the 49 original examples and an isolated TF-IDF/logistic regression smoke model.
+The model underperforms the rules on these small holdouts and misses unsupported
+capabilities. No production integration, expert review or paid inference occurred.
+See [training and evaluation](veim/dataset_training_v2.md). Test 2 remains paused.

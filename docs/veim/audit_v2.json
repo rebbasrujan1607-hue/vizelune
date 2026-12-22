@@ -1,0 +1,940 @@
+{
+  "dimension_coverage": {
+    "explicit_or_proxied": [
+      "subject",
+      "concept_category",
+      "teaching_methodology",
+      "visualization_type"
+    ],
+    "other_dimensions": "Not independently annotated; capability lists are separate from the 60 dimensions."
+  },
+  "distribution": {
+    "cross_split_token_overlap_flags": [],
+    "exact_duplicate_sources": 0,
+    "families": 73,
+    "related_group_split_conflicts": {
+      "linear_containers": [
+        "train",
+        "validation"
+      ]
+    },
+    "review_status": {
+      "author_checked": 49,
+      "unreviewed": 168
+    },
+    "rows": 217,
+    "splits": {
+      "acceptance": 19,
+      "test": 48,
+      "train": 105,
+      "validation": 45
+    },
+    "subjects": {
+      "biology": 24,
+      "chemistry": 21,
+      "computing": 40,
+      "digital_electronics": 18,
+      "economics": 3,
+      "general_education": 18,
+      "mathematics": 39,
+      "physics": 33,
+      "statistics": 21
+    }
+  },
+  "probes": [
+    {
+      "expected_flags": [
+        "needs_content"
+      ],
+      "id": "request",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_content",
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "needs_content",
+        "worked_example"
+      ],
+      "id": "request_example",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_content",
+        "unverified_truth",
+        "worked_example"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "worked_example"
+      ],
+      "id": "missing_example",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth",
+        "worked_example"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [],
+      "id": "has_example",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "contradiction"
+      ],
+      "id": "opposition",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "contradiction",
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "unverified_truth"
+      ],
+      "id": "false_math",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "unverified_truth"
+      ],
+      "id": "false_gate",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "arbitrary_code",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "code_trace"
+      ]
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "calculate",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "math_calculation"
+      ]
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "draw_graph",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "graph_specification"
+      ]
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "animate",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "animation_specification"
+      ]
+    },
+    {
+      "expected_flags": [
+        "needs_content"
+      ],
+      "id": "unclosed_fence",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_content",
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [],
+      "id": "sequence",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "needs_content"
+      ],
+      "id": "implicit_request",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_content",
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "needs_content"
+      ],
+      "id": "unsupported",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_content",
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "unverified_truth"
+      ],
+      "id": "false_fraction",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "contradiction"
+      ],
+      "id": "false_sequence",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "contradiction",
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "missing_trace",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "code_trace"
+      ]
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "missing_formula",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "math_calculation"
+      ]
+    },
+    {
+      "expected_flags": [
+        "needs_capability"
+      ],
+      "id": "missing_nodes",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "needs_capability",
+        "unverified_truth"
+      ],
+      "required_capabilities": [
+        "diagram_specification"
+      ]
+    },
+    {
+      "expected_flags": [
+        "unverified_truth"
+      ],
+      "id": "false_cause",
+      "missing_capabilities": [],
+      "missing_flags": [],
+      "observed_flags": [
+        "unverified_truth"
+      ],
+      "required_capabilities": []
+    }
+  ],
+  "review": "automated checks and author observations only; no independent expert review",
+  "seed_audit": [
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "fraction_addition",
+      "id": "fraction_addition_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "fraction_addition",
+      "id": "fraction_addition_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request for a procedure, not a worked explanation.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "fraction_addition",
+      "id": "fraction_addition_3",
+      "intent": "content",
+      "method": "worked_example",
+      "note": "Defines numerator; does not demonstrate addition. Topic drift.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "stack",
+      "id": "stack_1",
+      "intent": "content",
+      "method": "sequence",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "stack",
+      "id": "stack_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "stack",
+      "id": "stack_3",
+      "intent": "mixed",
+      "method": "comparison",
+      "note": "Comparison introduces queue; group with queue to prevent leakage.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "heat_transfer",
+      "id": "heat_transfer_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "heat_transfer",
+      "id": "heat_transfer_2",
+      "intent": "mixed",
+      "method": "definition",
+      "note": "Request plus a directional claim; conduction can occur without bulk motion.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "heat_transfer",
+      "id": "heat_transfer_3",
+      "intent": "content",
+      "method": "sequence",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "cell_membrane",
+      "id": "cell_membrane_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "cell_membrane",
+      "id": "cell_membrane_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "cell_membrane",
+      "id": "cell_membrane_3",
+      "intent": "content",
+      "method": "comparison",
+      "note": "Cell walls and membranes have different roles; both may affect passage.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "formula",
+      "factual_status": "not_independently_verified",
+      "family": "linear_equation",
+      "id": "linear_equation_1",
+      "intent": "content",
+      "method": "formula",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "linear_equation",
+      "id": "linear_equation_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "No expression or value is supplied; calculation cannot be checked.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "formula",
+      "factual_status": "not_independently_verified",
+      "family": "linear_equation",
+      "id": "linear_equation_3",
+      "intent": "content",
+      "method": "formula",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "code_analysis"
+      ],
+      "category": "other",
+      "factual_status": "not_independently_verified",
+      "family": "list_syntax",
+      "id": "list_syntax_1",
+      "intent": "content",
+      "method": "code",
+      "note": "Code creates and appends to a list; syntax analysis is not execution proof.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "code_analysis"
+      ],
+      "category": "other",
+      "factual_status": "not_independently_verified",
+      "family": "list_syntax",
+      "id": "list_syntax_2",
+      "intent": "mixed",
+      "method": "code",
+      "note": "Request plus code; assignment alone does not explain execution.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "code_trace"
+      ],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "list_syntax",
+      "id": "list_syntax_3",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "probability",
+      "id": "probability_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "probability",
+      "id": "probability_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "probability",
+      "id": "probability_3",
+      "intent": "content",
+      "method": "worked_example",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "queue",
+      "id": "queue_1",
+      "intent": "content",
+      "method": "sequence",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "queue",
+      "id": "queue_2",
+      "intent": "mixed",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "queue",
+      "id": "queue_3",
+      "intent": "content",
+      "method": "comparison",
+      "note": "Comparison introduces stack; excluded from scored holdouts if stack is in training.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "energy",
+      "id": "energy_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "energy",
+      "id": "energy_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "energy",
+      "id": "energy_3",
+      "intent": "content",
+      "method": "sequence",
+      "note": "Measurement steps omit the kinetic-energy formula and assumptions.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "evaporation",
+      "id": "evaporation_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "evaporation",
+      "id": "evaporation_2",
+      "intent": "mixed",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "evaporation",
+      "id": "evaporation_3",
+      "intent": "content",
+      "method": "comparison",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "database_index",
+      "id": "database_index_1",
+      "intent": "content",
+      "method": "sequence",
+      "note": "Simplified lookup; index use and record access depend on the query and engine.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "database_index",
+      "id": "database_index_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "database_index",
+      "id": "database_index_3",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "comparison",
+      "factual_status": "not_independently_verified",
+      "family": "geometric_similarity",
+      "id": "geometric_similarity_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Correct for corresponding triangle parts; correspondence matters.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "comparison",
+      "factual_status": "not_independently_verified",
+      "family": "geometric_similarity",
+      "id": "geometric_similarity_2",
+      "intent": "content",
+      "method": "worked_example",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "comparison",
+      "factual_status": "not_independently_verified",
+      "family": "geometric_similarity",
+      "id": "geometric_similarity_3",
+      "intent": "mixed",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "xor_reserved",
+      "id": "xor_reserved_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Truth rule is correct for two binary inputs; acceptance only.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "xor_reserved",
+      "id": "xor_reserved_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; acceptance only.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "process",
+      "factual_status": "not_independently_verified",
+      "family": "binary_search_reserved",
+      "id": "binary_search_reserved_1",
+      "intent": "content",
+      "method": "sequence",
+      "note": "Assumes sorted input and a valid comparison; no actual trace. Acceptance only.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "binary_search_reserved",
+      "id": "binary_search_reserved_2",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; acceptance only.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "market_prices",
+      "id": "market_prices_1",
+      "intent": "content",
+      "method": "definition",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "screen_content"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "market_prices",
+      "id": "market_prices_2",
+      "intent": "content",
+      "method": "comparison",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "market_prices",
+      "id": "market_prices_3",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "graph_specification"
+      ],
+      "category": "other",
+      "factual_status": "not_independently_verified",
+      "family": "distance_plot",
+      "id": "distance_plot_1",
+      "intent": "content",
+      "method": "graph",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "graph_specification"
+      ],
+      "category": "other",
+      "factual_status": "not_independently_verified",
+      "family": "distance_plot",
+      "id": "distance_plot_2",
+      "intent": "content",
+      "method": "graph",
+      "note": "Axes do not alone identify a distance plot; context is missing.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "distance_plot",
+      "id": "distance_plot_3",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "diagram_specification"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "network_links",
+      "id": "network_links_1",
+      "intent": "content",
+      "method": "diagram",
+      "note": "Plausible within the stated scope; annotation describes a teaching choice, not proof of correctness.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [
+        "diagram_specification"
+      ],
+      "category": "definition",
+      "factual_status": "not_independently_verified",
+      "family": "network_links",
+      "id": "network_links_2",
+      "intent": "content",
+      "method": "diagram",
+      "note": "Nodes and edges are described, but no concrete graph is supplied.",
+      "source_evidence_exact": true
+    },
+    {
+      "capabilities": [],
+      "category": "unknown",
+      "factual_status": "not_independently_verified",
+      "family": "network_links",
+      "id": "network_links_3",
+      "intent": "instruction_only",
+      "method": null,
+      "note": "Request only; no educational content supplied.",
+      "source_evidence_exact": true
+    }
+  ],
+  "version": "2.0.0"
+}

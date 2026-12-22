@@ -33,6 +33,9 @@ storage/
 *.safetensors
 *.onnx
 *.ckpt
+*.joblib
+*.pkl
+*.pickle
 *.mp4
 *.wav
 *.webm

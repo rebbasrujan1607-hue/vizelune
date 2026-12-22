@@ -3,7 +3,7 @@ import re
 from .contracts import Blueprint, Objective, SceneRequirement, Span
 
 # Anchor to a directive, rather than treating every occurrence of 'explain' as intent.
-DIRECTIVE = re.compile(r"(?i)^\s*(?:please\s+)?(?:explain|describe|teach|show|demonstrate|illustrate|compare|calculate|derive|create|generate|make|visualize|trace|draw|render|run|execute|simulate|animate|give|list|solve|find|write|differentiate|integrate)\b")
+DIRECTIVE = re.compile(r"(?i)^\s*(?:(?:please\s+)?(?:explain|describe|teach|show|demonstrate|illustrate|compare|calculate|derive|create|generate|make|visualize|trace|draw|render|run|execute|simulate|animate|give|list|solve|find|write|differentiate|integrate)\b|(?:a|an)\s+(?:lesson|explanation|demonstration|tutorial)\s+(?:on|about|of)\b[^\n]*\bplease[.!]?\s*$)")
 HEADING = re.compile(r"^\s{0,3}#{1,6}\s")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 

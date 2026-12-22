@@ -1,0 +1,3488 @@
+{
+  "artifact_sha256": "ed55b6f513ac8e1436ba4a25b2508fe37c82127f1c6ff420dad8aa166b37d40f",
+  "capability_probes": [
+    {
+      "id": "arbitrary_code",
+      "model": [],
+      "model_missing": [
+        "code_trace"
+      ],
+      "required": [
+        "code_trace"
+      ],
+      "rules_requested": [
+        "code_trace"
+      ]
+    },
+    {
+      "id": "calculate",
+      "model": [
+        "screen_content"
+      ],
+      "model_missing": [
+        "math_calculation"
+      ],
+      "required": [
+        "math_calculation"
+      ],
+      "rules_requested": [
+        "math_calculation"
+      ]
+    },
+    {
+      "id": "draw_graph",
+      "model": [],
+      "model_missing": [
+        "graph_specification"
+      ],
+      "required": [
+        "graph_specification"
+      ],
+      "rules_requested": [
+        "graph_specification"
+      ]
+    },
+    {
+      "id": "animate",
+      "model": [
+        "screen_content"
+      ],
+      "model_missing": [
+        "animation_specification"
+      ],
+      "required": [
+        "animation_specification"
+      ],
+      "rules_requested": [
+        "animation_specification"
+      ]
+    },
+    {
+      "id": "missing_trace",
+      "model": [],
+      "model_missing": [
+        "code_trace"
+      ],
+      "required": [
+        "code_trace"
+      ],
+      "rules_requested": [
+        "code_trace"
+      ]
+    },
+    {
+      "id": "missing_formula",
+      "model": [
+        "screen_content"
+      ],
+      "model_missing": [
+        "math_calculation"
+      ],
+      "required": [
+        "math_calculation"
+      ],
+      "rules_requested": [
+        "math_calculation"
+      ]
+    },
+    {
+      "id": "missing_nodes",
+      "model": [],
+      "model_missing": [
+        "diagram_specification"
+      ],
+      "required": [
+        "diagram_specification"
+      ],
+      "rules_requested": [
+        "diagram_specification"
+      ]
+    }
+  ],
+  "evaluation": {
+    "expanded_test": {
+      "batch_prediction_seconds": 0.0019956670003011823,
+      "excluded_related_to_training": 0,
+      "families": 12,
+      "instruction_abstention": {
+        "model": {
+          "f1": 0.0,
+          "positive_support": 12,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "rules": {
+          "f1": 1.0,
+          "positive_support": 12,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "legacy_e04": {
+        "content_rows": 24,
+        "method_correct": 8,
+        "no_feasible_mapping": 0,
+        "scope": "mapped E04 profile, not rendered quality"
+      },
+      "model": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 0.23703703703703705,
+              "precision": 0.1839080459770115,
+              "recall": 0.3333333333333333
+            },
+            "micro": {
+              "f1": 0.6037735849056604,
+              "precision": 0.5517241379310345,
+              "recall": 0.6666666666666666
+            }
+          },
+          "exact_match": 0.5833333333333334,
+          "labels": [
+            "diagram_specification",
+            "graph_specification",
+            "screen_content"
+          ],
+          "per_class": {
+            "diagram_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "graph_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "screen_content": {
+              "f1": 0.7111111111111111,
+              "precision": 0.5517241379310345,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "category": {
+          "accuracy": 0.4166666666666667,
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              9
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "formula",
+            "other",
+            "process",
+            "unknown"
+          ],
+          "per_class": {
+            "accuracy": 0.4166666666666667,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "definition": {
+              "f1-score": 0.4166666666666667,
+              "precision": 0.3125,
+              "recall": 0.625,
+              "support": 8.0
+            },
+            "formula": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "macro avg": {
+              "f1-score": 0.21085858585858586,
+              "precision": 0.18541666666666665,
+              "recall": 0.2569444444444444,
+              "support": 36.0
+            },
+            "other": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "process": {
+              "f1-score": 0.18181818181818182,
+              "precision": 0.2,
+              "recall": 0.16666666666666666,
+              "support": 6.0
+            },
+            "unknown": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.6,
+              "recall": 0.75,
+              "support": 12.0
+            },
+            "weighted avg": {
+              "f1-score": 0.3451178451178451,
+              "precision": 0.30277777777777776,
+              "recall": 0.4166666666666667,
+              "support": 36.0
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              24,
+              0
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 0.6666666666666666,
+            "content": {
+              "f1-score": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 24.0
+            },
+            "instruction_only": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 12.0
+            },
+            "macro avg": {
+              "f1-score": 0.4,
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "f1-score": 0.5333333333333334,
+              "precision": 0.4444444444444444,
+              "recall": 0.6666666666666666,
+              "support": 36.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence"
+          ],
+          "per_class": {
+            "accuracy": 0.3333333333333333,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "definition": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "diagram": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "formula": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.07142857142857142,
+              "precision": 0.047619047619047616,
+              "recall": 0.14285714285714285,
+              "support": 36.0
+            },
+            "none": {
+              "f1-score": 0.5,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "weighted avg": {
+              "f1-score": 0.16666666666666666,
+              "precision": 0.1111111111111111,
+              "recall": 0.3333333333333333,
+              "support": 36.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.3611111111111111,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.3611111111111111,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "diagram": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "formula": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.12554112554112554,
+              "precision": 0.08928571428571429,
+              "recall": 0.21428571428571427,
+              "support": 36.0
+            },
+            "none": {
+              "f1-score": 0.5454545454545454,
+              "precision": 0.375,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "text": {
+              "f1-score": 0.3333333333333333,
+              "precision": 0.25,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.20033670033670034,
+              "precision": 0.1388888888888889,
+              "recall": 0.3611111111111111,
+              "support": 36.0
+            }
+          }
+        }
+      },
+      "review_status": [
+        "unreviewed"
+      ],
+      "rows": 36,
+      "rules": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 0.36874236874236876,
+              "precision": 0.5652173913043478,
+              "recall": 0.3888888888888889
+            },
+            "micro": {
+              "f1": 0.7083333333333334,
+              "precision": 0.7083333333333334,
+              "recall": 0.7083333333333334
+            }
+          },
+          "exact_match": 0.8055555555555556,
+          "labels": [
+            "diagram_specification",
+            "graph_specification",
+            "screen_content"
+          ],
+          "per_class": {
+            "diagram_specification": {
+              "f1": 0.2857142857142857,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 6
+            },
+            "graph_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "screen_content": {
+              "f1": 0.8205128205128205,
+              "precision": 0.6956521739130435,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              24,
+              0
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "content": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 24.0
+            },
+            "instruction_only": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 36.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.6388888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence"
+          ],
+          "per_class": {
+            "accuracy": 0.6388888888888888,
+            "comparison": {
+              "f1-score": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4.0
+            },
+            "definition": {
+              "f1-score": 0.23529411764705882,
+              "precision": 0.13333333333333333,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "diagram": {
+              "f1-score": 0.2857142857142857,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 6.0
+            },
+            "formula": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 4.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.5302120848339336,
+              "precision": 0.7333333333333333,
+              "recall": 0.5595238095238095,
+              "support": 36.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "sequence": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 6.0
+            },
+            "weighted avg": {
+              "f1-score": 0.674447556800498,
+              "precision": 0.8962962962962963,
+              "recall": 0.6388888888888888,
+              "support": 36.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.6388888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.6388888888888888,
+            "comparison": {
+              "f1-score": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "support": 4.0
+            },
+            "diagram": {
+              "f1-score": 0.2857142857142857,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "support": 6.0
+            },
+            "formula": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 4.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.5302120848339336,
+              "precision": 0.7333333333333334,
+              "recall": 0.5595238095238095,
+              "support": 36.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "sequence": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 6.0
+            },
+            "text": {
+              "f1-score": 0.23529411764705882,
+              "precision": 0.13333333333333333,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.674447556800498,
+              "precision": 0.8962962962962963,
+              "recall": 0.6388888888888888,
+              "support": 36.0
+            }
+          }
+        }
+      }
+    },
+    "expanded_validation": {
+      "batch_prediction_seconds": 0.0019352080416865647,
+      "excluded_related_to_training": 0,
+      "families": 11,
+      "instruction_abstention": {
+        "model": {
+          "f1": 0.0,
+          "positive_support": 11,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "rules": {
+          "f1": 0.9523809523809523,
+          "positive_support": 11,
+          "precision": 1.0,
+          "recall": 0.9090909090909091
+        }
+      },
+      "legacy_e04": {
+        "content_rows": 22,
+        "method_correct": 9,
+        "no_feasible_mapping": 0,
+        "scope": "mapped E04 profile, not rendered quality"
+      },
+      "model": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 0.2518518518518518,
+              "precision": 0.20987654320987656,
+              "recall": 0.3148148148148148
+            },
+            "micro": {
+              "f1": 0.6938775510204082,
+              "precision": 0.6296296296296297,
+              "recall": 0.7727272727272727
+            }
+          },
+          "exact_match": 0.6363636363636364,
+          "labels": [
+            "diagram_specification",
+            "graph_specification",
+            "screen_content"
+          ],
+          "per_class": {
+            "diagram_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "graph_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "screen_content": {
+              "f1": 0.7555555555555555,
+              "precision": 0.6296296296296297,
+              "recall": 0.9444444444444444,
+              "support": 18
+            }
+          }
+        },
+        "category": {
+          "accuracy": 0.24242424242424243,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0,
+              7
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "formula",
+            "other",
+            "process",
+            "unknown"
+          ],
+          "per_class": {
+            "accuracy": 0.24242424242424243,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "definition": {
+              "f1-score": 0.09090909090909091,
+              "precision": 0.05,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "formula": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 8.0
+            },
+            "macro avg": {
+              "f1-score": 0.116600790513834,
+              "precision": 0.10555555555555557,
+              "recall": 0.18939393939393936,
+              "support": 33.0
+            },
+            "other": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 4.0
+            },
+            "process": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "unknown": {
+              "f1-score": 0.6086956521739131,
+              "precision": 0.5833333333333334,
+              "recall": 0.6363636363636364,
+              "support": 11.0
+            },
+            "weighted avg": {
+              "f1-score": 0.20840819259791593,
+              "precision": 0.19747474747474747,
+              "recall": 0.24242424242424243,
+              "support": 33.0
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 0.6666666666666666,
+            "content": {
+              "f1-score": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 22.0
+            },
+            "instruction_only": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 11.0
+            },
+            "macro avg": {
+              "f1-score": 0.4,
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "support": 33.0
+            },
+            "weighted avg": {
+              "f1-score": 0.5333333333333333,
+              "precision": 0.4444444444444444,
+              "recall": 0.6666666666666666,
+              "support": 33.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence"
+          ],
+          "per_class": {
+            "accuracy": 0.3333333333333333,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "definition": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "diagram": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "formula": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 8.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.07142857142857142,
+              "precision": 0.047619047619047616,
+              "recall": 0.14285714285714285,
+              "support": 33.0
+            },
+            "none": {
+              "f1-score": 0.5,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "support": 11.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.16666666666666666,
+              "precision": 0.1111111111111111,
+              "recall": 0.3333333333333333,
+              "support": 33.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.36363636363636365,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.36363636363636365,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 6.0
+            },
+            "diagram": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "formula": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 8.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.1337979094076655,
+              "precision": 0.09999999999999999,
+              "recall": 0.21428571428571427,
+              "support": 33.0
+            },
+            "none": {
+              "f1-score": 0.5365853658536586,
+              "precision": 0.36666666666666664,
+              "recall": 1.0,
+              "support": 11.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "text": {
+              "f1-score": 0.4,
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.2031042128603104,
+              "precision": 0.14242424242424243,
+              "recall": 0.36363636363636365,
+              "support": 33.0
+            }
+          }
+        }
+      },
+      "review_status": [
+        "unreviewed"
+      ],
+      "rows": 33,
+      "rules": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 0.5222222222222223,
+              "precision": 0.6060606060606061,
+              "recall": 0.5
+            },
+            "micro": {
+              "f1": 0.8444444444444444,
+              "precision": 0.8260869565217391,
+              "recall": 0.8636363636363636
+            }
+          },
+          "exact_match": 0.8787878787878788,
+          "labels": [
+            "diagram_specification",
+            "graph_specification",
+            "screen_content"
+          ],
+          "per_class": {
+            "diagram_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "graph_specification": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 2
+            },
+            "screen_content": {
+              "f1": 0.9,
+              "precision": 0.8181818181818182,
+              "recall": 1.0,
+              "support": 18
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 0.9696969696969697,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 0.9696969696969697,
+            "content": {
+              "f1-score": 0.9777777777777777,
+              "precision": 0.9565217391304348,
+              "recall": 1.0,
+              "support": 22.0
+            },
+            "instruction_only": {
+              "f1-score": 0.9523809523809523,
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "support": 11.0
+            },
+            "macro avg": {
+              "f1-score": 0.965079365079365,
+              "precision": 0.9782608695652174,
+              "recall": 0.9545454545454546,
+              "support": 33.0
+            },
+            "weighted avg": {
+              "f1-score": 0.9693121693121693,
+              "precision": 0.9710144927536231,
+              "recall": 0.9696969696969697,
+              "support": 33.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.696969696969697,
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence"
+          ],
+          "per_class": {
+            "accuracy": 0.696969696969697,
+            "comparison": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 6.0
+            },
+            "definition": {
+              "f1-score": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "diagram": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "formula": {
+              "f1-score": 0.5454545454545454,
+              "precision": 1.0,
+              "recall": 0.375,
+              "support": 8.0
+            },
+            "graph": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.588126159554731,
+              "precision": 0.7380952380952381,
+              "recall": 0.612012987012987,
+              "support": 33.0
+            },
+            "none": {
+              "f1-score": 0.9523809523809523,
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "support": 11.0
+            },
+            "sequence": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.7296340023612751,
+              "precision": 0.8888888888888888,
+              "recall": 0.696969696969697,
+              "support": 33.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.696969696969697,
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "diagram",
+            "formula",
+            "graph",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.696969696969697,
+            "comparison": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 6.0
+            },
+            "diagram": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "formula": {
+              "f1-score": 0.5454545454545454,
+              "precision": 1.0,
+              "recall": 0.375,
+              "support": 8.0
+            },
+            "graph": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.588126159554731,
+              "precision": 0.7380952380952381,
+              "recall": 0.612012987012987,
+              "support": 33.0
+            },
+            "none": {
+              "f1-score": 0.9523809523809523,
+              "precision": 1.0,
+              "recall": 0.9090909090909091,
+              "support": 11.0
+            },
+            "sequence": {
+              "f1-score": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "support": 2.0
+            },
+            "text": {
+              "f1-score": 0.2857142857142857,
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.7296340023612751,
+              "precision": 0.8888888888888888,
+              "recall": 0.696969696969697,
+              "support": 33.0
+            }
+          }
+        }
+      }
+    },
+    "original_test": {
+      "batch_prediction_seconds": 0.0014044999843463302,
+      "excluded_related_to_training": 0,
+      "families": 4,
+      "instruction_abstention": {
+        "model": {
+          "f1": 0.0,
+          "positive_support": 3,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "rules": {
+          "f1": 1.0,
+          "positive_support": 3,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "legacy_e04": {
+        "content_rows": 9,
+        "method_correct": 8,
+        "no_feasible_mapping": 0,
+        "scope": "mapped E04 profile, not rendered quality"
+      },
+      "model": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 0.6974789915966386,
+              "precision": 0.6875,
+              "recall": 0.7222222222222222
+            },
+            "micro": {
+              "f1": 0.75,
+              "precision": 0.75,
+              "recall": 0.75
+            }
+          },
+          "exact_match": 0.75,
+          "labels": [
+            "screen_content"
+          ],
+          "per_class": {
+            "screen_content": {
+              "f1": 0.5714285714285714,
+              "precision": 0.5,
+              "recall": 0.6666666666666666,
+              "support": 3
+            }
+          }
+        },
+        "category": {
+          "accuracy": 0.4166666666666667,
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              3
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "process",
+            "unknown"
+          ],
+          "per_class": {
+            "accuracy": 0.4166666666666667,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 3.0
+            },
+            "definition": {
+              "f1-score": 0.5,
+              "precision": 0.4,
+              "recall": 0.6666666666666666,
+              "support": 3.0
+            },
+            "macro avg": {
+              "f1-score": 0.29166666666666663,
+              "precision": 0.225,
+              "recall": 0.41666666666666663,
+              "support": 12.0
+            },
+            "process": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 3.0
+            },
+            "unknown": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.5,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "weighted avg": {
+              "f1-score": 0.2916666666666667,
+              "precision": 0.225,
+              "recall": 0.4166666666666667,
+              "support": 12.0
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 0.5833333333333334,
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only",
+            "mixed"
+          ],
+          "per_class": {
+            "accuracy": 0.5833333333333334,
+            "content": {
+              "f1-score": 0.7368421052631579,
+              "precision": 0.5833333333333334,
+              "recall": 1.0,
+              "support": 7.0
+            },
+            "instruction_only": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 3.0
+            },
+            "macro avg": {
+              "f1-score": 0.24561403508771928,
+              "precision": 0.19444444444444445,
+              "recall": 0.3333333333333333,
+              "support": 12.0
+            },
+            "mixed": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.4298245614035088,
+              "precision": 0.34027777777777785,
+              "recall": 0.5833333333333334,
+              "support": 12.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.25,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "none",
+            "sequence",
+            "worked_example"
+          ],
+          "per_class": {
+            "accuracy": 0.25,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "definition": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 5.0
+            },
+            "macro avg": {
+              "f1-score": 0.08,
+              "precision": 0.05,
+              "recall": 0.2,
+              "support": 12.0
+            },
+            "none": {
+              "f1-score": 0.4,
+              "precision": 0.25,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 0.10000000000000002,
+              "precision": 0.0625,
+              "recall": 0.25,
+              "support": 12.0
+            },
+            "worked_example": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.4166666666666667,
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.4166666666666667,
+            "comparison": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.2403846153846154,
+              "precision": 0.325,
+              "recall": 0.3333333333333333,
+              "support": 12.0
+            },
+            "none": {
+              "f1-score": 0.46153846153846156,
+              "precision": 0.3,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "text": {
+              "f1-score": 0.5,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "support": 6.0
+            },
+            "weighted avg": {
+              "f1-score": 0.3653846153846154,
+              "precision": 0.5750000000000001,
+              "recall": 0.4166666666666667,
+              "support": 12.0
+            }
+          }
+        }
+      },
+      "review_status": [
+        "author_checked"
+      ],
+      "rows": 12,
+      "rules": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "micro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          },
+          "exact_match": 1.0,
+          "labels": [
+            "screen_content"
+          ],
+          "per_class": {
+            "screen_content": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only",
+            "mixed"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "content": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 7.0
+            },
+            "instruction_only": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "mixed": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "definition",
+            "none",
+            "sequence",
+            "worked_example"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "comparison": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "definition": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 5.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "worked_example": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "labels": [
+            "comparison",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "comparison": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "text": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 6.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12.0
+            }
+          }
+        }
+      }
+    },
+    "original_validation": {
+      "batch_prediction_seconds": 0.0013944170204922557,
+      "excluded_related_to_training": 3,
+      "families": 3,
+      "instruction_abstention": {
+        "model": {
+          "f1": 0.0,
+          "positive_support": 3,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "rules": {
+          "f1": 1.0,
+          "positive_support": 3,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "legacy_e04": {
+        "content_rows": 6,
+        "method_correct": 3,
+        "no_feasible_mapping": 0,
+        "scope": "mapped E04 profile, not rendered quality"
+      },
+      "model": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 0.3333333333333333,
+              "precision": 0.25,
+              "recall": 0.5
+            },
+            "micro": {
+              "f1": 0.5714285714285714,
+              "precision": 0.5,
+              "recall": 0.6666666666666666
+            }
+          },
+          "exact_match": 0.5555555555555556,
+          "labels": [
+            "graph_specification",
+            "screen_content"
+          ],
+          "per_class": {
+            "graph_specification": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2
+            },
+            "screen_content": {
+              "f1": 0.6666666666666666,
+              "precision": 0.5,
+              "recall": 1.0,
+              "support": 4
+            }
+          }
+        },
+        "category": {
+          "accuracy": 0.4444444444444444,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "definition",
+            "other",
+            "process",
+            "unknown"
+          ],
+          "per_class": {
+            "accuracy": 0.4444444444444444,
+            "definition": {
+              "f1-score": 0.4444444444444444,
+              "precision": 0.4,
+              "recall": 0.5,
+              "support": 4.0
+            },
+            "macro avg": {
+              "f1-score": 0.2777777777777778,
+              "precision": 0.26666666666666666,
+              "recall": 0.29166666666666663,
+              "support": 9.0
+            },
+            "other": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "process": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 0.0
+            },
+            "unknown": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "support": 3.0
+            },
+            "weighted avg": {
+              "f1-score": 0.41975308641975306,
+              "precision": 0.4,
+              "recall": 0.4444444444444444,
+              "support": 9.0
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              6,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 0.6666666666666666,
+            "content": {
+              "f1-score": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 6.0
+            },
+            "instruction_only": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 3.0
+            },
+            "macro avg": {
+              "f1-score": 0.4,
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "support": 9.0
+            },
+            "weighted avg": {
+              "f1-score": 0.5333333333333334,
+              "precision": 0.4444444444444444,
+              "recall": 0.6666666666666666,
+              "support": 9.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "labels": [
+            "definition",
+            "graph",
+            "none",
+            "sequence",
+            "worked_example"
+          ],
+          "per_class": {
+            "accuracy": 0.3333333333333333,
+            "definition": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.1,
+              "precision": 0.06666666666666667,
+              "recall": 0.2,
+              "support": 9.0
+            },
+            "none": {
+              "f1-score": 0.5,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 0.16666666666666666,
+              "precision": 0.1111111111111111,
+              "recall": 0.3333333333333333,
+              "support": 9.0
+            },
+            "worked_example": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.4444444444444444,
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "graph",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.4444444444444444,
+            "graph": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.26136363636363635,
+              "precision": 0.34375,
+              "recall": 0.3333333333333333,
+              "support": 9.0
+            },
+            "none": {
+              "f1-score": 0.5454545454545454,
+              "precision": 0.375,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "text": {
+              "f1-score": 0.5,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "support": 3.0
+            },
+            "weighted avg": {
+              "f1-score": 0.34848484848484845,
+              "precision": 0.4583333333333333,
+              "recall": 0.4444444444444444,
+              "support": 9.0
+            }
+          }
+        }
+      },
+      "review_status": [
+        "author_checked"
+      ],
+      "rows": 9,
+      "rules": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "micro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          },
+          "exact_match": 1.0,
+          "labels": [
+            "graph_specification",
+            "screen_content"
+          ],
+          "per_class": {
+            "graph_specification": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            },
+            "screen_content": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              6,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "content": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 6.0
+            },
+            "instruction_only": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "definition",
+            "graph",
+            "none",
+            "sequence",
+            "worked_example"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "definition": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "graph": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9.0
+            },
+            "worked_example": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3
+            ]
+          ],
+          "labels": [
+            "graph",
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "graph": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "sequence": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "text": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 3.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9.0
+            }
+          }
+        }
+      }
+    },
+    "reserved_acceptance": {
+      "batch_prediction_seconds": 0.0010528750135563314,
+      "excluded_related_to_training": 0,
+      "families": 2,
+      "instruction_abstention": {
+        "model": {
+          "f1": 0.0,
+          "positive_support": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "rules": {
+          "f1": 1.0,
+          "positive_support": 2,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "legacy_e04": {
+        "content_rows": 2,
+        "method_correct": 2,
+        "no_feasible_mapping": 0,
+        "scope": "mapped E04 profile, not rendered quality"
+      },
+      "model": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "micro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          },
+          "exact_match": 1.0,
+          "labels": [
+            "screen_content"
+          ],
+          "per_class": {
+            "screen_content": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            }
+          }
+        },
+        "category": {
+          "accuracy": 0.75,
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "definition",
+            "process",
+            "unknown"
+          ],
+          "per_class": {
+            "accuracy": 0.75,
+            "definition": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.5,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "macro avg": {
+              "f1-score": 0.5555555555555555,
+              "precision": 0.5,
+              "recall": 0.6666666666666666,
+              "support": 4.0
+            },
+            "process": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "unknown": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "weighted avg": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.625,
+              "recall": 0.75,
+              "support": 4.0
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 0.5,
+          "confusion_matrix": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 0.5,
+            "content": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.5,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "instruction_only": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 0.3333333333333333,
+              "precision": 0.25,
+              "recall": 0.5,
+              "support": 4.0
+            },
+            "weighted avg": {
+              "f1-score": 0.3333333333333333,
+              "precision": 0.25,
+              "recall": 0.5,
+              "support": 4.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 0.5,
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "labels": [
+            "definition",
+            "none",
+            "sequence"
+          ],
+          "per_class": {
+            "accuracy": 0.5,
+            "definition": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "macro avg": {
+              "f1-score": 0.2222222222222222,
+              "precision": 0.16666666666666666,
+              "recall": 0.3333333333333333,
+              "support": 4.0
+            },
+            "none": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.5,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 0.3333333333333333,
+              "precision": 0.25,
+              "recall": 0.5,
+              "support": 4.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 0.5,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "labels": [
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 0.5,
+            "macro avg": {
+              "f1-score": 0.2222222222222222,
+              "precision": 0.16666666666666666,
+              "recall": 0.3333333333333333,
+              "support": 4.0
+            },
+            "none": {
+              "f1-score": 0.6666666666666666,
+              "precision": 0.5,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "sequence": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "text": {
+              "f1-score": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 0.3333333333333333,
+              "precision": 0.25,
+              "recall": 0.5,
+              "support": 4.0
+            }
+          }
+        }
+      },
+      "review_status": [
+        "author_checked"
+      ],
+      "rows": 4,
+      "rules": {
+        "capabilities": {
+          "averages": {
+            "macro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "micro": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          },
+          "exact_match": 1.0,
+          "labels": [
+            "screen_content"
+          ],
+          "per_class": {
+            "screen_content": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2
+            }
+          }
+        },
+        "intent": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "labels": [
+            "content",
+            "instruction_only"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "content": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "instruction_only": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4.0
+            }
+          }
+        },
+        "method": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "definition",
+            "none",
+            "sequence"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "definition": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "sequence": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4.0
+            }
+          }
+        },
+        "visual_form": {
+          "accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "none",
+            "sequence",
+            "text"
+          ],
+          "per_class": {
+            "accuracy": 1.0,
+            "macro avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4.0
+            },
+            "none": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 2.0
+            },
+            "sequence": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "text": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 1.0
+            },
+            "weighted avg": {
+              "f1-score": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 4.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "fit_seconds": 0.08771699998760596,
+  "parameter_sha256": "dee8525457e7653dfe9afe97e059b8b6fb8734fa0f4c1f82f180aa247e2b847a",
+  "peak_process_rss_bytes": 138395648,
+  "status": "smoke_test_only",
+  "training_groups": [
+    "cell_boundary",
+    "fractions",
+    "heat_transfer",
+    "linear_containers",
+    "linear_equation",
+    "list_syntax",
+    "network_links"
+  ],
+  "training_rows": 21,
+  "training_source": "original author-checked synthetic seed only",
+  "version": "2.0.0",
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "threadpoolctl": "3.6.0"
+  }
+}

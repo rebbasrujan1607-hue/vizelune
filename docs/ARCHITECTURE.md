@@ -163,3 +163,7 @@ financial controls and evidence. Other inputs retain the existing compiler.
 an offline evaluation framework. It is isolated from production generation;
 E04/E06/E21 integration remains a future reviewed boundary. E07 and E01–E24
 retain their existing responsibilities.
+
+The [dataset and smoke training experiment](veim/dataset_training_v2.md) adds
+an isolated CPU classifier and unreviewed expansion. Its predictions cannot
+authorize execution or replace deterministic checks; no application loader exists.
