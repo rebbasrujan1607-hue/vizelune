@@ -115,11 +115,14 @@ async def generate_with_direction(data, supporting, storage, cancel, progress, s
         raise ValueError("Creative direction requires a primary source only")
     if cancel.is_set():
         raise asyncio.CancelledError()
-    direction, usage = await execute_direction(data, snapshot, service, authorization)
+    direction, usage = await execute_direction(data, snapshot, service, authorization, grouped=False)
     if cancel.is_set():
         raise asyncio.CancelledError()
     report = await generate(str(data.job_id), data.explanation, data.instructions, [], storage, cancel, progress,
                             general_direction=direction)
+    # Keep the applied choices auditable without storing model prose or secrets.
+    report["creative_guidance"] = [{"sources": s.sources, "method": s.method, "focus": s.focus,
+        "motion": s.motion, "strategy": s.strategy, "transition": s.transition} for s in direction.scenes]
     return report, usage
 
 

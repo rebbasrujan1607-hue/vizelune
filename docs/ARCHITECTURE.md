@@ -149,3 +149,10 @@ use the existing authorization and ledger boundary. Review suggestions cannot
 override deterministic state. See [the audit and verification guide](cinematic/generalization.md)
 for the distinction between generalized compositions and the preserved authored
 replay, costs and limitations.
+
+The normal job path also groups recognized structured gate source passages into
+teaching scenes, preserving source order and checked objective coverage. E06 selects
+the gate adapter from the content; E12 evaluates its typed objects and logical
+states. An optional operator grant can apply Luna direction to this same path.
+See [closure verification](cinematic/generalization_closure.md) for the scope,
+financial controls and evidence. Other inputs retain the existing compiler.

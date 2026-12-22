@@ -64,6 +64,9 @@ def evaluate(board, frame, frames, events, anchors=()):
     """Return screen-space primitives. Logical values switch together on event frames."""
     u = warp_time(frame/max(1,frames-1), anchors)
     index = next((i for start,i in reversed(events) if start <= frame), events[0][1])
+    stage_start = max(start for start, _ in events if start <= frame)
+    stage_end = next((start for start, _ in events if start > frame), frames)
+    stage_progress = (frame - stage_start) / max(1, stage_end - stage_start - 1)
     signals = logical_signals(board.motion,index) if board.motion.gate else {}
     camera = interpolate(board.camera,u,("x","y","zoom"))
     zoom = camera["zoom"]
@@ -74,11 +77,15 @@ def evaluate(board, frame, frames, events, anchors=()):
     result = []
     for obj in sorted(board.objects,key=lambda o:o.layer):
         p = interpolate(obj.poses,u,FIELDS)
+        if board.motion.kind == "gate_step" and obj.id == "rule.caption":
+            p["opacity"] = 1  # its visibility is controlled by each case below
         if (p["opacity"] < .015 or (obj.row_index is not None and obj.row_index > index)
                 or (obj.active_only and obj.row_index != index)):
             continue
-        if board.motion.kind == "gate_step" and obj.id in ("signal.y","value.y","label.y"):
-            p["opacity"] *= max(0,min(1,(u-.62)/.16))
+        if board.motion.kind == "gate_step" and obj.id in ("signal.y","value.y","label.y","rule.caption"):
+            # Each worked case has its own input-to-output propagation interval.
+            # The caption's original poses are scene-wide; reveal it per case too.
+            p["opacity"] *= max(0,min(1,(stage_progress-.60)/.08))
             if p["opacity"] < .015:
                 continue
         signal = signals.get(obj.signal) if obj.signal else None
@@ -100,7 +107,7 @@ def evaluate(board, frame, frames, events, anchors=()):
         color = (HIGH if signal else LOW) if obj.signal and not obj.value_text else obj.stroke
         if board.motion.kind == "gate_step" and obj.id in ("wire.a","wire.b","wire.y"):
             threshold = .60 if obj.id == "wire.y" else .12
-            if u < threshold:
+            if stage_progress < threshold:
                 color = LOW
         if obj.row_index is not None and obj.row_index == index:
             color = HIGH
@@ -114,7 +121,7 @@ def evaluate(board, frame, frames, events, anchors=()):
                 "active":obj.row_index == index if obj.row_index is not None else False}
         result.append(item)
         if (obj.shape == "path" and obj.signal and signal and not obj.closed and len(pts)>1
-                and (board.motion.kind != "gate_step" or u >= (.60 if obj.id == "wire.y" else .12))):
+                and (board.motion.kind != "gate_step" or stage_progress >= (.60 if obj.id == "wire.y" else .12))):
             if obj.pulse_stage is not None:
                 if p["reveal"] < .999:
                     continue

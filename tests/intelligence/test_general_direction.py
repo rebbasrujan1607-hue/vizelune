@@ -222,13 +222,14 @@ def test_creative_service_requires_explicit_authorization():
 
 def test_directed_generation_passes_validated_direction_to_existing_runner(monkeypatch):
     import asyncio
+    from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from backend.app.intelligence import creative_service
     from backend.app.generation import runner
     from backend.app.intelligence.models import IntelligenceInput
 
     data = IntelligenceInput(job_id=uuid4(), explanation="Heat moves from warm to cool.")
-    direction, usage = object(), object()
+    direction, usage = SimpleNamespace(scenes=[]), object()
     monkeypatch.setattr(creative_service, "execute_direction", AsyncMock(return_value=(direction, usage)))
     generate = AsyncMock(return_value={"validation": "passed_structural"})
     monkeypatch.setattr(runner, "generate", generate)

@@ -105,7 +105,22 @@ class JobManager:
                         attachments.append({"id": a.id, "name": a.original_filename, "extension": a.file_type, "path": path})
                 async def progress(stage, percent):
                     self.progress(job_id, stage, percent)
-                report = await generate(job_id, explanation, instructions, attachments, root, event, progress)
+                # Paid direction is available only for an operator's exact,
+                # single-use source grant. API callers cannot enable it.
+                from ..ai.creative_authorization import authorized_direction
+                from ..intelligence.models import IntelligenceInput
+                from ..orchestration.registry import registry
+                data = IntelligenceInput(job_id=UUID(job_id), explanation=explanation,
+                                         instructions=instructions or "", language="en-US")
+                snapshot = registry()
+                grant = await asyncio.to_thread(authorized_direction, data, snapshot) if not attachments else None
+                if grant:
+                    from ..intelligence.creative_service import generate_with_direction
+                    report, usage = await generate_with_direction(data, [], root, event, progress, snapshot, *grant)
+                    report["creative_direction"] = {"model": usage.model, "reservation_id": usage.reservation_id,
+                                                    "estimated_cost_nanos": usage.estimated_cost_nanos}
+                else:
+                    report = await generate(job_id, explanation, instructions, attachments, root, event, progress)
                 if event.is_set():
                     raise asyncio.CancelledError()
                 self.transition(job_id, "completed", "completed", 100, report=report, video=f"videos/{job_id}/video.mp4")

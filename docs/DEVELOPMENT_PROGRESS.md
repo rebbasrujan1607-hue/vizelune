@@ -186,3 +186,11 @@ stack and sequence renders passed structural checks. No Test 2 was started.
 See [the audit](cinematic/generalization.md) for financial reconciliation,
 reproduction and remaining limitations. Visual and spoken quality require
 independent developer acceptance.
+
+## Generalization closure verification
+
+The normal submission path now derives grouped teaching scenes for recognized
+structured gate lessons. A fresh original and a paraphrase were submitted through
+the job API; the closure report records media, direction, budget and remaining
+quality limits. No Test 2 workflow was started. See the
+[closure report](cinematic/generalization_closure.md).

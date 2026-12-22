@@ -379,7 +379,8 @@ def event_schedule(plan, frames, cues):
                 if 0 < frame < frames and frame > events[-1][0] and row != events[-1][1]:
                     events.append((frame, row))
             return events
-    mode = ("compare" if plan.kind == "gate_compare" else "row" if plan.kind in ("gate_intro", "gate_step")
+    mode = ("compare" if plan.kind == "gate_compare" else "row" if plan.kind == "gate_intro" or
+            (plan.kind == "gate_step" and len(plan.order) <= 1)
             else "sequence" if plan.order else "cycle")
     data = {"mode": mode, "rows": plan.rows, "order": plan.order,
             "row": plan.order[0] if plan.order else 0}

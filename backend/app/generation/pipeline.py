@@ -114,6 +114,12 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                               report=plan_summary(plan))
     source_order = ([c for scene in plan.decision.bundle.scene_plan.scenes for c in scene.concept_ids]
                     if general_direction is not None else [])
+    primary_blocks = [b for b in plan.blocks if b.source_id == "src_primary"]
+    lesson = gate_lesson(primary_blocks)
+    teaching = None
+    if not creative_direction and not supporting and not images and lesson:
+        from ..intelligence.gate_teaching import gate_teaching_plan
+        teaching = gate_teaching_plan(primary_blocks, lesson)
     if creative_direction is not None:
         if creative_advice or supporting or images:
             raise GenerationError("Creative direction requires the original local gate lesson only.")
@@ -127,12 +133,22 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         general_direction.validate_sources(texts, source_order)
         if creative_direction:
             general_direction.validate_single_scenes(texts, source_order)
-        elif any(len(s.sources) > 1 for s in general_direction.scenes):
+        elif not teaching and any(len(s.sources) > 1 for s in general_direction.scenes):
             if any(len(s.sources) > 1 and s.method in ("logic", "formula", "code", "graph")
                    for s in general_direction.scenes):
                 raise GenerationError("Verified domain scenes cannot be regrouped.")
             plan = reframe_groups(plan, [s.sources for s in general_direction.scenes],
                                   [s.rationale for s in general_direction.scenes])
+    teaching_by_scene = {}
+    if teaching:
+        by_start = {b.start: key("con", b) for b in primary_blocks}
+        groups = [[by_start[start] for start in group.starts] for group in teaching]
+        original_order = [c for s in plan.decision.bundle.scene_plan.scenes for c in s.concept_ids]
+        if [c for group in groups for c in group] != original_order:
+            teaching = None
+        else:
+            plan = reframe_groups(plan, groups, ["Teach " + g.kind.replace("_", " ") for g in teaching])
+            teaching_by_scene = {group[0]: t for group, t in zip(groups, teaching, strict=True)}
     scenes = plan.decision.bundle.scene_plan.scenes
     if not 1 <= len(scenes) <= 16:
         raise GenerationError("This local renderer supports at most 16 scenes per job.", report=plan_summary(plan))
@@ -151,9 +167,9 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     if not set(advice) <= set(blocks):
         raise GenerationError("Creative advice refers to an unknown source concept.", report=plan_summary(plan))
     used_advice = set()
-    lesson = gate_lesson(list(blocks.values()))
     inferred = None if lesson else inferred_gate(list(blocks.values()))
     for scene_index, scene in enumerate(scenes):
+        teaching_scene = teaching_by_scene.get(scene.concept_ids[0])
         authored = creative_direction.scenes[scene_index] if creative_direction else None
         caps = {c.capability for c in scene.contributions}
         if caps - {"screen_content", "code_analysis", "math_calculation", "mind_map_specification",
@@ -175,9 +191,15 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         supporting_text = source[len(scene.concept_ids):]
         visual = "\n".join([*visuals, *supporting_text])
         script = "\n".join([*scripts, *(narration_text(s) for s in supporting_text)])
-        if len(visual_specs) > 1 and not authored:
+        if len(visual_specs) > 1 and not authored and not teaching_scene:
             raise GenerationError("A scene contains multiple structured visuals.", report=plan_summary(plan))
         visual_spec = visual_specs[0] if visual_specs else None
+        if teaching_scene:
+            script = teaching_scene.script
+            visual_spec = {"mode": "compare" if teaching_scene.kind == "gate_compare" else
+                           "sequence" if teaching_scene.order else "cycle", "gate": lesson.gate}
+            if teaching_scene.order:
+                visual_spec["order"] = teaching_scene.order
         if authored:
             script = " ".join(b.narration for b in authored.beats)
         if not script or len(script) > 600 or len(visual) > 1200:
@@ -186,10 +208,11 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         math = any(blocks[c].kind == "calculation" for c in scene.concept_ids)
         # Use the vector director only for a single, locally checked concept.
         # Other scenes keep the existing renderer and source-linked narration.
-        motion = (direct_scene(visual, visual_spec, code) if not authored and len(scene.concept_ids) == 1
+        motion = (teaching_scene.motion(lesson.gate) if teaching_scene else
+                  direct_scene(visual, visual_spec, code) if not authored and len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
         direction = directed.get(scene.concept_ids[0]) if not authored else None
-        if direction:
+        if direction and not teaching_scene:
             expected = ("logic" if motion and motion.gate else "formula" if motion and motion.kind == "linear"
                         else "code" if motion and motion.kind == "stack" else None)
             if (expected and direction.method != expected) or (not expected and direction.method in
@@ -202,14 +225,14 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             scene_advice = CreativeAdvice(strategy=direction.strategy, focus="relationships",
                 composition=direction.focus, choreography=direction.motion, narration_style="direct",
                 rationale=direction.rationale)
-        if motion and not authored:
+        if motion and not authored and not teaching_scene:
             script = directed_narration(motion, script)
             cue = narration_cue(motion, scene_advice.narration_style) if scene_advice else ""
             if cue:
                 script = cue + " " + script
             if len(script) > 600:
                 raise GenerationError("Directed narration exceeds the local scene limit.", report=plan_summary(plan))
-        if direction and direction.bridge:
+        if direction and direction.bridge and not teaching_scene:
             script += " " + direction.bridge
             if len(script) > 600:
                 raise GenerationError("Directed narration exceeds the local scene limit.")
@@ -223,6 +246,16 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                     raise GenerationError("Authored logic requires matching source guidance.")
                 cinema = guide_authored_scene(cinema, [directed[c] for c in scene.concept_ids])
             motion = cinema.motion
+        elif teaching_scene:
+            from ..intelligence.gate_teaching import teaching_storyboard
+            from ..intelligence.general_direction import guide_authored_scene
+            cinema = teaching_storyboard(teaching_scene, lesson.gate, scene.concept_ids, scene.objective_ids)
+            if general_direction:
+                cinema = guide_authored_scene(cinema, [directed[c] for c in scene.concept_ids])
+            backend = os.getenv("VIZELUNE_CINEMATIC_BACKEND", "vector")
+            if backend not in ("vector", "manim"):
+                raise GenerationError("Unknown local cinematic backend.")
+            cinema = cinema.model_copy(update={"backend": backend})
         elif motion:
             backend = os.getenv("VIZELUNE_CINEMATIC_BACKEND", "vector")
             if backend not in ("vector", "manim"):
@@ -231,7 +264,9 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                 used_advice.add(scene.concept_ids[0])
             if motion.gate:
                 from ..intelligence.logic_scene import logic_storyboard
+                from ..intelligence.gate_teaching import polish_gate_board
                 cinema = logic_storyboard(motion, script, scene.concept_ids, scene.objective_ids, scene_advice)
+                cinema = polish_gate_board(cinema)
             else:
                 cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,
                                     objective_ids=scene.objective_ids)

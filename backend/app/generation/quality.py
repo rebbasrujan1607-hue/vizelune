@@ -69,6 +69,15 @@ def audit(plan, execution, results, renders):
     primary = [b for b in plan.blocks if b.source_id == "src_primary"]
     lesson = gate_lesson(primary)
     gate = None if lesson else inferred_gate(primary)
+    teaching = {}
+    if lesson:
+        from ..intelligence.gate_teaching import gate_teaching_plan
+        groups = gate_teaching_plan(primary, lesson)
+        if groups:
+            by_start = {b.start: key("con", b) for b in primary}
+            by_members = {tuple(by_start[s] for s in g.starts): g for g in groups}
+            teaching = {s.scene_id: by_members[tuple(s.concept_ids)] for s in scenes
+                        if tuple(s.concept_ids) in by_members}
     objective_rows, checks, audiovisual, standard_inputs = {}, [], [], []
     originals = {"src_primary": plan.original.explanation, **{s.source_id: s.text for s in plan.original.supporting}}
     for scene, render_id in zip(scenes, renders, strict=True):
@@ -80,6 +89,10 @@ def audit(plan, execution, results, renders):
         script = compact(voice.request.payload.content)
         motion = MotionPlan.model_validate(manifest["motion_plan"]) if manifest.get("motion_plan") else None
         board = Storyboard.model_validate(manifest["storyboard"]) if manifest.get("storyboard") else None
+        teaching_scene = teaching.get(scene.scene_id)
+        if teaching_scene and (not board or board.motion != teaching_scene.motion(lesson.gate)
+                               or compact(board.narration) != compact(teaching_scene.script)):
+            raise GenerationError("The gate teaching scene differs from its checked source plan.")
         if board and (board.motion != motion or set(board.concept_ids) != set(scene.concept_ids)
                       or set(board.objective_ids) != set(scene.objective_ids)
                       or compact(board.narration) != script):
@@ -127,6 +140,8 @@ def audit(plan, execution, results, renders):
             from ..engines.motion import event_schedule
             motion_events = [{"frame": frame, "state_index": index} for frame, index in
                              event_schedule(motion, manifest["frames"], cues)]
+            if teaching_scene and teaching_scene.order and [e["state_index"] for e in motion_events] != teaching_scene.order:
+                raise GenerationError("Worked gate cases do not match the scheduled logical states.")
             if board and motion.gate:
                 from ..engines.cinematic_state import evaluate
                 events = [(e["frame"],e["state_index"]) for e in motion_events]
@@ -194,7 +209,7 @@ def audit(plan, execution, results, renders):
                             display, spoken = rendered, narrated
                     if motion and ref.source_id == "src_primary":
                         spoken = directed_narration(motion, spoken)
-                    if spec:
+                    if spec and not teaching_scene:
                         actual = manifest.get("structured_visual") or {}
                         if any(actual.get(k) != v for k, v in spec.items()):
                             raise GenerationError("The structured visual differs from the source presentation.")
@@ -216,6 +231,13 @@ def audit(plan, execution, results, renders):
                                                "not_independently_verified"),
                            "visual_excerpts": excerpts,
                            "semantic_correctness": "unverified", "spoken_audio": "not_transcribed"}
+                    if teaching_scene and ref.source_id == "src_primary":
+                        # The domain adapter represents the checked source through a
+                        # canonical visual and a derived script, not verbatim slides.
+                        row.update(render_manifest=bool(board and motion and motion.gate == lesson.gate),
+                                   narration_script=script == compact(teaching_scene.script),
+                                   caption_text=captions == compact(teaching_scene.script),
+                                   visual_evidence="checked_gate_" + teaching_scene.kind)
                     if not all(row[k] for k in ("source_present", "render_manifest", "narration_script", "caption_text")):
                         raise GenerationError("A source passage is missing from a rendered scene or narration script.")
                     rows.append(row)
