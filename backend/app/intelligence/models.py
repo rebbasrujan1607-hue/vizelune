@@ -8,6 +8,7 @@ from ..decision.models import DecisionResult
 from ..decision.models import DecisionInput
 from ..contracts.validation import CorrectionRequest, CorrectionResult, ValidationRequest, ValidationResult
 from ..ai.contracts import SemanticOutput, TaskKind
+from .learning_profile import LearningProfile
 
 BlockKind = Literal["heading", "definition", "example", "calculation", "code", "explanation"]
 
@@ -102,6 +103,7 @@ class IntelligencePlan(Model):
     semantic_results: list[SemanticObservation]
     decision: DecisionResult | None
     prepared: DecisionInput | None = None
+    learning_profiles: list[LearningProfile] = Field(default_factory=list)
     math_operations: dict[str, Literal["simplify", "differentiate", "integrate"]] = Field(default_factory=dict)
     validation_requests: list[ValidationRequest] = Field(default_factory=list)
     validation_results: list[ValidationResult] = Field(default_factory=list)

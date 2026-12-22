@@ -7,10 +7,18 @@ from .pipeline import GenerationError
 from .quality import compact, verify_gate
 
 
-def audit_creative(plan, execution, results, renders, direction):
+def audit_creative(plan, execution, results, renders, direction, general_direction=None):
     direction = CreativeDirection.model_validate(direction)
     scenes = plan.decision.bundle.scene_plan.scenes
     direction.validate_lesson([c for s in scenes for c in s.concept_ids])
+    guidance = {}
+    if general_direction:
+        from ..intelligence.general_direction import LessonDirection
+        general_direction = LessonDirection.model_validate(general_direction)
+        ids = [c for s in scenes for c in s.concept_ids]
+        general_direction.validate_single_scenes({key("con", b):b.text for b in plan.blocks
+                                                  if b.source_id == "src_primary"}, ids)
+        guidance = {s.sources[0]:s for s in general_direction.scenes}
     blocks = {key("con",b):b for b in plan.blocks if b.source_id == "src_primary"}
     tasks = {t.task_id:t for t in execution.tasks}
     objectives, audiovisual, checks = {}, [], []
@@ -18,6 +26,9 @@ def audit_creative(plan, execution, results, renders, direction):
         manifest = results[render]["data"]["manifest"]
         board = Storyboard.model_validate(manifest["storyboard"])
         expected = compile_scene(authored,scene.concept_ids,scene.objective_ids)
+        if guidance:
+            from ..intelligence.general_direction import guide_authored_scene
+            expected = guide_authored_scene(expected, [guidance[c] for c in scene.concept_ids])
         if board != expected or not verify_gate("xor",board.motion.rows):
             raise GenerationError("Creative storyboard differs from validated direction.")
         voice = next(t for t in tasks.values() if t.scene_id == scene.scene_id

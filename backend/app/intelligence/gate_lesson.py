@@ -316,7 +316,110 @@ def relation_rule(text, gate):
     return True
 
 
-def presentation(block, lesson=None):
+def inferred_gate(blocks):
+    """Recognize a single named gate without requiring an objective checklist."""
+    names = {m[1].lower() for block in blocks if block.kind != "code"
+             for m in re.finditer(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", block.text)}
+    return next(iter(names)) if len(names) == 1 else None
+
+
+def gate_expression_lines(text):
+    """Do not reinterpret unrelated equations in mixed lessons as Boolean rules."""
+    return [m[0] for m in re.finditer(r"(?im)^[ \t]*Y[ \t]*=[^\r\n]+", text)
+            if re.search(r"(?i)[AB]", m[0].split("=", 1)[1])
+            and not re.search(r"(?i)\b[xyz]\b|\d", m[0].split("=", 1)[1])]
+
+
+def gate_table_order(table, gate):
+    headers = tuple(h.strip().upper() for h in table.headers)
+    if headers != (("A", "Y") if gate == "not" else ("A", "B", "Y")):
+        return None
+    canonical = expected_rows(gate)
+    try:
+        rows = [tuple(int(v) for v in row) for row in table.rows]
+        order = [canonical.index(row) for row in rows]
+    except (ValueError, TypeError):
+        raise ValueError("Truth table conflicts with the gate.") from None
+    if len(set(order)) != len(order):
+        raise ValueError("Truth table repeats an input combination.")
+    return order
+
+
+def verify_gate_tables(blocks, gate):
+    for block in blocks:
+        if block.kind != "code":
+            for table in markdown_tables(block.text):
+                gate_table_order(table, gate)
+
+
+def explicit_relation(text, gate):
+    """Check a narrow natural language relation; other wording remains unverified."""
+    both = re.compile(r"(?i)\b(?:is|outputs?|returns?|produces?|gives?)\s+(?:a\s+)?"
+                      r"(0|1|zero|one|high|low)\s+(?:only\s+)?(?:when|if)\s+"
+                      r"(both\s+inputs?\s+are|at\s+least\s+one\s+input\s+is)\s+"
+                      r"(0|1|zero|one|high|low)\b")
+    if gate != "not":
+        matches = list(both.finditer(text))
+        for m in matches:
+            bit = int(m[1].lower() in ("1", "one", "high"))
+            state = int(m[3].lower() in ("1", "one", "high"))
+            condition = (lambda row: row[0] == row[1] == state) if m[2].lower().startswith("both") else (
+                lambda row: state in row[:2])
+            if any(row[-1] != bit for row in expected_rows(gate) if condition(row)):
+                raise ValueError("Gate input relationship conflicts with its Boolean behavior.")
+        if matches:
+            return True
+    pattern = (r"(?i)\b(?:outputs?|returns?|produces?|gives?)\s+(?:a\s+)?"
+               r"(0|1|zero|one|high|low)\s+(?:only\s+)?(?:when|if)\s+"
+               r"(?:the\s+)?(?:two\s+)?inputs?\s+(?:are\s+)?"
+               r"(equal|same|different|match|differ)\b")
+    found = list(re.finditer(pattern, text))
+    if gate not in ("xor", "xnor"):
+        return False
+    for m in found:
+        bit = int(m[1].lower() in ("1", "one", "high"))
+        equal = m[2].lower() in ("equal", "same", "match")
+        if any(row[-1] != bit for row in expected_rows(gate) if (row[0] == row[1]) == equal):
+            raise ValueError("Gate input relationship conflicts with its Boolean behavior.")
+    return bool(found)
+
+
+def inferred_presentation(block, gate):
+    """Use checked gate visuals only for explicitly recognizable source structures."""
+    if block.kind == "code" or not gate:
+        return None
+    text = clean_heading(block.text)
+    rows = expected_rows(gate)
+    if relation_rule(text, gate) or explicit_relation(text, gate):
+        return text, text, {"mode": "cycle", "gate": gate}
+    if lines := gate_expression_lines(text):
+        verify_expression("\n".join(lines), gate)
+        spoken = text
+        for line in lines:
+            spoken = spoken.replace(line, spoken_expression(line, gate))
+        return text, spoken, {"mode": "cycle", "gate": gate}
+    matches = list(re.finditer(r"(?i)when\s+A\s*=\s*([01])(?:\s+and\s+B\s*=\s*([01]))?,\s*(?:the\s+)?output\s+is\s+([01])[.!]?", text))
+    if matches:
+        verify_working(block.text, gate)
+        indices, script = [], text
+        for m in matches:
+            a, b, y = m.groups()
+            row = (int(a), int(b), int(y)) if b is not None else (int(a), int(y))
+            indices.append(rows.index(row))
+            bits = ("zero", "one")
+            spoken = f"When A is {bits[int(a)]}"
+            if b is not None:
+                spoken += f" and B is {bits[int(b)]}"
+            script = script.replace(m[0], spoken + f", Y is {bits[int(y)]}.")
+        return text, script, ({"mode": "row", "gate": gate, "row": indices[0]} if len(indices) == 1
+                              else {"mode": "sequence", "gate": gate, "order": indices})
+    if re.fullmatch(rf"(?i)\s*#{{1,6}}\s+{gate}\s+gate(?:\s*[—–:-].*)?\s*", block.text):
+        row = next(i for i, r in enumerate(rows) if r[-1] == 1)
+        return text, f"Let's look at the {gate.upper()} gate.", {"mode": "row", "gate": gate, "row": row}
+    return None
+
+
+def presentation(block, lesson=None, gate=None):
     """Return display text, narration and an optional validated visual instruction."""
     if block.kind == "code":
         return block.text, block.text, None
@@ -333,12 +436,25 @@ def presentation(block, lesson=None):
             after = teaching_body("\n".join(lines[table.end_line:]))
             return " ".join(x for x in (before, "Truth table", after) if x), " ".join(
                 x for x in (before, script, after) if x), {"mode": "cycle", "gate": lesson.gate}
+        if gate and (order := gate_table_order(table, gate)) is not None:
+            from types import SimpleNamespace
+            lines = block.text.splitlines()
+            before = teaching_body("\n".join(lines[:table.first_line]))
+            after = teaching_body("\n".join(lines[table.end_line:]))
+            rows = expected_rows(gate)
+            script = spoken_rows(SimpleNamespace(rows=[rows[i] for i in order]))
+            return " ".join(x for x in (before, "Truth table", after) if x), " ".join(
+                x for x in (before, script, after) if x), {"mode": "sequence", "gate": gate, "order": order}
         lines = block.text.splitlines()
         before = clean_heading("\n".join(lines[:table.first_line]))
         after = clean_heading("\n".join(lines[table.end_line:]))
         script = " ".join(x for x in (before, present_table(table), after) if x)
         return " ".join(x for x in (before, "Data table", after) if x), script, {
             "mode": "table", "headers": list(table.headers), "rows": [list(r) for r in table.rows]}
+    if not lesson and gate:
+        inferred = inferred_presentation(block, gate)
+        if inferred:
+            return inferred
     if lesson:
         text = teaching_body(block.text) or text
         if re.fullmatch(rf"(?i)\s*#{{1,6}}\s+{lesson.gate}\s+gate(?:\s*[—–:-].*)?\s*", block.text):

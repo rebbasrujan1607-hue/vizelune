@@ -4,7 +4,7 @@ import re
 import ast
 
 from ..intelligence.knowledge import key
-from ..intelligence.gate_lesson import gate_lesson, presentation, role_for
+from ..intelligence.gate_lesson import expected_rows, gate_lesson, inferred_gate, presentation, role_for
 from ..intelligence.director import MotionPlan, directed_narration
 from ..intelligence.cinematic import Storyboard
 from .pipeline import GenerationError, narration_text
@@ -68,7 +68,8 @@ def audit(plan, execution, results, renders):
     scenes = plan.decision.bundle.scene_plan.scenes
     primary = [b for b in plan.blocks if b.source_id == "src_primary"]
     lesson = gate_lesson(primary)
-    objective_rows, checks, audiovisual = {}, [], []
+    gate = None if lesson else inferred_gate(primary)
+    objective_rows, checks, audiovisual, standard_inputs = {}, [], [], []
     originals = {"src_primary": plan.original.explanation, **{s.source_id: s.text for s in plan.original.supporting}}
     for scene, render_id in zip(scenes, renders, strict=True):
         manifest = results[render_id]["data"]["manifest"]
@@ -86,6 +87,18 @@ def audit(plan, execution, results, renders):
         if board:
             checks.append({"scene_id": scene.scene_id, "check": "cinematic_layout",
                            **manifest.get("cinematic_validation", {})})
+        excerpts = []
+        if board and board.motion.kind == "concept":
+            groups = {}
+            for obj in board.objects:
+                if obj.id.startswith("v.") and obj.shape == "text":
+                    groups.setdefault(obj.id.rsplit(".", 1)[0], []).append(obj.text)
+            excerpts = [" ".join(lines) for lines in groups.values()]
+            source = compact(" ".join(blocks[c].text for c in scene.concept_ids))
+            if any(compact(excerpt) not in source for excerpt in excerpts):
+                raise GenerationError("A visual excerpt differs from its source.")
+        standard_inputs.append((scene.scene_id, board, {c: blocks[c].text for c in scene.concept_ids},
+                                manifest.get("cinematic_validation"), bool(manifest.get("cues"))))
         if motion and motion.gate:
             from ..engines.motion import gate_state
             if not verify_gate(motion.gate, motion.rows):
@@ -122,8 +135,8 @@ def audit(plan, execution, results, renders):
                     end = events[i+1][0] if i+1 < len(events) else manifest["frames"]
                     frame = (start+end)//2
                     for obj in evaluate(board,frame,manifest["frames"],events,anchors):
-                        if (obj["shape"] == "circle" and obj.get("role") and obj["opacity"] > .95
-                                and obj["id"] in ("signal.a","signal.b","signal.y")):
+                        if (obj["shape"] == "circle" and obj.get("role") in ("A", "B", "Y")
+                                and obj["opacity"] > .95):
                             frame_checks.append({"frame":frame,"state_index":index,"object":obj["id"],
                                 "role":obj["role"],"value":obj["signal"],"x":obj["x"],"y":obj["y"],
                                 "radius":obj["radius"],"stroke":obj["width"]})
@@ -175,8 +188,8 @@ def audit(plan, execution, results, renders):
                 for ref, text in source:
                     display = spoken = narration_text(text)
                     spec = None
-                    if ref.source_id == "src_primary" and (lesson or "|" in text):
-                        rendered, narrated, spec = presentation(blocks[cid], lesson)
+                    if ref.source_id == "src_primary" and (lesson or gate or "|" in text):
+                        rendered, narrated, spec = presentation(blocks[cid], lesson, gate)
                         if lesson or spec:
                             display, spoken = rendered, narrated
                     if motion and ref.source_id == "src_primary":
@@ -185,7 +198,7 @@ def audit(plan, execution, results, renders):
                         actual = manifest.get("structured_visual") or {}
                         if any(actual.get(k) != v for k, v in spec.items()):
                             raise GenerationError("The structured visual differs from the source presentation.")
-                        if "gate" in spec and sorted(map(tuple, actual.get("rows", []))) != list(lesson.rows):
+                        if "gate" in spec and sorted(map(tuple, actual.get("rows", []))) != expected_rows(spec["gate"]):
                             raise GenerationError("The displayed gate rows differ from the source.")
                     expected = compact(display)
                     expected_spoken = compact(spoken)
@@ -198,6 +211,10 @@ def audit(plan, execution, results, renders):
                            "render_manifest": bool(expected and expected in layers),
                            "narration_script": bool(expected_spoken and expected_spoken in script),
                            "caption_text": bool(expected_spoken and expected_spoken in captions),
+                           "visual_evidence": ("source_excerpts_only" if excerpts else
+                                               "structured_domain" if motion and motion.gate else
+                                               "not_independently_verified"),
+                           "visual_excerpts": excerpts,
                            "semantic_correctness": "unverified", "spoken_audio": "not_transcribed"}
                     if not all(row[k] for k in ("source_present", "render_manifest", "narration_script", "caption_text")):
                         raise GenerationError("A source passage is missing from a rendered scene or narration script.")
@@ -222,5 +239,12 @@ def audit(plan, execution, results, renders):
             metadata.append({"objective_id": objective.objective_id, "description": description,
                 "source_start": checklist.start + pos, "source_end": checklist.start + pos + len(description),
                 "scene_ids": [s.scene_id for s in scenes if related.intersection(s.concept_ids)]})
-    return {"objectives": objective_rows, "objective_metadata": metadata, "domain_checks": checks, "audiovisual": audiovisual,
+    from .quality_standards import assess_scene
+    standards = {sid: [c.model_dump() for c in assess_scene(board, sources,
+        layout=layout.get("layout_issues", []) if layout else None, timing=timing,
+        domain_checks=[c["check"] for c in checks if c["scene_id"] == sid and c.get("state") == "passed"
+                       and c["check"] != "cinematic_layout"])]
+        for sid, board, sources, layout, timing in standard_inputs}
+    return {"objectives": objective_rows, "objective_metadata": metadata, "domain_checks": checks,
+            "quality_standards": standards, "audiovisual": audiovisual,
             "scope": "Manifest and script evidence; rendered pixels and spoken meaning are not independently verified."}

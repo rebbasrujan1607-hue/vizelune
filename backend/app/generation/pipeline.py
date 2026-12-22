@@ -10,7 +10,7 @@ from ..contracts.engines import BINDINGS, EngineRequest
 from ..intelligence import plan_intelligence
 from ..intelligence.execution import prepare_invocations, request_id
 from ..intelligence.knowledge import key
-from ..intelligence.gate_lesson import gate_lesson, presentation
+from ..intelligence.gate_lesson import gate_lesson, inferred_gate, presentation
 from ..intelligence.director import direct_scene, directed_narration, narration_cue
 from ..intelligence.cinematic import CreativeAdvice, storyboard
 from ..intelligence.models import IntelligenceInput
@@ -68,21 +68,30 @@ def reframe_creative(plan, direction):
     """Regroup source scenes without changing concepts, objectives or the decision engine."""
     from ..intelligence.creative_contract import CreativeDirection
     direction = CreativeDirection.model_validate(direction)
+    ids = [s.concept_ids[0] for s in plan.decision.bundle.scene_plan.scenes]
+    direction.validate_lesson(ids)
+    return reframe_groups(plan, [s.concept_ids for s in direction.scenes],
+                          [s.teaching_goal for s in direction.scenes]), direction
+
+
+def reframe_groups(plan, groups, purposes):
+    """Regroup independent source scenes without changing objective coverage."""
     decision, bundle = plan.decision, plan.decision.bundle
     old = bundle.scene_plan.scenes
     if any(len(s.concept_ids) != 1 or s.dependency_ids for s in old):
         raise GenerationError("Creative regrouping requires independent source scenes.")
     ids = [s.concept_ids[0] for s in old]
-    direction.validate_lesson(ids)
+    if [c for group in groups for c in group] != ids:
+        raise GenerationError("Creative grouping must preserve all source concepts in order.")
     by_id = {s.concept_ids[0]:s for s in old}
     scenes, mapping = [], {}
-    for i, authored in enumerate(direction.scenes):
-        members = [by_id[c] for c in authored.concept_ids]
+    for i, (group, purpose) in enumerate(zip(groups, purposes, strict=True)):
+        members = [by_id[c] for c in group]
         first = members[0]
         union = lambda field: list(dict.fromkeys(v for s in members for v in getattr(s,field)))
-        scene = first.model_copy(update={"concept_ids":authored.concept_ids,
+        scene = first.model_copy(update={"concept_ids":group,
             "objective_ids":union("objective_ids"),"strategy_ids":union("strategy_ids"),"order":i,
-            "purpose":authored.teaching_goal,"dependency_ids":[]})
+            "purpose":purpose,"dependency_ids":[]})
         scenes.append(scene)
         for member in members:
             mapping[member.scene_id] = scene.scene_id
@@ -90,11 +99,11 @@ def reframe_creative(plan, direction):
     bundle = bundle.model_copy(update={"scene_plan":scene_plan})
     coverage = [c.model_copy(update={"scene_ids":list(dict.fromkeys(mapping[s] for s in c.scene_ids))})
                 for c in decision.coverage]
-    return plan.model_copy(update={"decision":decision.model_copy(update={"bundle":bundle,"coverage":coverage})}), direction
+    return plan.model_copy(update={"decision":decision.model_copy(update={"bundle":bundle,"coverage":coverage})})
 
 
 def build(job_id, explanation, instructions, supporting, snapshot, images=(), creative_advice=None,
-          creative_direction=None):
+          creative_direction=None, general_direction=None):
     plan = plan_intelligence(IntelligenceInput(job_id=job_id, explanation=explanation,
         instructions=instructions or "", supporting=supporting, language="en-US"), snapshot=snapshot, block_chars=240)
     if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
@@ -103,10 +112,27 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     if not plan.review_passed or not plan.decision or plan.decision.feasibility != "feasible":
         raise GenerationError("The explanation has unresolved objectives or unsupported requirements. Review its structure and instructions.",
                               report=plan_summary(plan))
+    source_order = ([c for scene in plan.decision.bundle.scene_plan.scenes for c in scene.concept_ids]
+                    if general_direction is not None else [])
     if creative_direction is not None:
         if creative_advice or supporting or images:
             raise GenerationError("Creative direction requires the original local gate lesson only.")
         plan, creative_direction = reframe_creative(plan, creative_direction)
+    if general_direction is not None:
+        from ..intelligence.general_direction import LessonDirection
+        if creative_advice or supporting or images:
+            raise GenerationError("General direction cannot be combined with other creative inputs.")
+        general_direction = LessonDirection.model_validate(general_direction)
+        texts = {key("con", b): b.text for b in plan.blocks if b.source_id == "src_primary"}
+        general_direction.validate_sources(texts, source_order)
+        if creative_direction:
+            general_direction.validate_single_scenes(texts, source_order)
+        elif any(len(s.sources) > 1 for s in general_direction.scenes):
+            if any(len(s.sources) > 1 and s.method in ("logic", "formula", "code", "graph")
+                   for s in general_direction.scenes):
+                raise GenerationError("Verified domain scenes cannot be regrouped.")
+            plan = reframe_groups(plan, [s.sources for s in general_direction.scenes],
+                                  [s.rationale for s in general_direction.scenes])
     scenes = plan.decision.bundle.scene_plan.scenes
     if not 1 <= len(scenes) <= 16:
         raise GenerationError("This local renderer supports at most 16 scenes per job.", report=plan_summary(plan))
@@ -115,6 +141,10 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     inv = prepare_invocations(plan)
     extras, rendered, validations = [], [], []
     blocks = {key("con", b): b for b in plan.blocks if b.source_id == "src_primary"}
+    profiles = {p.concept_id:p for p in plan.learning_profiles}
+    directed = {}
+    if general_direction is not None:
+        directed = {cid:s for s in general_direction.scenes for cid in s.sources}
     # Only trusted internal callers may supply advice, already obtained through
     # the separately authorized provider. It cannot add source or change states.
     advice = {cid: CreativeAdvice.model_validate(value) for cid, value in (creative_advice or {}).items()}
@@ -122,6 +152,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         raise GenerationError("Creative advice refers to an unknown source concept.", report=plan_summary(plan))
     used_advice = set()
     lesson = gate_lesson(list(blocks.values()))
+    inferred = None if lesson else inferred_gate(list(blocks.values()))
     for scene_index, scene in enumerate(scenes):
         authored = creative_direction.scenes[scene_index] if creative_direction else None
         caps = {c.capability for c in scene.contributions}
@@ -135,7 +166,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         visuals, scripts, visual_specs = [], [], []
         for cid in scene.concept_ids:
             block = blocks[cid]
-            display, spoken, spec = presentation(block, lesson)
+            display, spoken, spec = presentation(block, lesson, inferred)
             visuals.append(display if spec or lesson else block.text)
             scripts.append(spoken if spec or lesson else narration_text(block.text))
             if spec:
@@ -157,7 +188,20 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         # Other scenes keep the existing renderer and source-linked narration.
         motion = (direct_scene(visual, visual_spec, code) if not authored and len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
+        direction = directed.get(scene.concept_ids[0]) if not authored else None
+        if direction:
+            expected = ("logic" if motion and motion.gate else "formula" if motion and motion.kind == "linear"
+                        else "code" if motion and motion.kind == "stack" else None)
+            if (expected and direction.method != expected) or (not expected and direction.method in
+                    ("logic", "formula", "code", "graph")):
+                raise GenerationError("Directed method does not match the verified local capability.")
+            if direction.method == "graph" or visual_spec and not expected:
+                raise GenerationError("Directed scene requires an unavailable domain adapter.")
         scene_advice = advice.get(scene.concept_ids[0]) if len(scene.concept_ids) == 1 else None
+        if direction and motion:
+            scene_advice = CreativeAdvice(strategy=direction.strategy, focus="relationships",
+                composition=direction.focus, choreography=direction.motion, narration_style="direct",
+                rationale=direction.rationale)
         if motion and not authored:
             script = directed_narration(motion, script)
             cue = narration_cue(motion, scene_advice.narration_style) if scene_advice else ""
@@ -165,20 +209,42 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                 script = cue + " " + script
             if len(script) > 600:
                 raise GenerationError("Directed narration exceeds the local scene limit.", report=plan_summary(plan))
+        if direction and direction.bridge:
+            script += " " + direction.bridge
+            if len(script) > 600:
+                raise GenerationError("Directed narration exceeds the local scene limit.")
         cinema = None
         if authored:
             from ..intelligence.creative_contract import compile_scene
             cinema = compile_scene(authored,scene.concept_ids,scene.objective_ids)
+            if general_direction:
+                from ..intelligence.general_direction import guide_authored_scene
+                if any(directed[c].method != "logic" for c in scene.concept_ids):
+                    raise GenerationError("Authored logic requires matching source guidance.")
+                cinema = guide_authored_scene(cinema, [directed[c] for c in scene.concept_ids])
             motion = cinema.motion
         elif motion:
             backend = os.getenv("VIZELUNE_CINEMATIC_BACKEND", "vector")
             if backend not in ("vector", "manim"):
                 raise GenerationError("Unknown local cinematic backend.", report=plan_summary(plan))
-            if scene_advice:
+            if scene.concept_ids[0] in advice:
                 used_advice.add(scene.concept_ids[0])
-            cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,
-                                objective_ids=scene.objective_ids)
+            if motion.gate:
+                from ..intelligence.logic_scene import logic_storyboard
+                cinema = logic_storyboard(motion, script, scene.concept_ids, scene.objective_ids, scene_advice)
+            else:
+                cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,
+                                    objective_ids=scene.objective_ids)
             cinema = cinema.model_copy(update={"backend": backend})
+        elif not authored and (len(scene.concept_ids) == 1 or direction) and not supporting_text and not images and not re.search(r"(?im)^\s*graph\s*:", visual) and not visual_spec and not code and not math and not caps - {"screen_content", "narration_specification", "subtitle_specification"} and importlib.util.find_spec("resvg_py"):
+            from ..intelligence.general_direction import automatic_scene, compile_direction_scene
+            generic = direction or automatic_scene(scene.concept_ids[0], blocks[scene.concept_ids[0]].text,
+                                                   profiles[scene.concept_ids[0]])
+            if generic:
+                cinema = compile_direction_scene(generic, scene.concept_ids, scene.objective_ids, script)
+                motion = cinema.motion
+        if direction and not cinema:
+            raise GenerationError("Directed scene has no supported local renderer.")
         fps = 30 if motion else 24
         gates = [re.search(r"(?i)\b(AND|OR|NAND|NOR|XOR|XNOR|NOT)\s+gate\b", blocks[c].text)
                  for c in scene.concept_ids]

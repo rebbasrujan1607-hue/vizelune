@@ -551,6 +551,8 @@ def stack_story(motion):
 
 
 def storyboard(motion, advice=None, narration="", concept_ids=(), objective_ids=()):
+    if motion.kind == "concept":
+        raise ValueError("Concept scenes require the source bound direction compiler")
     if advice is not None:
         advice = CreativeAdvice.model_validate(advice)
     base = (gate_story(motion, advice) if motion.gate else

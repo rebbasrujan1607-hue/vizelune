@@ -193,7 +193,7 @@ GATE_OUTPUT = {"main_gate":"Y","notA_gate":"notA","notB_gate":"notB","and1_gate"
 COLORS = {"primary":"#c7bbff","signal":"#58e2c3","muted":"#aabbd0"}
 
 
-def compile_scene(scene, concept_ids, objective_ids):
+def compile_scene(scene, concept_ids, objective_ids, gate="xor"):
     """Translate validated primitives into the existing E12/E23 storyboard."""
     objects, nodes = [], {n.id:n for n in scene.nodes}
     def depth(node_id, visiting=frozenset()):
@@ -217,15 +217,15 @@ def compile_scene(scene, concept_ids, objective_ids):
             lp = [p.model_copy(update={"y":p.y-49*p.scale}) for p in ps]
             add_text(ident+".label",label,0,0,22,col,min(9,n.layer+1),lp)
         elif n.kind == "gate":
-            kind = ("xor" if n.binding == "main_gate" else "not" if n.binding.startswith("not")
+            kind = (gate if n.binding == "main_gate" else "not" if n.binding.startswith("not")
                     else "and" if n.binding.startswith("and") else "or")
             signal = GATE_OUTPUT[n.binding]
             objects.append(path(ident,gate_outline(kind),ps,closed=True,fill="#202c48",stroke=col,
                                 signal=signal,glow=True,layer=n.layer))
-            if kind == "xor":
+            if kind in ("xor", "xnor"):
                 arc = [(-100+40*__import__("math").sin(__import__("math").pi*i/24),-72+144*i/24) for i in range(25)]
                 objects.append(path(ident+".arc",arc,ps,stroke=col,layer=n.layer))
-            if kind == "not":
+            if kind in ("not", "nand", "nor", "xnor"):
                 bp = [p.model_copy(update={"x":p.x+99*p.scale}) for p in ps]
                 objects.append(track(ident+".bubble","circle",bp,radius=8,stroke=col,fill="#202c48",layer=n.layer))
             add_text(ident+".name",kind.upper(),0,0,26,"#edf4ff",min(9,n.layer+1),ps)
@@ -238,7 +238,10 @@ def compile_scene(scene, concept_ids, objective_ids):
             add_text(ident,n.label,0,0,30,col,n.layer,ps)
         elif n.kind == "formula":
             if "circuit" not in scene.topics:
-                add_text(ident,"Y = A′B + AB′",0,0,40,col,n.layer,ps)
+                formulas = {"xor":"Y = A′B + AB′", "xnor":"Y = A′B′ + AB", "and":"Y = AB",
+                            "or":"Y = A + B", "nand":"Y = (AB)′", "nor":"Y = (A + B)′",
+                            "not":"Y = A′"}
+                add_text(ident,formulas[gate],0,0,40,col,n.layer,ps)
             else:
                 # Match the two product terms to the labels beneath their gates.
                 from ..engines.cinematic_render import font
@@ -252,14 +255,15 @@ def compile_scene(scene, concept_ids, objective_ids):
                     cursor += width
         elif n.kind == "table":
             # The table's values are generated from the same verified rows as the signals.
-            for r, values in enumerate([["A","B","Y"], *expected_rows("xor")]):
+            headers = ["A","Y"] if gate == "not" else ["A","B","Y"]
+            for r, values in enumerate([headers, *expected_rows(gate)]):
                 if r:
                     rp = [p.model_copy(update={"x":p.x,"y":p.y+(r-2)*43*p.scale}) for p in ps]
                     objects.append(path(f"{ident}.row{r}",[(-84,-18),(84,-18),(84,18),(-84,18)],rp,
                                         closed=True,fill="#173e48",stroke="#3d9b93",layer=max(0,n.layer-1),
                                         row_index=r-1,active_only=True))
                 for c, value in enumerate(values):
-                    dx, dy = (c-1)*55, (r-2)*43
+                    dx, dy = (c-(len(headers)-1)/2)*55, (r-2)*43
                     tp = [p.model_copy(update={"x":p.x+dx*p.scale,"y":p.y+dy*p.scale}) for p in ps]
                     add_text(f"{ident}.r{r}c{c}",str(value),0,0,25,col,min(9,n.layer+1),tp,
                              row_index=r-1 if r else None)
@@ -283,8 +287,8 @@ def compile_scene(scene, concept_ids, objective_ids):
     anchors = [Anchor(at=at,phrase=phrase) for at,phrase in
                ((.22,"A-prime"),(.46,"Each AND path"),(.71,"the OR combines"))
                if phrase in narration] if "circuit" in scene.topics else []
-    motion = MotionPlan(kind="gate_step",title="XOR teaching scene",gate="xor",
-                        rows=[list(r) for r in expected_rows("xor")],order=[b.row for b in scene.beats])
+    motion = MotionPlan(kind="gate_step",title=gate.upper()+" teaching scene",gate=gate,
+                        rows=[list(r) for r in expected_rows(gate)],order=[b.row for b in scene.beats])
     # A restrained push toward the teaching focus keeps the authored framing
     # while leaving the caption band and canvas margins intact.
     push = .025 if "circuit" in scene.topics else .04
@@ -292,8 +296,8 @@ def compile_scene(scene, concept_ids, objective_ids):
               CameraPose(at=.68,x=scene.camera_x,y=scene.camera_y,zoom=scene.zoom+push),
               CameraPose(at=1,x=scene.camera_x,y=scene.camera_y,zoom=scene.zoom+push)]
     return Storyboard(motion=motion,objective=scene.teaching_goal[:120],
-        relationships=["All signal values follow the verified XOR truth table"],
-        strategy="trace",continuity="gate.xor",narration=narration,concept_ids=concept_ids,
+        relationships=["All signal values follow the verified gate truth table"],
+        strategy="trace",continuity="gate."+gate,narration=narration,concept_ids=concept_ids,
         objective_ids=objective_ids,objects=objects,anchors=anchors,
         camera=camera,
         state_cues=[{"phrase":b.cue,"row":b.row} for b in scene.beats],transition=scene.transition)

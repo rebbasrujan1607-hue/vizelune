@@ -13,7 +13,7 @@ from .quality import audit
 
 
 async def generate(job_id, explanation, instructions, supporting, storage, cancel, progress, creative_advice=None,
-                   creative_direction=None):
+                   creative_direction=None, general_direction=None):
     start = time.monotonic()
     stages = {}
     snapshot = registry()
@@ -23,7 +23,8 @@ async def generate(job_id, explanation, instructions, supporting, storage, cance
     tick = time.monotonic()
     await progress("planning", 5)
     plan, execution, renders, validations = await asyncio.to_thread(
-        build, UUID(job_id), explanation, instructions, supporting, snapshot, images, creative_advice, creative_direction)
+        build, UUID(job_id), explanation, instructions, supporting, snapshot, images, creative_advice,
+        creative_direction, general_direction)
     stages["planning"] = time.monotonic() - tick
     if cancel.is_set():
         raise asyncio.CancelledError()
@@ -50,7 +51,7 @@ async def generate(job_id, explanation, instructions, supporting, storage, cance
             quality = audit(plan, execution, results, renders)
         else:
             from .creative_quality import audit_creative
-            quality = audit_creative(plan, execution, results, renders, creative_direction)
+            quality = audit_creative(plan, execution, results, renders, creative_direction, general_direction)
         stages["quality_audit"] = time.monotonic() - tick
         await progress("assembling", 85)
         tick = time.monotonic()

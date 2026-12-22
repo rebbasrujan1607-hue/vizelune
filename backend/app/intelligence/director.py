@@ -14,7 +14,7 @@ LINEAR = re.compile(r"(?im)^\s*y\s*=\s*(-?\d+(?:\.\d{1,2})?)\s*\*?\s*x\s*([+-])\
 class MotionPlan(Model):
     version: Literal["1.0.0"] = "1.0.0"
     kind: Literal["gate_intro", "gate_rule", "gate_circuit", "gate_table", "gate_step",
-                  "gate_compare", "linear", "stack"]
+                  "gate_compare", "linear", "stack", "concept"]
     title: str = Field(min_length=1, max_length=64)
     gate: Literal["and", "or", "nand", "nor", "xor", "xnor", "not"] | None = None
     rows: list[list[int]] = Field(default_factory=list, max_length=4)

@@ -139,3 +139,13 @@ adds a source-bound, typed scene direction path for the supported Boolean
 lesson. It regroups consecutive source concepts and compiles to the existing
 E12 storyboard and E07 task graph. Local validation controls topology, signal
 values, geometry and timing; the public API and default local path are unchanged.
+
+## Post Test 1 generalization
+
+E04 exposes evidence based learning profiles. E06 can use source bound generic
+direction or verified domain adapters; E12 compiles their typed primitives and
+E07 retains execution ownership. Optional Luna direction and semantic review
+use the existing authorization and ledger boundary. Review suggestions cannot
+override deterministic state. See [the audit and verification guide](cinematic/generalization.md)
+for the distinction between generalized compositions and the preserved authored
+replay, costs and limitations.

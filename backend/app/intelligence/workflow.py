@@ -3,12 +3,14 @@ import asyncio
 from ..decision.planner import plan
 from ..orchestration.registry import registry
 from .knowledge import key, organize
-from .gate_lesson import gate_lesson, objective_checklist, role_for, verify_expression, verify_working
+from .gate_lesson import (explicit_relation, gate_expression_lines, gate_lesson, inferred_gate, objective_checklist, role_for,
+                          verify_expression, verify_working, relation_rule, verify_gate_tables)
 from .models import Annotation, Finding, IntelligenceInput, IntelligencePlan, SemanticFixture
 from .parsing import ParseLimit, parse_input
 from .review import restore_source_parts, review
 from .records import records
 from .semantic import evaluate_fixtures, recommend
+from .learning_profile import profile
 
 
 LIMITATIONS = [
@@ -41,6 +43,12 @@ def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None, bl
                            require_all=any(role_for(o) in ("table", "behavior") for o in lesson.objectives.values()))
             if selected.get(metadata.start):
                 raise ValueError("Supporting content linked to the objective checklist needs review.")
+        elif gate := inferred_gate(primary):
+            verify_expression("\n".join(gate_expression_lines(data.explanation)), gate)
+            verify_working(data.explanation, gate)
+            verify_gate_tables(primary, gate)
+            relation_rule(data.explanation, gate)
+            explicit_relation(data.explanation, gate)
     except ValueError as exc:
         return IntelligencePlan(original=data, blocks=primary, findings=[Finding(concept_id="con_input",
             category="coverage", detail=str(exc))], annotations=[], semantic_results=[], decision=None,
@@ -81,6 +89,10 @@ def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None, bl
                                 provenance="deterministic", verification="structural_only"))
     snapshot = snapshot or registry()
     decision = plan(decision_input, capability_snapshot=snapshot)
+    concepts = {c.concept_id: c for c in decision_input.concepts}
+    structures = {s.concept_id: s for s in decision_input.structures}
+    profiles = [profile(concepts[d.classification.concept_id], structures[d.classification.concept_id], d)
+                for d in decision.decisions]
     checks = review(decision_input, primary, selected, decision, data)
     for problem in checks:
         findings.append(Finding(concept_id="con_input", category="coverage", detail=problem))
@@ -92,7 +104,8 @@ def plan_intelligence(data: IntelligenceInput, *, fixtures=(), snapshot=None, bl
         provenance="deterministic", verification="structural_only"))
     all_blocks = primary_source + [b for group in selected.values() for b in group]
     return IntelligencePlan(original=data, blocks=all_blocks, findings=findings, annotations=notes,
-        semantic_results=semantic, decision=decision, prepared=decision_input, math_operations=math_operations,
+        semantic_results=semantic, decision=decision, prepared=decision_input, learning_profiles=profiles,
+        math_operations=math_operations,
         validation_requests=requests, validation_results=results, corrections=corrections, correction_results=corrected,
         review_passed=passed, limitations=LIMITATIONS[:])
 

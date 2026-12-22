@@ -173,3 +173,16 @@ AND lesson rendered locally; decoded marker checks passed. The formula and stack
 visual probes were rendered and inspected. See the [motion verification guide](motion/README.md)
 for timings, tool evaluation, test results and limits. No paid inference occurred.
 Independent viewing and listening remain necessary for final quality acceptance.
+
+## Post Test 1 generalization
+
+Implemented source bound teaching profiles, generic scene direction, grouped
+planning for independent concepts, reusable logic compositions, optional budgeted
+semantic review and a cross subject quality rubric. The original XOR lesson was
+rendered with Luna guidance through both the general compiler and the preserved
+authored adapter. The latter is recommended for review. Local AND, linear,
+stack and sequence renders passed structural checks. No Test 2 was started.
+
+See [the audit](cinematic/generalization.md) for financial reconciliation,
+reproduction and remaining limitations. Visual and spoken quality require
+independent developer acceptance.
