@@ -156,3 +156,10 @@ the gate adapter from the content; E12 evaluates its typed objects and logical
 states. An optional operator grant can apply Luna direction to this same path.
 See [closure verification](cinematic/generalization_closure.md) for the scope,
 financial controls and evidence. Other inputs retain the existing compiler.
+
+## Experimental VEIM foundation
+
+[VEIM V1.0](veim/README.md) proposes evidence-linked educational blueprints and
+an offline evaluation framework. It is isolated from production generation;
+E04/E06/E21 integration remains a future reviewed boundary. E07 and E01–E24
+retain their existing responsibilities.

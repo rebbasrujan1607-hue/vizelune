@@ -1,0 +1,520 @@
+{
+  "distribution": {
+    "biology": 3,
+    "chemistry": 3,
+    "computing": 19,
+    "economics": 3,
+    "mathematics": 12,
+    "physics": 9
+  },
+  "legacy_intent": "not available",
+  "legacy_method": "mapped E04 profile, not rendered quality",
+  "metrics": {
+    "acceptance": {
+      "capability_exact": 2,
+      "content_examples": 2,
+      "examples": 4,
+      "instruction_abstentions": 2,
+      "instruction_examples": 2,
+      "intent_correct": 4,
+      "legacy_method_correct": 2,
+      "method_correct": 4,
+      "missing_example_correct": 4,
+      "reference_evidence_covered": 2,
+      "reference_evidence_total": 2,
+      "source_partition_valid": 4,
+      "visual_form_correct": 4
+    },
+    "test": {
+      "capability_exact": 9,
+      "content_examples": 9,
+      "examples": 12,
+      "instruction_abstentions": 3,
+      "instruction_examples": 3,
+      "intent_correct": 12,
+      "legacy_method_correct": 8,
+      "method_correct": 12,
+      "missing_example_correct": 12,
+      "reference_evidence_covered": 9,
+      "reference_evidence_total": 9,
+      "source_partition_valid": 12,
+      "visual_form_correct": 12
+    },
+    "train": {
+      "capability_exact": 15,
+      "content_examples": 15,
+      "examples": 21,
+      "instruction_abstentions": 6,
+      "instruction_examples": 6,
+      "intent_correct": 21,
+      "legacy_method_correct": 9,
+      "method_correct": 20,
+      "missing_example_correct": 21,
+      "reference_evidence_covered": 15,
+      "reference_evidence_total": 15,
+      "source_partition_valid": 21,
+      "visual_form_correct": 20
+    },
+    "validation": {
+      "capability_exact": 9,
+      "content_examples": 9,
+      "examples": 12,
+      "instruction_abstentions": 3,
+      "instruction_examples": 3,
+      "intent_correct": 12,
+      "legacy_method_correct": 5,
+      "method_correct": 12,
+      "missing_example_correct": 12,
+      "reference_evidence_covered": 9,
+      "reference_evidence_total": 9,
+      "source_partition_valid": 12,
+      "visual_form_correct": 12
+    }
+  },
+  "near_duplicate_flags": [],
+  "rows": [
+    {
+      "family": "fraction_addition",
+      "id": "fraction_addition_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "fraction_addition",
+      "id": "fraction_addition_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "train",
+      "status": "needs_content"
+    },
+    {
+      "family": "fraction_addition",
+      "id": "fraction_addition_3",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "worked_example",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "stack",
+      "id": "stack_1",
+      "intent": "content",
+      "legacy_method": "sequence",
+      "method": "sequence",
+      "split": "train",
+      "status": "needs_review"
+    },
+    {
+      "family": "stack",
+      "id": "stack_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "train",
+      "status": "needs_content"
+    },
+    {
+      "family": "stack",
+      "id": "stack_3",
+      "intent": "mixed",
+      "legacy_method": "definition",
+      "method": "sequence",
+      "split": "train",
+      "status": "needs_review"
+    },
+    {
+      "family": "heat_transfer",
+      "id": "heat_transfer_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "heat_transfer",
+      "id": "heat_transfer_2",
+      "intent": "mixed",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "train",
+      "status": "needs_review"
+    },
+    {
+      "family": "heat_transfer",
+      "id": "heat_transfer_3",
+      "intent": "content",
+      "legacy_method": "sequence",
+      "method": "sequence",
+      "split": "train",
+      "status": "needs_review"
+    },
+    {
+      "family": "cell_membrane",
+      "id": "cell_membrane_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "cell_membrane",
+      "id": "cell_membrane_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "train",
+      "status": "needs_content"
+    },
+    {
+      "family": "cell_membrane",
+      "id": "cell_membrane_3",
+      "intent": "content",
+      "legacy_method": "comparison",
+      "method": "comparison",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "linear_equation",
+      "id": "linear_equation_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "formula",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "linear_equation",
+      "id": "linear_equation_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "train",
+      "status": "needs_content"
+    },
+    {
+      "family": "linear_equation",
+      "id": "linear_equation_3",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "formula",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "list_syntax",
+      "id": "list_syntax_1",
+      "intent": "content",
+      "legacy_method": "code",
+      "method": "code",
+      "split": "train",
+      "status": "proposed"
+    },
+    {
+      "family": "list_syntax",
+      "id": "list_syntax_2",
+      "intent": "mixed",
+      "legacy_method": "code",
+      "method": "code",
+      "split": "train",
+      "status": "needs_review"
+    },
+    {
+      "family": "list_syntax",
+      "id": "list_syntax_3",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "train",
+      "status": "needs_content"
+    },
+    {
+      "family": "probability",
+      "id": "probability_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "validation",
+      "status": "proposed"
+    },
+    {
+      "family": "probability",
+      "id": "probability_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "validation",
+      "status": "needs_content"
+    },
+    {
+      "family": "probability",
+      "id": "probability_3",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "worked_example",
+      "split": "validation",
+      "status": "proposed"
+    },
+    {
+      "family": "queue",
+      "id": "queue_1",
+      "intent": "content",
+      "legacy_method": "sequence",
+      "method": "sequence",
+      "split": "validation",
+      "status": "needs_review"
+    },
+    {
+      "family": "queue",
+      "id": "queue_2",
+      "intent": "mixed",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "validation",
+      "status": "needs_review"
+    },
+    {
+      "family": "queue",
+      "id": "queue_3",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "comparison",
+      "split": "validation",
+      "status": "proposed"
+    },
+    {
+      "family": "energy",
+      "id": "energy_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "validation",
+      "status": "proposed"
+    },
+    {
+      "family": "energy",
+      "id": "energy_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "validation",
+      "status": "needs_content"
+    },
+    {
+      "family": "energy",
+      "id": "energy_3",
+      "intent": "content",
+      "legacy_method": "sequence",
+      "method": "sequence",
+      "split": "validation",
+      "status": "needs_review"
+    },
+    {
+      "family": "evaporation",
+      "id": "evaporation_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "test",
+      "status": "proposed"
+    },
+    {
+      "family": "evaporation",
+      "id": "evaporation_2",
+      "intent": "mixed",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "test",
+      "status": "needs_review"
+    },
+    {
+      "family": "evaporation",
+      "id": "evaporation_3",
+      "intent": "content",
+      "legacy_method": "comparison",
+      "method": "comparison",
+      "split": "test",
+      "status": "proposed"
+    },
+    {
+      "family": "database_index",
+      "id": "database_index_1",
+      "intent": "content",
+      "legacy_method": "sequence",
+      "method": "sequence",
+      "split": "test",
+      "status": "needs_review"
+    },
+    {
+      "family": "database_index",
+      "id": "database_index_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "test",
+      "status": "needs_content"
+    },
+    {
+      "family": "database_index",
+      "id": "database_index_3",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "test",
+      "status": "needs_content"
+    },
+    {
+      "family": "geometric_similarity",
+      "id": "geometric_similarity_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "test",
+      "status": "proposed"
+    },
+    {
+      "family": "geometric_similarity",
+      "id": "geometric_similarity_2",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "worked_example",
+      "split": "test",
+      "status": "proposed"
+    },
+    {
+      "family": "geometric_similarity",
+      "id": "geometric_similarity_3",
+      "intent": "mixed",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "test",
+      "status": "needs_review"
+    },
+    {
+      "family": "xor_reserved",
+      "id": "xor_reserved_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "acceptance",
+      "status": "proposed"
+    },
+    {
+      "family": "xor_reserved",
+      "id": "xor_reserved_2",
+      "intent": "instruction_only",
+      "legacy_method": "diagram",
+      "method": null,
+      "split": "acceptance",
+      "status": "needs_content"
+    },
+    {
+      "family": "binary_search_reserved",
+      "id": "binary_search_reserved_1",
+      "intent": "content",
+      "legacy_method": "sequence",
+      "method": "sequence",
+      "split": "acceptance",
+      "status": "needs_review"
+    },
+    {
+      "family": "binary_search_reserved",
+      "id": "binary_search_reserved_2",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "acceptance",
+      "status": "needs_content"
+    },
+    {
+      "family": "market_prices",
+      "id": "market_prices_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "definition",
+      "split": "test",
+      "status": "proposed"
+    },
+    {
+      "family": "market_prices",
+      "id": "market_prices_2",
+      "intent": "content",
+      "legacy_method": "comparison",
+      "method": "comparison",
+      "split": "test",
+      "status": "proposed"
+    },
+    {
+      "family": "market_prices",
+      "id": "market_prices_3",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "test",
+      "status": "needs_content"
+    },
+    {
+      "family": "distance_plot",
+      "id": "distance_plot_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "graph",
+      "split": "validation",
+      "status": "needs_capability"
+    },
+    {
+      "family": "distance_plot",
+      "id": "distance_plot_2",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "graph",
+      "split": "validation",
+      "status": "needs_capability"
+    },
+    {
+      "family": "distance_plot",
+      "id": "distance_plot_3",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "validation",
+      "status": "needs_content"
+    },
+    {
+      "family": "network_links",
+      "id": "network_links_1",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "diagram",
+      "split": "train",
+      "status": "needs_capability"
+    },
+    {
+      "family": "network_links",
+      "id": "network_links_2",
+      "intent": "content",
+      "legacy_method": "definition",
+      "method": "diagram",
+      "split": "train",
+      "status": "needs_capability"
+    },
+    {
+      "family": "network_links",
+      "id": "network_links_3",
+      "intent": "instruction_only",
+      "legacy_method": "definition",
+      "method": null,
+      "split": "train",
+      "status": "needs_content"
+    }
+  ],
+  "scope": "synthetic structural labels; no human teaching scores",
+  "version": "1.0.0"
+}

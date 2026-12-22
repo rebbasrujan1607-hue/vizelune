@@ -194,3 +194,11 @@ structured gate lessons. A fresh original and a paraphrase were submitted throug
 the job API; the closure report records media, direction, budget and remaining
 quality limits. No Test 2 workflow was started. See the
 [closure report](cinematic/generalization_closure.md).
+
+## VEIM V1.0 foundation
+
+An isolated, untrained prototype now provides a 60-dimension catalog, typed
+blueprints, a synthetic seed and reproducible structural benchmarks. The
+[VEIM report](veim/README.md) records the Binary Search diagnosis, capability
+gaps, hardware and training prerequisites. No paid inference or production
+integration occurred; Test 2 remains paused.

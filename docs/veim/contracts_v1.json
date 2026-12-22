@@ -1,0 +1,1787 @@
+{
+  "blueprint": {
+    "$defs": {
+      "Objective": {
+        "additionalProperties": false,
+        "properties": {
+          "animation": {
+            "default": "unknown",
+            "enum": [
+              "required",
+              "optional",
+              "unnecessary",
+              "unknown"
+            ],
+            "title": "Animation",
+            "type": "string"
+          },
+          "confidence": {
+            "default": "low",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "correctness_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Correctness Evidence",
+            "type": "array"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/Span"
+            },
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^obj_[a-z0-9_]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "definition",
+              "sequence",
+              "comparison",
+              "worked_example",
+              "formula",
+              "code",
+              "diagram",
+              "graph"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "outcome": {
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Outcome",
+            "type": "string"
+          },
+          "prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Prerequisites",
+            "type": "array"
+          },
+          "required_capabilities": {
+            "items": {
+              "enum": [
+                "screen_content",
+                "code_analysis",
+                "code_trace",
+                "math_calculation",
+                "simulation_specification",
+                "animation_specification",
+                "diagram_specification",
+                "graph_specification"
+              ],
+              "type": "string"
+            },
+            "title": "Required Capabilities",
+            "type": "array"
+          },
+          "visualization": {
+            "default": "text",
+            "enum": [
+              "text",
+              "sequence",
+              "comparison",
+              "formula",
+              "code",
+              "diagram",
+              "graph"
+            ],
+            "title": "Visualization",
+            "type": "string"
+          },
+          "worked_example": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Worked Example"
+          }
+        },
+        "required": [
+          "id",
+          "outcome",
+          "evidence",
+          "method"
+        ],
+        "title": "Objective",
+        "type": "object"
+      },
+      "SceneRequirement": {
+        "additionalProperties": false,
+        "properties": {
+          "objective_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Objective Ids",
+            "type": "array"
+          },
+          "state_evidence_required": {
+            "default": false,
+            "title": "State Evidence Required",
+            "type": "boolean"
+          },
+          "visual": {
+            "enum": [
+              "text",
+              "sequence",
+              "comparison",
+              "formula",
+              "code",
+              "diagram",
+              "graph"
+            ],
+            "title": "Visual",
+            "type": "string"
+          }
+        },
+        "required": [
+          "objective_ids",
+          "visual"
+        ],
+        "title": "SceneRequirement",
+        "type": "object"
+      },
+      "Span": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "exclusiveMinimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "content",
+              "instruction",
+              "heading",
+              "code",
+              "unknown"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "kind"
+        ],
+        "title": "Span",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "factual_correctness": {
+        "const": "unverified",
+        "default": "unverified",
+        "title": "Factual Correctness",
+        "type": "string"
+      },
+      "instructions": {
+        "default": "",
+        "maxLength": 10000,
+        "title": "Instructions",
+        "type": "string"
+      },
+      "intent": {
+        "enum": [
+          "content",
+          "instruction_only",
+          "mixed",
+          "unknown"
+        ],
+        "title": "Intent",
+        "type": "string"
+      },
+      "learner_assumptions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Learner Assumptions",
+        "type": "array"
+      },
+      "misconceptions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Misconceptions",
+        "type": "array"
+      },
+      "objectives": {
+        "items": {
+          "$ref": "#/$defs/Objective"
+        },
+        "title": "Objectives",
+        "type": "array"
+      },
+      "requested_capabilities": {
+        "items": {
+          "enum": [
+            "screen_content",
+            "code_analysis",
+            "code_trace",
+            "math_calculation",
+            "simulation_specification",
+            "animation_specification",
+            "diagram_specification",
+            "graph_specification"
+          ],
+          "type": "string"
+        },
+        "title": "Requested Capabilities",
+        "type": "array"
+      },
+      "scene_requirements": {
+        "items": {
+          "$ref": "#/$defs/SceneRequirement"
+        },
+        "title": "Scene Requirements",
+        "type": "array"
+      },
+      "source": {
+        "maxLength": 1000000,
+        "minLength": 1,
+        "title": "Source",
+        "type": "string"
+      },
+      "spans": {
+        "items": {
+          "$ref": "#/$defs/Span"
+        },
+        "title": "Spans",
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "proposed",
+          "needs_content",
+          "needs_capability",
+          "needs_review"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "unresolved": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unresolved",
+        "type": "array"
+      },
+      "version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "source",
+      "intent",
+      "spans",
+      "status"
+    ],
+    "title": "Blueprint",
+    "type": "object"
+  },
+  "dimension_annotation": {
+    "additionalProperties": false,
+    "properties": {
+      "dimension_id": {
+        "title": "Dimension Id",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Evidence",
+        "type": "array"
+      },
+      "reviewer": {
+        "default": "unreviewed",
+        "enum": [
+          "synthetic_author",
+          "expert",
+          "unreviewed"
+        ],
+        "title": "Reviewer",
+        "type": "string"
+      },
+      "state": {
+        "enum": [
+          "known",
+          "unknown",
+          "not_applicable"
+        ],
+        "title": "State",
+        "type": "string"
+      },
+      "value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Value"
+      }
+    },
+    "required": [
+      "dimension_id",
+      "state"
+    ],
+    "title": "DimensionAnnotation",
+    "type": "object"
+  },
+  "dimensions": [
+    {
+      "allowed": [
+        "computing",
+        "mathematics",
+        "physics",
+        "biology",
+        "chemistry",
+        "economics",
+        "other"
+      ],
+      "annotation": "Identify the broad subject. Record only when supported by: explicit source label or domain terms.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Explicit source label or domain terms",
+      "group": "knowledge",
+      "id": "subject",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Identify the broad subject",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Name the main concept. Record only when supported by: source phrase naming the concept.",
+      "data_type": "text",
+      "dependencies": [
+        "subject"
+      ],
+      "evidence": "Source phrase naming the concept",
+      "group": "knowledge",
+      "id": "topic",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Name the main concept",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Identify a narrower concept. Record only when supported by: source passage naming the narrower concept.",
+      "data_type": "text",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source passage naming the narrower concept",
+      "group": "knowledge",
+      "id": "subtopic",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Identify a narrower concept",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "definition",
+        "process",
+        "comparison",
+        "formula",
+        "example",
+        "other"
+      ],
+      "annotation": "Classify the concept form. Record only when supported by: evidence of a definition process comparison or formula.",
+      "data_type": "category",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Evidence of a definition process comparison or formula",
+      "group": "knowledge",
+      "id": "concept_category",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Classify the concept form",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "List required prior concepts. Record only when supported by: explicit prerequisite or documented dependency.",
+      "data_type": "categories",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Explicit prerequisite or documented dependency",
+      "group": "knowledge",
+      "id": "prerequisite_knowledge",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "List required prior concepts",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "single",
+        "multiple",
+        "interdependent"
+      ],
+      "annotation": "Estimate structural complexity. Record only when supported by: count explicit concepts and dependencies.",
+      "data_type": "category",
+      "dependencies": [
+        "concept_relationships"
+      ],
+      "evidence": "Count explicit concepts and dependencies",
+      "group": "knowledge",
+      "id": "concept_complexity",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Estimate structural complexity",
+      "role": "derived",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Identify relationships among concepts. Record only when supported by: explicit links with endpoints.",
+      "data_type": "categories",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Explicit links with endpoints",
+      "group": "knowledge",
+      "id": "concept_relationships",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Identify relationships among concepts",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "verified",
+        "contradicted",
+        "unverified"
+      ],
+      "annotation": "Assess claims against independent evidence. Record only when supported by: independent domain check with referenced claims.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Independent domain check with referenced claims",
+      "group": "knowledge",
+      "id": "factual_accuracy",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Assess claims against independent evidence",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Identify intended learning outcomes. Record only when supported by: source objectives or explicitly labeled inference.",
+      "data_type": "categories",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source objectives or explicitly labeled inference",
+      "group": "knowledge",
+      "id": "learning_objectives",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Identify intended learning outcomes",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "introductory",
+        "procedural",
+        "advanced"
+      ],
+      "annotation": "Choose the depth of treatment. Record only when supported by: source depth and required operations.",
+      "data_type": "category",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Source depth and required operations",
+      "group": "knowledge",
+      "id": "knowledge_depth",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose the depth of treatment",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "primary",
+        "secondary",
+        "undergraduate",
+        "professional"
+      ],
+      "annotation": "Record stated education level. Record only when supported by: explicit learner description.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Explicit learner description",
+      "group": "learner",
+      "id": "education_level",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Record stated education level",
+      "role": "input",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "introductory",
+        "intermediate",
+        "advanced"
+      ],
+      "annotation": "Estimate task difficulty. Record only when supported by: prerequisites and task demands.",
+      "data_type": "category",
+      "dependencies": [
+        "education_level"
+      ],
+      "evidence": "Prerequisites and task demands",
+      "group": "learner",
+      "id": "difficulty_level",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Estimate task difficulty",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Record known prior knowledge. Record only when supported by: explicit learner statement only.",
+      "data_type": "categories",
+      "dependencies": [],
+      "evidence": "Explicit learner statement only",
+      "group": "learner",
+      "id": "prior_knowledge",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Record known prior knowledge",
+      "role": "input",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "slow",
+        "standard",
+        "fast"
+      ],
+      "annotation": "Record desired pace. Record only when supported by: explicit learner preference.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Explicit learner preference",
+      "group": "learner",
+      "id": "learning_pace",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Record desired pace",
+      "role": "input",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "annotation": "Flag simultaneous demands. Record only when supported by: count new elements per step.",
+      "data_type": "category",
+      "dependencies": [
+        "information_density"
+      ],
+      "evidence": "Count new elements per step",
+      "group": "learner",
+      "id": "cognitive_load",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Flag simultaneous demands",
+      "role": "derived",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Identify plausible misconceptions. Record only when supported by: source evidence or reviewed domain reference.",
+      "data_type": "categories",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source evidence or reviewed domain reference",
+      "group": "learner",
+      "id": "common_misconceptions",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Identify plausible misconceptions",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "annotation": "Assess vocabulary burden. Record only when supported by: explicit terms and definitions.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Explicit terms and definitions",
+      "group": "learner",
+      "id": "terminology_difficulty",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Assess vocabulary burden",
+      "role": "derived",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "concrete",
+        "representational",
+        "abstract"
+      ],
+      "annotation": "Choose a representation level. Record only when supported by: source examples and formal notation.",
+      "data_type": "category",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source examples and formal notation",
+      "group": "learner",
+      "id": "abstraction_level",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose a representation level",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "annotation": "Record stated language proficiency. Record only when supported by: explicit learner statement only.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Explicit learner statement only",
+      "group": "learner",
+      "id": "language_proficiency",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Record stated language proficiency",
+      "role": "input",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "State observable outcomes. Record only when supported by: objective with observable action.",
+      "data_type": "categories",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Objective with observable action",
+      "group": "learner",
+      "id": "expected_learning_outcomes",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "State observable outcomes",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "definition",
+        "worked_example",
+        "comparison",
+        "derivation",
+        "demonstration",
+        "practice"
+      ],
+      "annotation": "Select teaching methods. Record only when supported by: objective and source structure.",
+      "data_type": "categories",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Objective and source structure",
+      "group": "teaching",
+      "id": "teaching_methodology",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Select teaching methods",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Order teaching steps. Record only when supported by: explicit dependency order.",
+      "data_type": "categories",
+      "dependencies": [
+        "prerequisite_knowledge"
+      ],
+      "evidence": "Explicit dependency order",
+      "group": "teaching",
+      "id": "explanation_sequence",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Order teaching steps",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Divide a concept into teachable parts. Record only when supported by: source parts with distinct roles.",
+      "data_type": "categories",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source parts with distinct roles",
+      "group": "teaching",
+      "id": "concept_decomposition",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Divide a concept into teachable parts",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Select a bounded analogy. Record only when supported by: source analogy and stated limits.",
+      "data_type": "text",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source analogy and stated limits",
+      "group": "teaching",
+      "id": "analogy_selection",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Select a bounded analogy",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Choose an example. Record only when supported by: source example or reviewed synthetic example.",
+      "data_type": "text",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Source example or reviewed synthetic example",
+      "group": "teaching",
+      "id": "example_selection",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose an example",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Choose a counterexample. Record only when supported by: verified counterexample with scope.",
+      "data_type": "categories",
+      "dependencies": [
+        "common_misconceptions"
+      ],
+      "evidence": "Verified counterexample with scope",
+      "group": "teaching",
+      "id": "counterexamples",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose a counterexample",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Connect to use cases. Record only when supported by: source application evidence.",
+      "data_type": "categories",
+      "dependencies": [
+        "topic"
+      ],
+      "evidence": "Source application evidence",
+      "group": "teaching",
+      "id": "practical_applications",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Connect to use cases",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Decide whether to reveal in steps. Record only when supported by: dependent information or staged source.",
+      "data_type": "boolean",
+      "dependencies": [
+        "concept_complexity"
+      ],
+      "evidence": "Dependent information or staged source",
+      "group": "teaching",
+      "id": "progressive_disclosure",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Decide whether to reveal in steps",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Require an explanation of why. Record only when supported by: objective asks for mechanism or reasoning.",
+      "data_type": "boolean",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Objective asks for mechanism or reasoning",
+      "group": "teaching",
+      "id": "theoretical_explanation",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Require an explanation of why",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Require ordered worked steps. Record only when supported by: source procedure or trace requirement.",
+      "data_type": "boolean",
+      "dependencies": [
+        "teaching_methodology"
+      ],
+      "evidence": "Source procedure or trace requirement",
+      "group": "teaching",
+      "id": "step_by_step_demonstration",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Require ordered worked steps",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "required",
+        "optional",
+        "unnecessary"
+      ],
+      "annotation": "Decide if visual evidence is needed. Record only when supported by: objective depends on visual relationships or state.",
+      "data_type": "category",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Objective depends on visual relationships or state",
+      "group": "visualization",
+      "id": "visualization_necessity",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Decide if visual evidence is needed",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "text",
+        "diagram",
+        "table",
+        "graph",
+        "code",
+        "formula",
+        "process"
+      ],
+      "annotation": "Select visual forms. Record only when supported by: source structure and available adapter.",
+      "data_type": "categories",
+      "dependencies": [
+        "visualization_necessity"
+      ],
+      "evidence": "Source structure and available adapter",
+      "group": "visualization",
+      "id": "visualization_type",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Select visual forms",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "required",
+        "optional",
+        "unnecessary"
+      ],
+      "annotation": "Decide if change must be shown. Record only when supported by: objective requires changes across states.",
+      "data_type": "category",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Objective requires changes across states",
+      "group": "visualization",
+      "id": "animation_necessity",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Decide if change must be shown",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "List required simulated states. Record only when supported by: explicit transition rules and bounded inputs.",
+      "data_type": "categories",
+      "dependencies": [
+        "animation_necessity"
+      ],
+      "evidence": "Explicit transition rules and bounded inputs",
+      "group": "visualization",
+      "id": "simulation_requirements",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "List required simulated states",
+      "role": "target",
+      "subjects": [
+        "computing",
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "List required nodes and edges. Record only when supported by: source relationships with endpoints.",
+      "data_type": "categories",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Source relationships with endpoints",
+      "group": "visualization",
+      "id": "diagram_requirements",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "List required nodes and edges",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Specify axes and data. Record only when supported by: source function or numeric data and units.",
+      "data_type": "categories",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Source function or numeric data and units",
+      "group": "visualization",
+      "id": "graph_requirements",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Specify axes and data",
+      "role": "target",
+      "subjects": [
+        "mathematics",
+        "physics",
+        "chemistry",
+        "biology",
+        "economics",
+        "computing"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "none",
+        "expression",
+        "derivation",
+        "plot"
+      ],
+      "annotation": "Choose mathematical representation. Record only when supported by: explicit expression and target operation.",
+      "data_type": "category",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Explicit expression and target operation",
+      "group": "visualization",
+      "id": "mathematical_representation",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose mathematical representation",
+      "role": "target",
+      "subjects": [
+        "mathematics",
+        "physics",
+        "chemistry",
+        "economics",
+        "computing"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "none",
+        "syntax",
+        "trace"
+      ],
+      "annotation": "Choose code evidence type. Record only when supported by: code and independently supported trace scope.",
+      "data_type": "category",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Code and independently supported trace scope",
+      "group": "visualization",
+      "id": "code_visualization",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose code evidence type",
+      "role": "target",
+      "subjects": [
+        "computing"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Specify relative positions. Record only when supported by: explicit spatial relations.",
+      "data_type": "categories",
+      "dependencies": [
+        "diagram_requirements"
+      ],
+      "evidence": "Explicit spatial relations",
+      "group": "visualization",
+      "id": "spatial_relationships",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Specify relative positions",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "literal",
+        "schematic",
+        "symbolic"
+      ],
+      "annotation": "Choose visual abstraction. Record only when supported by: source representation and objective.",
+      "data_type": "category",
+      "dependencies": [
+        "abstraction_level"
+      ],
+      "evidence": "Source representation and objective",
+      "group": "visualization",
+      "id": "visual_abstraction",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose visual abstraction",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Group related teaching steps. Record only when supported by: adjacent source linked objectives.",
+      "data_type": "categories",
+      "dependencies": [
+        "explanation_sequence"
+      ],
+      "evidence": "Adjacent source linked objectives",
+      "group": "presentation",
+      "id": "scene_grouping",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Group related teaching steps",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Estimate scene duration in milliseconds. Record only when supported by: measured audio or labeled estimate.",
+      "data_type": "integer",
+      "dependencies": [
+        "narration_style"
+      ],
+      "evidence": "Measured audio or labeled estimate",
+      "group": "presentation",
+      "id": "scene_duration",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Estimate scene duration in milliseconds",
+      "role": "derived",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Count distinct items per scene. Record only when supported by: scene object and claim count.",
+      "data_type": "integer",
+      "dependencies": [
+        "scene_grouping"
+      ],
+      "evidence": "Scene object and claim count",
+      "group": "presentation",
+      "id": "information_density",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Count distinct items per scene",
+      "role": "derived",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Order visual emphasis. Record only when supported by: primary objective and supporting elements.",
+      "data_type": "categories",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Primary objective and supporting elements",
+      "group": "presentation",
+      "id": "visual_hierarchy",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Order visual emphasis",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Track persistent visual identities. Record only when supported by: matching source linked objects.",
+      "data_type": "categories",
+      "dependencies": [
+        "scene_grouping"
+      ],
+      "evidence": "Matching source linked objects",
+      "group": "presentation",
+      "id": "object_continuity",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Track persistent visual identities",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "cut",
+        "fade",
+        "transform"
+      ],
+      "annotation": "Choose transition type. Record only when supported by: shared object identity or independent scene.",
+      "data_type": "category",
+      "dependencies": [
+        "object_continuity"
+      ],
+      "evidence": "Shared object identity or independent scene",
+      "group": "presentation",
+      "id": "transition_strategy",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose transition type",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "direct",
+        "worked",
+        "question"
+      ],
+      "annotation": "Choose narration form. Record only when supported by: teaching method and source intent.",
+      "data_type": "category",
+      "dependencies": [
+        "teaching_methodology"
+      ],
+      "evidence": "Teaching method and source intent",
+      "group": "presentation",
+      "id": "narration_style",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Choose narration form",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "slow",
+        "standard",
+        "fast"
+      ],
+      "annotation": "Set pacing. Record only when supported by: explicit preference or labeled default.",
+      "data_type": "category",
+      "dependencies": [
+        "learning_pace"
+      ],
+      "evidence": "Explicit preference or labeled default",
+      "group": "presentation",
+      "id": "explanation_pacing",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Set pacing",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "measured",
+        "estimated",
+        "unverified"
+      ],
+      "annotation": "Assess timing evidence. Record only when supported by: audio timing and visual event timestamps.",
+      "data_type": "category",
+      "dependencies": [
+        "scene_duration"
+      ],
+      "evidence": "Audio timing and visual event timestamps",
+      "group": "presentation",
+      "id": "audiovisual_alignment",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Assess timing evidence",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [],
+      "annotation": "Record accessible presentation needs. Record only when supported by: caption contrast and noncolor cues.",
+      "data_type": "categories",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Caption contrast and noncolor cues",
+      "group": "presentation",
+      "id": "accessibility",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Record accessible presentation needs",
+      "role": "target",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "complete",
+        "partial",
+        "missing",
+        "unverified"
+      ],
+      "annotation": "Measure objective evidence. Record only when supported by: source to scene to output mapping.",
+      "data_type": "category",
+      "dependencies": [
+        "learning_objectives"
+      ],
+      "evidence": "Source to scene to output mapping",
+      "group": "quality",
+      "id": "objective_coverage",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Measure objective evidence",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "verified",
+        "contradicted",
+        "unverified"
+      ],
+      "annotation": "Check conceptual claims. Record only when supported by: independent evidence or reviewer.",
+      "data_type": "category",
+      "dependencies": [
+        "factual_accuracy"
+      ],
+      "evidence": "Independent evidence or reviewer",
+      "group": "quality",
+      "id": "conceptual_correctness",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Check conceptual claims",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "passed",
+        "failed",
+        "unverified"
+      ],
+      "annotation": "Check logical state transitions. Record only when supported by: independent deterministic state checks.",
+      "data_type": "category",
+      "dependencies": [
+        "simulation_requirements"
+      ],
+      "evidence": "Independent deterministic state checks",
+      "group": "quality",
+      "id": "logical_consistency",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Check logical state transitions",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "passed",
+        "failed",
+        "unverified"
+      ],
+      "annotation": "Check mathematical operations. Record only when supported by: independent bounded calculation.",
+      "data_type": "category",
+      "dependencies": [
+        "mathematical_representation"
+      ],
+      "evidence": "Independent bounded calculation",
+      "group": "quality",
+      "id": "mathematical_correctness",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Check mathematical operations",
+      "role": "measured",
+      "subjects": [
+        "mathematics",
+        "physics",
+        "chemistry",
+        "economics",
+        "computing"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "passed",
+        "failed",
+        "unverified"
+      ],
+      "annotation": "Check execution trace correctness. Record only when supported by: trusted trace evidence without arbitrary execution.",
+      "data_type": "category",
+      "dependencies": [
+        "code_visualization"
+      ],
+      "evidence": "Trusted trace evidence without arbitrary execution",
+      "group": "quality",
+      "id": "code_execution_correctness",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Check execution trace correctness",
+      "role": "measured",
+      "subjects": [
+        "computing"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "passed",
+        "failed",
+        "unverified"
+      ],
+      "annotation": "Check source attribution. Record only when supported by: exact source spans and output mapping.",
+      "data_type": "category",
+      "dependencies": [],
+      "evidence": "Exact source spans and output mapping",
+      "group": "quality",
+      "id": "source_fidelity",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Check source attribution",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "reviewed",
+        "unreviewed"
+      ],
+      "annotation": "Record independent clarity review. Record only when supported by: identified reviewer and rubric.",
+      "data_type": "category",
+      "dependencies": [
+        "teaching_methodology"
+      ],
+      "evidence": "Identified reviewer and rubric",
+      "group": "quality",
+      "id": "explanation_clarity",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Record independent clarity review",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "passed",
+        "failed",
+        "unverified"
+      ],
+      "annotation": "Check rendered states. Record only when supported by: decoded frames against verified state.",
+      "data_type": "category",
+      "dependencies": [
+        "visualization_type"
+      ],
+      "evidence": "Decoded frames against verified state",
+      "group": "quality",
+      "id": "visual_correctness",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Check rendered states",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "present",
+        "absent",
+        "unverified"
+      ],
+      "annotation": "Detect repeated content. Record only when supported by: comparable scene content and objectives.",
+      "data_type": "category",
+      "dependencies": [
+        "scene_grouping"
+      ],
+      "evidence": "Comparable scene content and objectives",
+      "group": "quality",
+      "id": "redundancy_detection",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Detect repeated content",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    },
+    {
+      "allowed": [
+        "reviewed",
+        "unreviewed"
+      ],
+      "annotation": "Assess learning effectiveness. Record only when supported by: independent learner evaluation with method.",
+      "data_type": "category",
+      "dependencies": [
+        "explanation_clarity"
+      ],
+      "evidence": "Independent learner evaluation with method",
+      "group": "quality",
+      "id": "pedagogical_effectiveness",
+      "not_applicable": "Use not_applicable only when the dimension does not apply.",
+      "purpose": "Assess learning effectiveness",
+      "role": "measured",
+      "subjects": [
+        "all"
+      ],
+      "unknown": "Use unknown when evidence is insufficient; never infer a learner trait."
+    }
+  ],
+  "example": {
+    "additionalProperties": false,
+    "properties": {
+      "capabilities": {
+        "items": {
+          "enum": [
+            "screen_content",
+            "code_analysis",
+            "code_trace",
+            "math_calculation",
+            "simulation_specification",
+            "animation_specification",
+            "diagram_specification",
+            "graph_specification"
+          ],
+          "type": "string"
+        },
+        "title": "Capabilities",
+        "type": "array"
+      },
+      "failure_category": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Failure Category"
+      },
+      "family": {
+        "title": "Family",
+        "type": "string"
+      },
+      "id": {
+        "pattern": "^[a-z0-9_]+$",
+        "title": "Id",
+        "type": "string"
+      },
+      "intent": {
+        "enum": [
+          "content",
+          "instruction_only",
+          "mixed",
+          "unknown"
+        ],
+        "title": "Intent",
+        "type": "string"
+      },
+      "license": {
+        "const": "CC0-1.0",
+        "default": "CC0-1.0",
+        "title": "License",
+        "type": "string"
+      },
+      "method": {
+        "anyOf": [
+          {
+            "enum": [
+              "definition",
+              "sequence",
+              "comparison",
+              "worked_example",
+              "formula",
+              "code",
+              "diagram",
+              "graph"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Method"
+      },
+      "needs_example": {
+        "default": false,
+        "title": "Needs Example",
+        "type": "boolean"
+      },
+      "objective_evidence": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Objective Evidence",
+        "type": "array"
+      },
+      "provenance": {
+        "const": "original_synthetic",
+        "default": "original_synthetic",
+        "title": "Provenance",
+        "type": "string"
+      },
+      "review": {
+        "default": "author_checked",
+        "enum": [
+          "author_checked",
+          "expert_reviewed",
+          "unreviewed"
+        ],
+        "title": "Review",
+        "type": "string"
+      },
+      "review_record": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Review Record"
+      },
+      "source": {
+        "minLength": 1,
+        "title": "Source",
+        "type": "string"
+      },
+      "split": {
+        "enum": [
+          "train",
+          "validation",
+          "test",
+          "acceptance"
+        ],
+        "title": "Split",
+        "type": "string"
+      },
+      "subject": {
+        "title": "Subject",
+        "type": "string"
+      },
+      "version": {
+        "const": "1.0.0",
+        "default": "1.0.0",
+        "title": "Version",
+        "type": "string"
+      },
+      "visual_form": {
+        "anyOf": [
+          {
+            "enum": [
+              "text",
+              "sequence",
+              "comparison",
+              "formula",
+              "code",
+              "diagram",
+              "graph"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "none",
+            "type": "string"
+          }
+        ],
+        "default": "none",
+        "title": "Visual Form"
+      }
+    },
+    "required": [
+      "id",
+      "family",
+      "split",
+      "subject",
+      "source",
+      "intent",
+      "method"
+    ],
+    "title": "Example",
+    "type": "object"
+  },
+  "version": "1.0.0"
+}
