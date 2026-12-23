@@ -1,0 +1,32 @@
+{
+  "adapter_sha256": "9b529d1507b4072369cc8519aea8f9980cc4eeb44f3cb48181b47d17f4fba9ae",
+  "tensors_checked": 16,
+  "max_tensor_difference": 0.0,
+  "rows": 32,
+  "recorded_loss": 1.2049202522607165,
+  "reloaded_loss": 1.2049202522607165,
+  "absolute_difference": 0.0,
+  "single_vs_batch": [
+    {
+      "id": "evaporation_1",
+      "identical_text": false,
+      "single_valid": false,
+      "batch_valid": false
+    },
+    {
+      "id": "evaporation_2",
+      "identical_text": false,
+      "single_valid": false,
+      "batch_valid": false
+    }
+  ],
+  "resources": {
+    "time": 1798016668.752266,
+    "disk_free_bytes": 17362866176,
+    "memory_free_percent": 42,
+    "swapout_bytes": 9330950144,
+    "peak_rss_bytes": 2644705280,
+    "mlx_active_bytes": 2267315272,
+    "mlx_peak_bytes": 2934121544
+  }
+}

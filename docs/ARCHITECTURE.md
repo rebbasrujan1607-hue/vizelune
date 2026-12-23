@@ -168,6 +168,11 @@ The [dataset and smoke training experiment](veim/dataset_training_v2.md) adds
 an isolated CPU classifier and unreviewed expansion. Its predictions cannot
 authorize execution or replace deterministic checks; no application loader exists.
 
+The [V5 local LoRA pilot](veim/training_v5.md) uses a separate research target
+and frozen synthetic annotations. Its adapter is not loaded by E04, E06, E07
+or E21. Trusted operations still supply all rendered state; the experimental
+bridge can refuse a plan. No model output authorizes execution.
+
 The [pretrained benchmark](veim/pretrained_v3.md) adds a local MLX evaluation
 and bounded trace evidence adapters at the E08/E09/E12/E20/E21/E22 boundaries.
 These are experimental and are not registered with the production executor.

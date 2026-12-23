@@ -1,0 +1,22 @@
+{
+  "adapter_sha256": "9b529d1507b4072369cc8519aea8f9980cc4eeb44f3cb48181b47d17f4fba9ae",
+  "checks": {
+    "validation_validity": true,
+    "validation_intent": true,
+    "validation_content_method": true,
+    "validation_content_visual": true,
+    "validation_capabilities": true,
+    "development_validity": true,
+    "development_intent": true,
+    "development_content_method": true,
+    "development_content_visual": true,
+    "development_capabilities": true,
+    "fine_intent": true,
+    "outcome_overlap": true,
+    "no_more_false_content": true,
+    "no_more_unmarked_examples": true,
+    "some_pedagogy_gain": false
+  },
+  "eligible_for_one_shot_sealed": false,
+  "decision": "research_only_no_deployment"
+}

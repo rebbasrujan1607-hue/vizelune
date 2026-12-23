@@ -1,0 +1,152 @@
+{
+  "scope": "local research; no production approval",
+  "probe": {
+    "mode": "probe",
+    "status": "passed",
+    "config": {
+      "seed": 42,
+      "rank": 8,
+      "num_layers": 4,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.v_proj"
+      ],
+      "scale": 20.0,
+      "dropout": 0.0,
+      "batch_size": 1,
+      "grad_checkpoint": true,
+      "mask_prompt": true,
+      "max_seq_length": 768,
+      "learning_rate": 1e-05,
+      "optimizer": "Adam",
+      "base_frozen": true,
+      "max_steps": 300,
+      "passes": 1
+    },
+    "base_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "dataset_sha256": {
+      "annotations.jsonl": "9bdccf5c363a4fd2996022456754b0e650cb0d14092930413fea69a517d2d4a0",
+      "train.jsonl": "b37366ed92e3c8f8bbe6b09a1635f380c70af8adbcd0e7744af9adf1a4311095",
+      "valid.jsonl": "6abc8cf8f6c8051cf029d337cfe2b5bb5f940c21261bfb7ca33c6b2229d17dd8"
+    },
+    "initial_resources": {
+      "time": 1798012894.659949,
+      "disk_free_bytes": 18335354880,
+      "memory_free_percent": 53,
+      "swapout_bytes": 8100577280,
+      "peak_rss_bytes": 96206848,
+      "mlx_active_bytes": 8,
+      "mlx_peak_bytes": 8
+    },
+    "trainable_parameters": 327680,
+    "steps": 8,
+    "initial_adapter_hash": "c4b1eb84bdc08178c1e9d6ccabfd0e03110bdc9b7c0afdf18bf0bdb9c56f8e47",
+    "train_rows": 87,
+    "valid_rows": 32,
+    "validation_before": 3.1507261890476035,
+    "final_adapter_hash": "599458be526dd7bb2fa1a585e3f02a86c0542a83dedfe76f272602c9cd6f7c59",
+    "validation_after": 2.5222896519353832,
+    "seconds": 35.514890374965034,
+    "final_resources": {
+      "time": 1798012931.596715,
+      "disk_free_bytes": 18325110784,
+      "memory_free_percent": 42,
+      "swapout_bytes": 8100577280,
+      "peak_rss_bytes": 2423095296,
+      "mlx_active_bytes": 2271247464,
+      "mlx_peak_bytes": 3109941178
+    }
+  },
+  "pilot": {
+    "mode": "train",
+    "status": "passed",
+    "config": {
+      "seed": 42,
+      "rank": 8,
+      "num_layers": 4,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.v_proj"
+      ],
+      "scale": 20.0,
+      "dropout": 0.0,
+      "batch_size": 1,
+      "grad_checkpoint": true,
+      "mask_prompt": true,
+      "max_seq_length": 768,
+      "learning_rate": 1e-05,
+      "optimizer": "Adam",
+      "base_frozen": true,
+      "max_steps": 300,
+      "passes": 1
+    },
+    "base_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "dataset_sha256": {
+      "annotations.jsonl": "9bdccf5c363a4fd2996022456754b0e650cb0d14092930413fea69a517d2d4a0",
+      "train.jsonl": "b37366ed92e3c8f8bbe6b09a1635f380c70af8adbcd0e7744af9adf1a4311095",
+      "valid.jsonl": "6abc8cf8f6c8051cf029d337cfe2b5bb5f940c21261bfb7ca33c6b2229d17dd8"
+    },
+    "initial_resources": {
+      "time": 1798012948.575864,
+      "disk_free_bytes": 18324885504,
+      "memory_free_percent": 51,
+      "swapout_bytes": 8100577280,
+      "peak_rss_bytes": 95633408,
+      "mlx_active_bytes": 8,
+      "mlx_peak_bytes": 8
+    },
+    "trainable_parameters": 327680,
+    "steps": 87,
+    "initial_adapter_hash": "c4b1eb84bdc08178c1e9d6ccabfd0e03110bdc9b7c0afdf18bf0bdb9c56f8e47",
+    "train_rows": 87,
+    "valid_rows": 32,
+    "validation_before": 3.5940414760570225,
+    "final_adapter_hash": "1302770c5ab80b9d2ddbfbf108ce210554bf4b3272e017f4c84cd16c22dcc135",
+    "validation_after": 1.2049202522607165,
+    "adapter_sha256": "9b529d1507b4072369cc8519aea8f9980cc4eeb44f3cb48181b47d17f4fba9ae",
+    "seconds": 566.321784041007,
+    "final_resources": {
+      "time": 1798013516.19644,
+      "disk_free_bytes": 18363170816,
+      "memory_free_percent": 46,
+      "swapout_bytes": 8134328320,
+      "peak_rss_bytes": 2644164608,
+      "mlx_active_bytes": 2271247464,
+      "mlx_peak_bytes": 3136442018
+    }
+  },
+  "step_summary": {
+    "count": 87,
+    "mean_loss": 1.8014519207779018,
+    "first_10_mean_loss": 3.3125302314758303,
+    "last_10_mean_loss": 1.1454106748104096,
+    "mean_step_seconds": 4.12401384009977,
+    "min_gradient_norm": 2.9210736751556396,
+    "peak_mlx_bytes": 3136442018,
+    "peak_rss_bytes": 2644164608,
+    "min_memory_free_percent": 34,
+    "max_swapout_growth_bytes": 33751040,
+    "adapter_bytes": 1312448
+  },
+  "review_resources": {
+    "seconds": 278.2858400410041,
+    "initial": {
+      "time": 1798012591.739174,
+      "disk_free_bytes": 18368995328,
+      "memory_free_percent": 53,
+      "swapout_bytes": 7866417152,
+      "peak_rss_bytes": 93536256,
+      "mlx_active_bytes": 8,
+      "mlx_peak_bytes": 8
+    },
+    "final": {
+      "time": 1798012872.225089,
+      "disk_free_bytes": 18337398784,
+      "memory_free_percent": 34,
+      "swapout_bytes": 8100577280,
+      "peak_rss_bytes": 2343387136,
+      "mlx_active_bytes": 2264693768,
+      "mlx_peak_bytes": 3014478556
+    }
+  }
+}

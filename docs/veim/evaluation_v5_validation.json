@@ -1,0 +1,3435 @@
+{
+  "scope": "synthetic label agreement; lexical outcome proxy is not educational effectiveness",
+  "adapter_sha256": "9b529d1507b4072369cc8519aea8f9980cc4eeb44f3cb48181b47d17f4fba9ae",
+  "cohort": "validation",
+  "summary": {
+    "base": {
+      "valid": 0,
+      "rows": 40,
+      "intent": {
+        "correct": 0,
+        "total": 40,
+        "per_class": {
+          "content": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 26
+          },
+          "instruction_only": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 14
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        }
+      },
+      "content_method": {
+        "correct": 0,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "worked_example": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 0,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 0,
+        "total": 26,
+        "micro_precision": 0,
+        "micro_recall": 0.0,
+        "micro_f1": 0
+      },
+      "fine_intent": {
+        "correct": 0,
+        "total": 40,
+        "per_class": {
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "knowledge_request": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 10
+          },
+          "missing_information": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "source_content": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 26
+          }
+        }
+      },
+      "outcome_proxy": {
+        "fine_intent_correct": 0,
+        "generic": 0,
+        "unsupported_content_claims": 0,
+        "unmarked_suggested_examples": 0,
+        "ready_content": 0,
+        "source_linked": 0,
+        "copied_outcome": 0,
+        "knowledge_flag_correct": 0,
+        "mean_token_jaccard": 0.0,
+        "mean_prerequisite_overlap": 0.0,
+        "mean_misconception_overlap": 0.0,
+        "mean_example_overlap": 0.0
+      }
+    },
+    "tuned": {
+      "valid": 0,
+      "rows": 40,
+      "intent": {
+        "correct": 0,
+        "total": 40,
+        "per_class": {
+          "content": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 26
+          },
+          "instruction_only": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 14
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        }
+      },
+      "content_method": {
+        "correct": 0,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "worked_example": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 0,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 0,
+        "total": 26,
+        "micro_precision": 0,
+        "micro_recall": 0.0,
+        "micro_f1": 0
+      },
+      "fine_intent": {
+        "correct": 0,
+        "total": 40,
+        "per_class": {
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "knowledge_request": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 10
+          },
+          "missing_information": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "source_content": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 26
+          }
+        }
+      },
+      "outcome_proxy": {
+        "fine_intent_correct": 0,
+        "generic": 0,
+        "unsupported_content_claims": 0,
+        "unmarked_suggested_examples": 0,
+        "ready_content": 0,
+        "source_linked": 0,
+        "copied_outcome": 0,
+        "knowledge_flag_correct": 0,
+        "mean_token_jaccard": 0.0,
+        "mean_prerequisite_overlap": 0.0,
+        "mean_misconception_overlap": 0.0,
+        "mean_example_overlap": 0.0
+      }
+    },
+    "rules": {
+      "valid": null,
+      "rows": 40,
+      "intent": {
+        "correct": 39,
+        "total": 40,
+        "per_class": {
+          "content": {
+            "precision": 0.9629629629629629,
+            "recall": 1.0,
+            "f1": 0.9811320754716981,
+            "support": 26
+          },
+          "instruction_only": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.962962962962963,
+            "support": 14
+          }
+        }
+      },
+      "content_method": {
+        "correct": 10,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 6
+          },
+          "definition": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "formula": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 6
+          },
+          "graph": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          },
+          "sequence": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "worked_example": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 8,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "support": 4
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "formula": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 9
+          },
+          "graph": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          },
+          "sequence": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "text": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 4,
+        "total": 26,
+        "micro_precision": 1.0,
+        "micro_recall": 0.5416666666666666,
+        "micro_f1": 0.7027027027027027
+      }
+    },
+    "hybrid_v4": {
+      "valid": 40,
+      "rows": 40,
+      "intent": {
+        "correct": 39,
+        "total": 40,
+        "per_class": {
+          "content": {
+            "precision": 0.9629629629629629,
+            "recall": 1.0,
+            "f1": 0.9811320754716981,
+            "support": 26
+          },
+          "instruction_only": {
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.962962962962963,
+            "support": 14
+          }
+        }
+      },
+      "content_method": {
+        "correct": 0,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "definition": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "worked_example": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 0,
+        "total": 26,
+        "per_class": {
+          "code": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 4
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 2
+          },
+          "text": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 4,
+        "total": 26,
+        "micro_precision": 1.0,
+        "micro_recall": 0.5416666666666666,
+        "micro_f1": 0.7027027027027027
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "cell_respiration_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "energy_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "fact_opinion_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "molar_mass_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "moment_arm_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "distance_plot_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "graph",
+          "visual_form": "graph",
+          "capabilities": [
+            "graph_specification"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "plant_animal_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "conditional_probability_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "scope_local_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "spring_force_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "variance_calc_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "vector_components_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "cell_respiration_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "energy_2",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "fact_opinion_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "molar_mass_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "moment_arm_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "velocity_axes_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "graph",
+          "visual_form": "graph",
+          "capabilities": [
+            "graph_specification"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "plant_animal_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "conditional_probability_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "scope_local_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "spring_force_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "variance_calc_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "vector_components_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "cell_respiration_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "fact_opinion_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "molar_mass_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "moment_arm_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "velocity_axes_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "plant_animal_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "probability_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "scope_local_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "spring_force_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "variance_calc_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "vector_components_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "distance_plot_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "probability_3",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "worked_example",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "velocity_axes_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "content",
+          "category": "definition",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "conditional_probability_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0.0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    },
+    {
+      "id": "probability_2",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "intent": "instruction_only",
+          "category": "unknown",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": true
+        }
+      },
+      "outcome_proxy": {
+        "base": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        },
+        "tuned": {
+          "token_jaccard": 0.0,
+          "prerequisite_overlap": 0.0,
+          "misconception_overlap": 0.0,
+          "example_overlap": 0,
+          "ready_content": false,
+          "source_linked": false,
+          "copied_outcome": false,
+          "knowledge_flag_correct": false,
+          "unmarked_suggested_example": false,
+          "generic": false,
+          "fine_intent_correct": false,
+          "unsupported_content_claim": false
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "base": {
+      "seconds": 512.9642414597911,
+      "generated_tokens": 13897,
+      "peak_mlx_bytes": null,
+      "peak_rss_bytes": null
+    },
+    "tuned": {
+      "seconds": 333.96302770922193,
+      "generated_tokens": 8103,
+      "peak_mlx_bytes": 2994309244,
+      "peak_rss_bytes": 2157854720
+    }
+  }
+}

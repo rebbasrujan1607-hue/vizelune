@@ -211,6 +211,15 @@ The model underperforms the rules on these small holdouts and misses unsupported
 capabilities. No production integration, expert review or paid inference occurred.
 See [training and evaluation](veim/dataset_training_v2.md). Test 2 remains paused.
 
+## VEIM V5 local pilot
+
+The corrected synthetic dataset and a bounded local LoRA pilot are complete.
+The adapter failed the educational generation gate: lower teacher forced loss
+did not yield valid free generation. The adapter was rejected for deployment;
+the sealed holdout remains unopened. See the [pilot report](veim/training_v5.md)
+for comparisons, reference videos and limitations. No paid inference or
+production integration occurred. Test 2 remains paused.
+
 ## VEIM pretrained benchmark and execution traces
 
 The local Qwen benchmark validated 40/68 main blueprint drafts; its results do

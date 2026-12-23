@@ -1,0 +1,128 @@
+{
+  "rules": {
+    "labels": [
+      "content",
+      "instruction_only",
+      "mixed"
+    ],
+    "gold_to_prediction": {
+      "content": {
+        "content": 46,
+        "instruction_only": 0,
+        "mixed": 0
+      },
+      "instruction_only": {
+        "content": 0,
+        "instruction_only": 19,
+        "mixed": 0
+      },
+      "mixed": {
+        "content": 0,
+        "instruction_only": 0,
+        "mixed": 3
+      }
+    }
+  },
+  "hybrid_v4": {
+    "labels": [
+      "content",
+      "instruction_only",
+      "invalid",
+      "mixed"
+    ],
+    "gold_to_prediction": {
+      "content": {
+        "content": 45,
+        "instruction_only": 0,
+        "invalid": 1,
+        "mixed": 0
+      },
+      "instruction_only": {
+        "content": 0,
+        "instruction_only": 19,
+        "invalid": 0,
+        "mixed": 0
+      },
+      "invalid": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 0,
+        "mixed": 0
+      },
+      "mixed": {
+        "content": 1,
+        "instruction_only": 0,
+        "invalid": 2,
+        "mixed": 0
+      }
+    }
+  },
+  "base": {
+    "labels": [
+      "content",
+      "instruction_only",
+      "invalid",
+      "mixed"
+    ],
+    "gold_to_prediction": {
+      "content": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 46,
+        "mixed": 0
+      },
+      "instruction_only": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 19,
+        "mixed": 0
+      },
+      "invalid": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 0,
+        "mixed": 0
+      },
+      "mixed": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 3,
+        "mixed": 0
+      }
+    }
+  },
+  "tuned": {
+    "labels": [
+      "content",
+      "instruction_only",
+      "invalid",
+      "mixed"
+    ],
+    "gold_to_prediction": {
+      "content": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 46,
+        "mixed": 0
+      },
+      "instruction_only": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 19,
+        "mixed": 0
+      },
+      "invalid": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 0,
+        "mixed": 0
+      },
+      "mixed": {
+        "content": 0,
+        "instruction_only": 0,
+        "invalid": 3,
+        "mixed": 0
+      }
+    }
+  }
+}

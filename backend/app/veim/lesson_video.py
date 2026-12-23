@@ -3,6 +3,7 @@
 Only fixed local tools are invoked. Source and model text are never executed.
 """
 import argparse
+from array import array
 import hashlib
 import json
 import math
@@ -64,7 +65,7 @@ def clean_speech(text):
     return re.sub(r"[^a-zA-Z0-9 .,;:!?'-]", " ", text).strip()
 
 
-def frame(trace, state, title, objective):
+def frame(trace, state, title, objective, concise=False, conclusion=None):
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     title_font, body, small, code = font(30), font(21), font(17), code_font(17)
@@ -112,10 +113,17 @@ def frame(trace, state, title, objective):
             d.rounded_rectangle((48,y-2,614,y+24), 4, fill=(48,60,88))
             d.rectangle((50,y+2,53,y+20), fill=POINTER)
         d.text((58,y), f"{i+1:2}  {line}", font=code, fill=INK if i == state["line"] else MUTED)
-    d.text((668, 395), "Why this step?", font=body, fill=ACTIVE)
-    for i,line in enumerate(wrap(d,state["reason"],body,545)[:5]):
-        d.text((668, 433+i*27), line, font=body, fill=INK)
-    d.text((668, 638), "State checked against the typed trace", font=small, fill=MUTED)
+    label = ("Result" if conclusion else "State decision") if concise else "Why this step?"
+    d.text((668, 395), label, font=body, fill=FOUND if conclusion else ACTIVE)
+    reason = conclusion or state["reason"]
+    reason_font = font(25) if concise else body
+    for i,line in enumerate(wrap(d,reason,reason_font,545)[:5]):
+        d.text((668, 433+i*(30 if concise else 27)), line, font=reason_font, fill=INK)
+    if concise:
+        counts = state["counts"]
+        d.text((668, 610), "  ·  ".join(f"{k}: {v}" for k,v in sorted(counts.items()))[:48],
+               font=small, fill=MUTED)
+    d.text((668, 650 if concise else 638), "State checked against the typed trace", font=small, fill=MUTED)
     return im
 
 
@@ -125,8 +133,12 @@ def speech(text, directory, number):
         aiff = directory / f"speech_{number:03}_{i:02}.aiff"
         subprocess.run(["/usr/bin/say", "-o", str(aiff)], input=chunk.encode(),
                        check=True, timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        parts.append(subprocess.run(["ffmpeg", "-v", "error", "-i", str(aiff), "-f", "s16le",
-            "-ar", str(RATE), "-ac", "1", "pipe:1"], check=True, capture_output=True, timeout=30).stdout)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(aiff), "-f", "s16le",
+            "-ar", str(RATE), "-ac", "1", "pipe:1"], check=True, capture_output=True, timeout=30).stdout
+        samples = array("h", raw)
+        if not samples or max(map(abs, samples)) < 32:
+            raise ValueError("Local speech synthesis returned silent audio")
+        parts.append(raw)
     return (b"\0" * (RATE//10*2)).join(parts)
 
 
@@ -187,7 +199,7 @@ def validate_video(path, trace, states, offsets):
             "scope": "identity, active range, source highlight, pointer, comparison and found markers"}
 
 
-def generate(lesson, record, output):
+def generate(lesson, record, output, concise=False):
     from scripts.veim_fetch_model import MIN_FREE
     if shutil.disk_usage(output.parent).free < MIN_FREE + 128 * 1024**2:
         raise ValueError("12 GiB free storage floor plus render reserve required")
@@ -205,6 +217,9 @@ def generate(lesson, record, output):
     states = replay(trace)
     # Only the explicitly prepared operation and screen content are available here.
     available = {"screen_content", "code_analysis", "code_trace", "animation_specification"}
+    if concise and lesson["operation"].kind in ("additive_sequence", "multiplicative_sequence"):
+        # The bounded operation above computes and validates these arithmetic states.
+        available.add("math_calculation")
     required = set(blueprint.requested_capabilities) | {c for o in blueprint.objectives for c in o.required_capabilities}
     if required - available:
         raise ValueError("Unprepared capability: " + ", ".join(sorted(required-available)))
@@ -214,11 +229,17 @@ def generate(lesson, record, output):
     title = trace.title
     intro = introduction(plan)
     narration = [intro + " " + states[0]["reason"]] + [s["reason"] for s in states[1:]]
+    if concise:
+        # Keep meaningful decisions audible; pointer/range bookkeeping remains visual.
+        for i, state in enumerate(states[1:], 1):
+            if state["op"] in ("move", "range", "highlight"):
+                narration[i] = ""
     # A conclusion is derived from checked final state, not model-generated code.
     final = states[-1]
     conclusion = ("The matching position is " + str(final["found"]) + "." if final["found"] is not None
+                  else "The target was not found." if trace.target is not None
                   else "The final values are " + ", ".join(map(str, final["values"])) + ".")
-    narration[-1] += " " + conclusion
+    narration[-1] = (narration[-1] + " " + conclusion).strip()
     offsets, frames = [], 0
     with tempfile.TemporaryDirectory(prefix="veim-lesson-") as tmp:
         tmp = Path(tmp)
@@ -226,12 +247,14 @@ def generate(lesson, record, output):
             wav.setparams((1,2,RATE,0,"NONE","not compressed"))
             for i,(state,words) in enumerate(zip(states,narration)):
                 offsets.append(frames)
-                raw = speech(words, tmp, i)
+                raw = speech(words, tmp, i) if words else b""
                 samples = len(raw)//2
                 duration = max(1, math.ceil((samples/RATE + .35)*FPS))
                 padding = duration*(RATE//FPS)*2-len(raw)
                 wav.writeframes(raw + b"\0"*padding)
-                frame(trace,state,title,plan.understanding.concepts[plan.pedagogy[0].concept]).save(tmp/f"frame_{i:03}.png")
+                frame(trace,state,title,plan.understanding.concepts[plan.pedagogy[0].concept],
+                      concise=concise, conclusion=conclusion if concise and i == len(states)-1 else None
+                      ).save(tmp/f"frame_{i:03}.png")
                 frames += duration
         concat = []
         for i,start in enumerate(offsets):

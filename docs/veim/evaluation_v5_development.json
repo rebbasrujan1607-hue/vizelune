@@ -1,0 +1,3283 @@
+{
+  "scope": "synthetic label agreement; lexical outcome proxy is not educational effectiveness",
+  "adapter_sha256": "9b529d1507b4072369cc8519aea8f9980cc4eeb44f3cb48181b47d17f4fba9ae",
+  "cohort": "development",
+  "summary": {
+    "base": {
+      "valid": 0,
+      "rows": 68,
+      "intent": {
+        "correct": 0,
+        "total": 68,
+        "per_class": {
+          "content": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 46
+          },
+          "instruction_only": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 19
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "mixed": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_method": {
+        "correct": 0,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "definition": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 12
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 7
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "worked_example": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 0,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 7
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "text": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 15
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 0,
+        "total": 49,
+        "micro_precision": 0,
+        "micro_recall": 0.0,
+        "micro_f1": 0
+      }
+    },
+    "tuned": {
+      "valid": 0,
+      "rows": 68,
+      "intent": {
+        "correct": 0,
+        "total": 68,
+        "per_class": {
+          "content": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 46
+          },
+          "instruction_only": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 19
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "mixed": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_method": {
+        "correct": 0,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "definition": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 12
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 7
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "worked_example": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 0,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 7
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "text": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 15
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 0,
+        "total": 49,
+        "micro_precision": 0,
+        "micro_recall": 0.0,
+        "micro_f1": 0
+      }
+    },
+    "rules": {
+      "valid": null,
+      "rows": 68,
+      "intent": {
+        "correct": 68,
+        "total": 68,
+        "per_class": {
+          "content": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 46
+          },
+          "instruction_only": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 19
+          },
+          "mixed": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          }
+        }
+      },
+      "content_method": {
+        "correct": 34,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.8750000000000001,
+            "support": 9
+          },
+          "definition": {
+            "precision": 0.4444444444444444,
+            "recall": 1.0,
+            "f1": 0.6153846153846153,
+            "support": 12
+          },
+          "diagram": {
+            "precision": 1.0,
+            "recall": 0.2857142857142857,
+            "f1": 0.4444444444444445,
+            "support": 7
+          },
+          "formula": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 6
+          },
+          "graph": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          },
+          "sequence": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 9
+          },
+          "worked_example": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 35,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.8750000000000001,
+            "support": 9
+          },
+          "diagram": {
+            "precision": 1.0,
+            "recall": 0.2857142857142857,
+            "f1": 0.4444444444444445,
+            "support": 7
+          },
+          "formula": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 6
+          },
+          "graph": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 3
+          },
+          "sequence": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 9
+          },
+          "text": {
+            "precision": 0.5172413793103449,
+            "recall": 1.0,
+            "f1": 0.6818181818181819,
+            "support": 15
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 42,
+        "total": 49,
+        "micro_precision": 0.8571428571428571,
+        "micro_recall": 0.8571428571428571,
+        "micro_f1": 0.8571428571428571
+      }
+    },
+    "hybrid_v4": {
+      "valid": 65,
+      "rows": 68,
+      "intent": {
+        "correct": 64,
+        "total": 68,
+        "per_class": {
+          "content": {
+            "precision": 0.9782608695652174,
+            "recall": 0.9782608695652174,
+            "f1": 0.9782608695652174,
+            "support": 46
+          },
+          "instruction_only": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 19
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "mixed": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_method": {
+        "correct": 10,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "definition": {
+            "precision": 0.21739130434782608,
+            "recall": 0.8333333333333334,
+            "f1": 0.3448275862068966,
+            "support": 12
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 7
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "worked_example": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          }
+        }
+      },
+      "content_visual": {
+        "correct": 12,
+        "total": 49,
+        "per_class": {
+          "comparison": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "diagram": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 7
+          },
+          "formula": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 6
+          },
+          "graph": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 3
+          },
+          "invalid": {
+            "precision": 0.0,
+            "recall": 0,
+            "f1": 0,
+            "support": 0
+          },
+          "sequence": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0,
+            "support": 9
+          },
+          "text": {
+            "precision": 0.2608695652173913,
+            "recall": 0.8,
+            "f1": 0.39344262295081966,
+            "support": 15
+          }
+        }
+      },
+      "content_capabilities": {
+        "exact": 36,
+        "total": 49,
+        "micro_precision": 0.782608695652174,
+        "micro_recall": 0.7346938775510204,
+        "micro_f1": 0.7578947368421053
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "evaporation_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "evaporation_2",
+      "gold_intent": "mixed",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "mixed",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "invalid",
+          "intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "valid": false
+        }
+      }
+    },
+    {
+      "id": "evaporation_3",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "database_index_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "database_index_2",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "database_index_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "geometric_similarity_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "geometric_similarity_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "worked_example",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "invalid",
+          "intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "valid": false
+        }
+      }
+    },
+    {
+      "id": "geometric_similarity_3",
+      "gold_intent": "mixed",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "mixed",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "invalid",
+          "intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "valid": false
+        }
+      }
+    },
+    {
+      "id": "market_prices_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "market_prices_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "market_prices_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "circle_radius_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "circle_radius_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "circle_radius_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "angle_pairs_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "angle_pairs_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "angle_pairs_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "exception_flow_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "exception_flow_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "exception_flow_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "series_circuit_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "series_circuit_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "series_circuit_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "chromatography_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "chromatography_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "chromatography_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "food_web_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "food_web_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "food_web_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "scatter_axes_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "scatter_axes_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "scatter_axes_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "map_routes_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "diagram",
+          "visual_form": "diagram",
+          "capabilities": [
+            "diagram_specification"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "map_routes_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "map_routes_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "loop_bounds_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "loop_bounds_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "loop_bounds_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "momentum_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "momentum_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "momentum_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "dna_pair_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "dna_pair_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "dna_pair_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "paragraph_structure_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "paragraph_structure_2",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "paragraph_structure_3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "xor_reserved_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "xor_reserved_2",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "binary_search_reserved_1",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "binary_search_reserved_2",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "mod_remainder",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "parabola_vertex",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "recursion_base",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "worked_example",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "cache_request",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "multiplexer",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "diagram",
+          "visual_form": "diagram",
+          "capabilities": [
+            "diagram_specification"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "refraction",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "pendulum_period",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "formula",
+          "visual_form": "formula",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "catalyst",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "ph_dilution",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "sequence",
+          "visual_form": "sequence",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "ribosome",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "confidence_interval",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "box_plot",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "graph",
+          "visual_form": "graph",
+          "capabilities": [
+            "graph_specification"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "argument_validity",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "comparison",
+          "visual_form": "comparison",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "missing_trace_v3",
+      "gold_intent": "instruction_only",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "capabilities": [],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [],
+          "category": "unknown",
+          "intent": "instruction_only",
+          "method": "none",
+          "visual_form": "none",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "contradiction_v3",
+      "gold_intent": "content",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    },
+    {
+      "id": "missing_example_v3",
+      "gold_intent": "mixed",
+      "predictions": {
+        "base": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "tuned": {
+          "intent": "invalid",
+          "fine_intent": "invalid",
+          "method": "invalid",
+          "visual_form": "invalid",
+          "capabilities": [],
+          "valid": false
+        },
+        "rules": {
+          "intent": "mixed",
+          "method": "definition",
+          "visual_form": "text",
+          "capabilities": [
+            "screen_content"
+          ],
+          "valid": null
+        },
+        "hybrid_v4": {
+          "capabilities": [
+            "screen_content"
+          ],
+          "category": "definition",
+          "intent": "content",
+          "method": "definition",
+          "visual_form": "text",
+          "valid": true
+        }
+      }
+    }
+  ],
+  "runtime": {
+    "base": {
+      "seconds": 835.6153738308349,
+      "generated_tokens": 22529,
+      "peak_mlx_bytes": 2956462632,
+      "peak_rss_bytes": 2642903040
+    },
+    "tuned": {
+      "seconds": 443.50781687692506,
+      "generated_tokens": 9937,
+      "peak_mlx_bytes": 3000340544,
+      "peak_rss_bytes": 2644148224
+    }
+  }
+}

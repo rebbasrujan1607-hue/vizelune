@@ -1,0 +1,18 @@
+{
+  "rows": 68,
+  "results": {
+    "schema_mismatch": 67,
+    "source_or_lifecycle_mismatch": 1
+  },
+  "field_errors": {
+    "outcome:string_type": 51,
+    "sequence:too_long": 50,
+    "knowledge_needed:bool_parsing": 37,
+    "unresolved:string_type": 32,
+    "capabilities.1:literal_error": 12,
+    "intent:literal_error": 12,
+    "capabilities.2:literal_error": 3,
+    "visual:literal_error": 2,
+    "capabilities.0:literal_error": 1
+  }
+}

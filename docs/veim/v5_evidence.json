@@ -1,0 +1,1197 @@
+{
+  "argument_example_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "argument_example_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "argument_example_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "atom_number_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "atom_number_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "atom_number_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "balance_equation_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "balance_H",
+      "balance_O"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "balance_equation_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "balance_H",
+      "balance_O"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "balance_equation_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "balance_H",
+      "balance_O"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "binary_tree_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "binary_tree_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "binary_tree_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "cell_membrane_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "cell_membrane_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "cell_membrane_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "cell_respiration_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "cell_respiration_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "cell_respiration_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "claim_evidence_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "claim_evidence_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "claim_evidence_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "conditional_probability_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "conditional"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "conditional_probability_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "conditional"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "conditional_probability_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "conditional"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "correlation_cause_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "correlation_cause_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "correlation_cause_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "distance_plot_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "distance_plot_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "energy_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "kinetic_energy"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "energy_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "kinetic_energy"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "enzyme_temp_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "enzyme_temp_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "enzyme_temp_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "fact_opinion_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "fact_opinion_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "fact_opinion_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "fraction_addition_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "fraction_sum"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "fraction_addition_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "fraction_sum"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "fraction_reciprocal_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "fraction_division"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "fraction_reciprocal_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "fraction_division"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "fraction_reciprocal_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "fraction_division"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "function_return_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "function_return_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "function_return_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "hash_collision_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "hash_collision_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "hash_collision_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "heat_transfer_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "heat_transfer_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "heat_transfer_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "histogram_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "histogram_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "histogram_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "integer_order_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "integer_order_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "integer_order_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "ionic_covalent_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "ionic_covalent_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "ionic_covalent_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "linear_equation_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "linear_equation_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "list_syntax_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": "literal subset"
+  },
+  "list_syntax_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": "literal subset"
+  },
+  "list_syntax_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "mean_example_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "mean"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "mean_example_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "mean"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "mean_example_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "mean"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "median_calc_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "median_calc_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "median_calc_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "merge_step_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "merge_step_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "merge_step_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "mitosis_order_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "mitosis_order_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "mitosis_order_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "molar_mass_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "moles"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "molar_mass_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "moles"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "molar_mass_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "moles"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "moment_arm_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "moment_arm_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "moment_arm_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "network_links_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "network_links_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "osmosis_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "osmosis_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "osmosis_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "percent_change_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "percentage"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "percent_change_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "percentage"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "percent_change_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "percentage"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "phase_change_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "phase_change_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "phase_change_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "plant_animal_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "plant_animal_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "plant_animal_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "probability_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "probability_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "probability_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "ratio_unit_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "rate"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "ratio_unit_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "rate"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "ratio_unit_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "rate"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "reflection_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "reflection_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "reflection_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "resistor_voltage_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "resistor"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "resistor_voltage_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "resistor"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "resistor_voltage_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "resistor"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "sample_bias_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "sample_bias_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "sample_bias_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "scope_local_1": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "scope_local_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "scope_local_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "set_intersection_1": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "set_intersection_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "set_intersection_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "solution_concentration_1": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "concentration"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "solution_concentration_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "concentration"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "solution_concentration_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "concentration"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "source_check_1": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "source_check_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "source_check_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "spring_force_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "spring"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "spring_force_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "spring"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "spring_force_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "spring"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "triangle_area_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "triangle"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "triangle_area_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "triangle"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "triangle_area_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "triangle"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "variance_calc_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "variance"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "variance_calc_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "variance"
+    ],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "variance_calc_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [
+      "variance"
+    ],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "vector_components_1": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "vector_components_2": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "vector_components_3": {
+    "eligible": true,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  },
+  "velocity_axes_1": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "velocity_axes_2": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "exact excerpt",
+    "static_source_check": null
+  },
+  "velocity_axes_3": {
+    "eligible": false,
+    "independent_factual_review": "not performed",
+    "pedagogical_status": "hypothesis; not independently evaluated",
+    "proposed_example_checks": [],
+    "source_context": "none",
+    "static_source_check": null
+  }
+}

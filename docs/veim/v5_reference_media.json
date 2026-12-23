@@ -1,0 +1,110 @@
+{
+  "scope": "V4 validated reference plans with concise rendering; not V5 output",
+  "lessons": {
+    "search": {
+      "path": "storage/veim/v5_reference_lessons_audio/search.mp4",
+      "sha256": "e0191b1470ea9b23192fb776c3a09556259c654756c68debac0199b80e8bb1d4",
+      "seconds": 28.866666666666667,
+      "validation": {
+        "states_checked": 10,
+        "pixel_checks": 104,
+        "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+      },
+      "audio_levels_db": {
+        "mean_volume": -17.9,
+        "max_volume": -1.1
+      },
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "sample_rate": null,
+          "duration": "28.866667"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "sample_rate": "24000",
+          "duration": "28.866667"
+        }
+      ]
+    },
+    "ordering": {
+      "path": "storage/veim/v5_reference_lessons_audio/ordering.mp4",
+      "sha256": "622554876234d0e4919489b2f4d58db83bb29d6db068bf577f20a82709e6cec9",
+      "seconds": 58.13333333333333,
+      "validation": {
+        "states_checked": 32,
+        "pixel_checks": 396,
+        "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+      },
+      "audio_levels_db": {
+        "mean_volume": -18.6,
+        "max_volume": -1.0
+      },
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "sample_rate": null,
+          "duration": "58.133333"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "sample_rate": "24000",
+          "duration": "58.133333"
+        }
+      ]
+    },
+    "queue": {
+      "path": "storage/veim/v5_reference_lessons_audio/queue.mp4",
+      "sha256": "61cac9592d9de23802e0333b5e006a4fe55b30c8c7f4df824f90e454d8fa90f4",
+      "seconds": 18.8,
+      "validation": {
+        "states_checked": 13,
+        "pixel_checks": 129,
+        "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+      },
+      "audio_levels_db": {
+        "mean_volume": -18.6,
+        "max_volume": -0.8
+      },
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "sample_rate": null,
+          "duration": "18.800000"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "sample_rate": "24000",
+          "duration": "18.800000"
+        }
+      ]
+    },
+    "arithmetic": {
+      "unresolved": "No validated V4 reference plan"
+    }
+  }
+}

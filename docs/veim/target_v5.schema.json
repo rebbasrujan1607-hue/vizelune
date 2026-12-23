@@ -1,0 +1,122 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "capabilities": {
+      "items": {
+        "enum": [
+          "screen_content",
+          "code_analysis",
+          "code_trace",
+          "math_calculation",
+          "simulation_specification",
+          "animation_specification",
+          "diagram_specification",
+          "graph_specification"
+        ],
+        "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "example": {
+      "title": "Example",
+      "type": "string"
+    },
+    "intent": {
+      "enum": [
+        "source_content",
+        "mixed",
+        "knowledge_request",
+        "missing_information",
+        "unsupported_execution"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "knowledge_needed": {
+      "title": "Knowledge Needed",
+      "type": "boolean"
+    },
+    "method": {
+      "enum": [
+        "definition",
+        "sequence",
+        "comparison",
+        "worked_example",
+        "formula",
+        "code",
+        "diagram",
+        "graph"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "misconception": {
+      "title": "Misconception",
+      "type": "string"
+    },
+    "outcome": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Outcome",
+      "type": "string"
+    },
+    "prerequisite": {
+      "title": "Prerequisite",
+      "type": "string"
+    },
+    "sequence": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "title": "Sequence",
+      "type": "array"
+    },
+    "source_context": {
+      "title": "Source Context",
+      "type": "string"
+    },
+    "topic": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Topic",
+      "type": "string"
+    },
+    "unresolved": {
+      "title": "Unresolved",
+      "type": "string"
+    },
+    "visual": {
+      "enum": [
+        "text",
+        "sequence",
+        "comparison",
+        "formula",
+        "code",
+        "diagram",
+        "graph"
+      ],
+      "title": "Visual",
+      "type": "string"
+    }
+  },
+  "required": [
+    "intent",
+    "topic",
+    "outcome",
+    "method",
+    "visual",
+    "capabilities",
+    "sequence",
+    "prerequisite",
+    "misconception",
+    "example",
+    "source_context",
+    "knowledge_needed",
+    "unresolved"
+  ],
+  "title": "Target",
+  "type": "object"
+}

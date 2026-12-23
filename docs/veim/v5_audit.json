@@ -1,0 +1,59 @@
+{
+  "bounded_arithmetic": {
+    "balance_H": true,
+    "balance_O": true,
+    "concentration": true,
+    "conditional": true,
+    "fraction_division": true,
+    "fraction_sum": true,
+    "kinetic_energy": true,
+    "mean": true,
+    "moles": true,
+    "percentage": true,
+    "rate": true,
+    "resistor": true,
+    "spring": true,
+    "triangle": true,
+    "variance": true
+  },
+  "corrected": {
+    "copied_outcomes": 0,
+    "examples_proposed": 43,
+    "excluded": {
+      "invalid_review": 20
+    },
+    "families": 44,
+    "intent": {
+      "knowledge_request": 37,
+      "missing_information": 9,
+      "mixed": 2,
+      "source_content": 91
+    },
+    "rows": 139,
+    "source_context_present": 93
+  },
+  "limitations": [
+    "Arithmetic checks cover selected proposed examples only.",
+    "Static code checks cover literal assignments and append only; no source execution.",
+    "Misconceptions are hypotheses, not observations; model review is not independent.",
+    "No unsupported-execution examples in the original candidate pool."
+  ],
+  "original": {
+    "copied_objectives": 91,
+    "objectives": 93,
+    "rows": 139
+  },
+  "scope": "synthetic annotation audit; no independent expert review",
+  "static_code_checks": {
+    "list_syntax_1": {
+      "items": [
+        2,
+        4,
+        6
+      ]
+    },
+    "list_syntax_2": {
+      "count": 3
+    }
+  }
+}

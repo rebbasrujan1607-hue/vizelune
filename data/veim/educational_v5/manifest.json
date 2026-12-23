@@ -1,0 +1,24 @@
+{
+  "candidate_counts": {
+    "train": 99,
+    "validation": 40
+  },
+  "independent_human_review": false,
+  "review_decisions": {
+    "ok": 119,
+    "uncertain": 20
+  },
+  "reviewer": "local Qwen3-4B 4-bit; same model family as student",
+  "selected_counts": {
+    "train": 87,
+    "validation": 32
+  },
+  "selection_rule": "ok + aligned advisory review",
+  "sha256": {
+    "annotations.jsonl": "9bdccf5c363a4fd2996022456754b0e650cb0d14092930413fea69a517d2d4a0",
+    "train.jsonl": "b37366ed92e3c8f8bbe6b09a1635f380c70af8adbcd0e7744af9adf1a4311095",
+    "valid.jsonl": "6abc8cf8f6c8051cf029d337cfe2b5bb5f940c21261bfb7ca33c6b2229d17dd8"
+  },
+  "status": "research_only",
+  "version": "5.0.0"
+}

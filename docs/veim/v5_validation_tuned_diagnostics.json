@@ -1,0 +1,9 @@
+{
+  "rows": 40,
+  "results": {
+    "invalid_json": 40
+  },
+  "field_errors": {
+    "root:json_invalid": 40
+  }
+}

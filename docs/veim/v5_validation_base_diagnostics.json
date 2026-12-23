@@ -1,0 +1,15 @@
+{
+  "rows": 40,
+  "results": {
+    "schema_mismatch": 40
+  },
+  "field_errors": {
+    "sequence:too_long": 34,
+    "outcome:string_type": 31,
+    "unresolved:string_type": 22,
+    "knowledge_needed:bool_parsing": 21,
+    "capabilities.2:literal_error": 5,
+    "intent:literal_error": 5,
+    "capabilities.1:literal_error": 3
+  }
+}
