@@ -1,0 +1,709 @@
+{
+  "scope": "Synthetic development inputs only; no model invoked by this command.",
+  "luna": {
+    "schema_valid": true,
+    "plan": {
+      "scenes": [
+        {
+          "source_id": "src_opportunity",
+          "objective": "Identify the best alternative forgone as the opportunity cost of a choice, and distinguish it from money spent.",
+          "narration": "Choosing to study rules out working for pay. When paid work is the best alternative, the pay forgone is the opportunity cost of studying—not necessarily money spent. The choice can still be worthwhile.",
+          "visual": {
+            "mode": "visual",
+            "required": true,
+            "reason": "demonstration",
+            "objects": [
+              {
+                "shape": "rectangle",
+                "label": "studying",
+                "x": 28.0,
+                "y": 43.0,
+                "w": 18.0,
+                "h": 10.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "rectangle",
+                "label": "working for pay",
+                "x": 72.0,
+                "y": 43.0,
+                "w": 23.0,
+                "h": 10.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "text",
+                "label": "pay forgone",
+                "x": 72.0,
+                "y": 66.0,
+                "w": 18.0,
+                "h": 8.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "text",
+                "label": "opportunity cost",
+                "x": 28.0,
+                "y": 66.0,
+                "w": 22.0,
+                "h": 8.0,
+                "points": [],
+                "target_points": []
+              }
+            ],
+            "links": [
+              {
+                "a": 0,
+                "b": 1,
+                "directed": false,
+                "evidence": "If paid work is the best alternative to studying"
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "directed": true,
+                "evidence": "the pay forgone is the opportunity cost of studying"
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "directed": true,
+                "evidence": "the pay forgone is the opportunity cost of studying"
+              }
+            ],
+            "actions": [],
+            "anchors": [
+              "rules out working for pay",
+              "the pay forgone is the opportunity cost of studying"
+            ]
+          }
+        },
+        {
+          "source_id": "src_surface",
+          "objective": "Describe how attraction among molecules at a water surface relates to resistance to increased surface area, and explain how a surface force can help balance a a",
+          "narration": "At the water surface, molecules attract one another, and the interface tends to resist an increase in surface area. In the example, a carefully placed needle depresses the surface without immediately sinking; the surface force around it can help balance its weight. This is a conceptual illustration, not a scientific simulation.",
+          "visual": {
+            "mode": "visual",
+            "required": true,
+            "reason": "demonstration",
+            "objects": [
+              {
+                "shape": "circle",
+                "label": "molecules",
+                "x": 24.0,
+                "y": 35.0,
+                "w": 7.0,
+                "h": 7.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "circle",
+                "label": "molecules",
+                "x": 40.0,
+                "y": 35.0,
+                "w": 7.0,
+                "h": 7.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "circle",
+                "label": "molecules",
+                "x": 56.0,
+                "y": 35.0,
+                "w": 7.0,
+                "h": 7.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "path",
+                "label": "water surface",
+                "x": 40.0,
+                "y": 52.0,
+                "w": 32.0,
+                "h": 10.0,
+                "points": [
+                  [
+                    5.0,
+                    15.0
+                  ],
+                  [
+                    22.0,
+                    15.0
+                  ],
+                  [
+                    35.0,
+                    15.0
+                  ],
+                  [
+                    48.0,
+                    15.0
+                  ],
+                  [
+                    65.0,
+                    15.0
+                  ],
+                  [
+                    78.0,
+                    15.0
+                  ],
+                  [
+                    95.0,
+                    15.0
+                  ]
+                ],
+                "target_points": [
+                  [
+                    5.0,
+                    15.0
+                  ],
+                  [
+                    22.0,
+                    15.0
+                  ],
+                  [
+                    35.0,
+                    24.0
+                  ],
+                  [
+                    48.0,
+                    30.0
+                  ],
+                  [
+                    65.0,
+                    24.0
+                  ],
+                  [
+                    78.0,
+                    15.0
+                  ],
+                  [
+                    95.0,
+                    15.0
+                  ]
+                ]
+              },
+              {
+                "shape": "rectangle",
+                "label": "needle",
+                "x": 50.0,
+                "y": 39.0,
+                "w": 24.0,
+                "h": 5.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "text",
+                "label": "surface force",
+                "x": 50.0,
+                "y": 76.0,
+                "w": 22.0,
+                "h": 8.0,
+                "points": [],
+                "target_points": []
+              },
+              {
+                "shape": "text",
+                "label": "its weight",
+                "x": 75.0,
+                "y": 76.0,
+                "w": 15.0,
+                "h": 8.0,
+                "points": [],
+                "target_points": []
+              }
+            ],
+            "links": [
+              {
+                "a": 0,
+                "b": 1,
+                "directed": false,
+                "evidence": "molecules attract one another"
+              },
+              {
+                "a": 1,
+                "b": 2,
+                "directed": false,
+                "evidence": "molecules attract one another"
+              },
+              {
+                "a": 3,
+                "b": 4,
+                "directed": false,
+                "evidence": "A carefully placed needle can depress the water surface without immediately sinking"
+              },
+              {
+                "a": 5,
+                "b": 6,
+                "directed": false,
+                "evidence": "The surface force around the needle can help balance its weight"
+              }
+            ],
+            "actions": [
+              {
+                "target": 3,
+                "kind": "transform",
+                "start": 0.0,
+                "end": 1.0,
+                "dx": 0.0,
+                "dy": 0.0,
+                "amount": 0.5,
+                "degrees": 0.0,
+                "target_shape": null
+              }
+            ],
+            "anchors": [
+              "molecules attract one another",
+              "depresses the surface without immediately sinking",
+              "can help balance its weight"
+            ]
+          }
+        }
+      ]
+    },
+    "execution": {
+      "model": "gpt-6-luna",
+      "reserved_nanos": 4132000,
+      "phase_before_nanos": 1744170,
+      "upgrade_before_nanos": 32779260,
+      "attempt_limit": 1,
+      "state": "invalid_structured_output",
+      "diagnostics": null,
+      "ledger": {
+        "status": "settled",
+        "reserved": 4132000,
+        "cost": 937050,
+        "input": 1206,
+        "cached": 0,
+        "write": 1203,
+        "output": 1272,
+        "reasoning": 350,
+        "provider_status": null,
+        "provider_error_code": null
+      }
+    },
+    "compilation": [
+      {
+        "source_id": "src_opportunity",
+        "first_compilation": {
+          "accepted": false,
+          "category": "link_evidence",
+          "message": "Link lacks source evidence"
+        },
+        "additional_preflight_findings": [
+          {
+            "link": 0,
+            "issue": "endpoint_labels_not_in_same_exact_evidence",
+            "endpoint_labels": [
+              "studying",
+              "working for pay"
+            ]
+          },
+          {
+            "link": 1,
+            "issue": "endpoint_labels_not_in_same_exact_evidence",
+            "endpoint_labels": [
+              "working for pay",
+              "pay forgone"
+            ]
+          },
+          {
+            "link": 2,
+            "issue": "endpoint_labels_not_in_same_exact_evidence",
+            "endpoint_labels": [
+              "pay forgone",
+              "Opportunity cost"
+            ]
+          }
+        ],
+        "note": "Preflight findings are independent checks; compilation stops at its first error."
+      },
+      {
+        "source_id": "src_surface",
+        "first_compilation": {
+          "accepted": false,
+          "category": "visual_geometry_or_schema",
+          "errors": [
+            {
+              "location": [],
+              "type": "value_error",
+              "reason": "Path coordinates must be normalized"
+            }
+          ]
+        },
+        "additional_preflight_findings": [
+          {
+            "object": 3,
+            "issue": "vector_coordinates_outside_normalized_range"
+          },
+          {
+            "action": 0,
+            "issue": "transform_of_linked_object"
+          },
+          {
+            "action": 0,
+            "issue": "unsupported_transform_shape"
+          }
+        ],
+        "note": "Preflight findings are independent checks; compilation stops at its first error."
+      }
+    ]
+  },
+  "qwen": {
+    "kind": "local_reproduction_not_original_capture",
+    "scenes": [
+      {
+        "scene_id": "scene_2d29c5a4e2a7e2d90601",
+        "attempts": [
+          {
+            "stage": "word_expansion",
+            "error": "Invalid source span",
+            "reported_reason": "schema_or_geometry",
+            "generated_tokens": 455,
+            "prompt_tokens": 846,
+            "preflight_findings": [
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          },
+          {
+            "stage": "word_expansion",
+            "error": "Invalid source span",
+            "reported_reason": "schema_or_geometry",
+            "generated_tokens": 455,
+            "prompt_tokens": 860,
+            "preflight_findings": [
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "scene_id": "scene_ceaab79e64fb0a10b4a3",
+        "attempts": [
+          {
+            "stage": "word_expansion",
+            "error": "Invalid word indices",
+            "reported_reason": "source_span",
+            "generated_tokens": 454,
+            "prompt_tokens": 963,
+            "preflight_findings": [
+              {
+                "object": 3,
+                "issue": "invalid_word_indices",
+                "span": [
+                  13,
+                  23
+                ]
+              },
+              {
+                "object": 4,
+                "issue": "invalid_word_indices",
+                "span": [
+                  29,
+                  35
+                ]
+              }
+            ]
+          },
+          {
+            "stage": "word_expansion",
+            "error": "Invalid source span",
+            "reported_reason": "schema_or_geometry",
+            "generated_tokens": 255,
+            "prompt_tokens": 976,
+            "preflight_findings": [
+              {
+                "link": 2,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "scene_id": "scene_67c1597d5f6f15cb78bc",
+        "attempts": [
+          {
+            "stage": "word_expansion",
+            "error": "Invalid word indices",
+            "reported_reason": "source_span",
+            "generated_tokens": 478,
+            "prompt_tokens": 837,
+            "preflight_findings": [
+              {
+                "object": 3,
+                "issue": "invalid_word_indices",
+                "span": [
+                  11,
+                  19
+                ]
+              },
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          },
+          {
+            "stage": "word_expansion",
+            "error": "Invalid word indices",
+            "reported_reason": "source_span",
+            "generated_tokens": 400,
+            "prompt_tokens": 850,
+            "preflight_findings": [
+              {
+                "object": 2,
+                "issue": "invalid_word_indices",
+                "span": [
+                  11,
+                  19
+                ]
+              },
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "scene_id": "scene_a9b58e68d9d9b866be93",
+        "attempts": [
+          {
+            "stage": "word_expansion",
+            "error": "Invalid source span",
+            "reported_reason": "schema_or_geometry",
+            "generated_tokens": 526,
+            "prompt_tokens": 912,
+            "preflight_findings": [
+              {
+                "link": 1,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          },
+          {
+            "stage": "word_expansion",
+            "error": "Invalid source span",
+            "reported_reason": "schema_or_geometry",
+            "generated_tokens": 436,
+            "prompt_tokens": 926,
+            "preflight_findings": [
+              {
+                "link": 1,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          }
+        ],
+        "accepted": false
+      }
+    ],
+    "same_full_excerpts": [
+      {
+        "scene_id": "src_opportunity",
+        "attempts": [
+          {
+            "stage": "word_expansion",
+            "error": "Invalid source span",
+            "reported_reason": "schema_or_geometry",
+            "generated_tokens": 483,
+            "prompt_tokens": 1277,
+            "preflight_findings": [
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              },
+              {
+                "link": 2,
+                "issue": "cross_sentence_or_long_span"
+              },
+              {
+                "link": 3,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          },
+          {
+            "stage": "word_expansion",
+            "error": "Invalid word indices",
+            "reported_reason": "source_span",
+            "generated_tokens": 403,
+            "prompt_tokens": 1291,
+            "preflight_findings": [
+              {
+                "object": 0,
+                "issue": "invalid_word_indices",
+                "span": [
+                  0,
+                  11
+                ]
+              },
+              {
+                "object": 3,
+                "issue": "invalid_word_indices",
+                "span": [
+                  48,
+                  54
+                ]
+              },
+              {
+                "link": 1,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          }
+        ],
+        "accepted": false
+      },
+      {
+        "scene_id": "src_surface",
+        "attempts": [
+          {
+            "stage": "word_expansion",
+            "error": "Invalid word indices",
+            "reported_reason": "source_span",
+            "generated_tokens": 497,
+            "prompt_tokens": 1217,
+            "preflight_findings": [
+              {
+                "object": 2,
+                "issue": "invalid_word_indices",
+                "span": [
+                  11,
+                  19
+                ]
+              },
+              {
+                "object": 3,
+                "issue": "invalid_word_indices",
+                "span": [
+                  29,
+                  38
+                ]
+              },
+              {
+                "object": 4,
+                "issue": "invalid_word_indices",
+                "span": [
+                  49,
+                  57
+                ]
+              },
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          },
+          {
+            "stage": "word_expansion",
+            "error": "Invalid word indices",
+            "reported_reason": "source_span",
+            "generated_tokens": 417,
+            "prompt_tokens": 1230,
+            "preflight_findings": [
+              {
+                "object": 3,
+                "issue": "invalid_word_indices",
+                "span": [
+                  29,
+                  39
+                ]
+              },
+              {
+                "link": 0,
+                "issue": "cross_sentence_or_long_span"
+              },
+              {
+                "link": 1,
+                "issue": "cross_sentence_or_long_span"
+              }
+            ]
+          }
+        ],
+        "accepted": false
+      }
+    ]
+  },
+  "manual_controls": [
+    {
+      "kind": "manual_execution_control",
+      "media": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration": "22.933333"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "duration": "22.933333"
+        }
+      ],
+      "seconds": 23.955,
+      "validation": {
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      }
+    },
+    {
+      "kind": "manual_execution_control",
+      "media": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration": "22.733333"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "duration": "22.733333"
+        }
+      ],
+      "seconds": 20.281,
+      "validation": {
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      }
+    }
+  ]
+}
