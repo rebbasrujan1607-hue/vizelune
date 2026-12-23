@@ -15,6 +15,7 @@ from .director import MotionPlan
 from .learning_profile import Method
 from .universal_planner import VisualChoice
 from .visual_intelligence import VisualProposal
+from .semantic_visual_intent import SemanticVisualIntent
 
 Palette = Literal["primary", "accent", "muted"]
 COLORS = {"primary": "#e6ecff", "accent": "#58e2c3", "muted": "#aabbd0"}
@@ -53,9 +54,15 @@ class DirectedScene(Model):
     rationale: str = Field(min_length=10, max_length=240)
     universal: VisualChoice | None = None
     visual_proposal: VisualProposal | None = None
+    semantic_intent: SemanticVisualIntent | None = None
 
     @model_validator(mode="after")
     def geometry(self):
+        if self.semantic_intent:
+            if (self.universal or self.visual_proposal or self.method != "relationship"
+                    or self.elements or self.links or len(self.sources) != 1 or self.bridge):
+                raise ValueError("Semantic intent cannot override another adapter")
+            return self
         if self.visual_proposal:
             if self.universal or self.method != "relationship" or self.elements or self.links:
                 raise ValueError("Visual proposal cannot override another adapter")
@@ -92,6 +99,10 @@ class LessonDirection(Model):
             raise ValueError("Every source must occur once in source order")
         identities = {}
         for scene in self.scenes:
+            if scene.semantic_intent:
+                from .semantic_visual_intent import compile_intent
+                sid = scene.sources[0]
+                compile_intent(scene.semantic_intent, texts[sid], sid)
             if scene.visual_proposal:
                 from .visual_intelligence import compile_proposal
                 if len(scene.sources) != 1:

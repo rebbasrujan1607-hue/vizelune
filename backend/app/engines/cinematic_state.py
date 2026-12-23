@@ -71,6 +71,35 @@ def position_on_path(points, t):
     return points[-1]
 
 
+def boundary_point(item, toward):
+    """Intersect a ray from a visual center with its current closed outline."""
+    x, y = item["x"], item["y"]
+    dx, dy = toward[0]-x, toward[1]-y
+    length = math.hypot(dx, dy)
+    if length < 1e-6:
+        raise ValueError("Connected objects have coincident centers")
+    if item["shape"] == "circle":
+        r = item["radius"]
+        return x+dx*r/length, y+dy*r/length
+    if not item["closed"]:
+        raise ValueError("Connection requires a closed outline")
+    points = item["points"]
+    hits = []
+    for (ax, ay), (bx, by) in zip(points, [*points[1:], points[0]]):
+        ex, ey = bx-ax, by-ay
+        cross = dx*ey-dy*ex
+        if abs(cross) < 1e-9:
+            continue
+        t = ((ax-x)*ey-(ay-y)*ex)/cross
+        u = ((ax-x)*dy-(ay-y)*dx)/cross
+        if t >= 0 and 0 <= u <= 1:
+            hits.append(t)
+    if not hits:
+        raise ValueError("Connection outline has no boundary intersection")
+    t = min(hits)
+    return x+t*dx, y+t*dy
+
+
 def evaluate(board, frame, frames, events, anchors=()):
     """Return screen-space primitives. Logical values switch together on event frames."""
     u = warp_time(frame/max(1,frames-1), anchors)
@@ -152,6 +181,26 @@ def evaluate(board, frame, frames, events, anchors=()):
                 "points":[],"closed":False,"opacity":p["opacity"]*fade*math.sin(math.pi*phase),
                 "stroke":HIGH,"fill":"#d5fff3","width":1,"radius":5*scale,
                 "font_size":0,"text":"","signal":None,"active":False})
+    if board.connections:
+        visible = {o["id"]: o for o in result}
+        tracks = {o.id: o for o in board.objects}
+        for binding in board.connections:
+            wire = visible.get(binding.track_id)
+            a, b = visible.get(binding.source_id), visible.get(binding.target_id)
+            if not wire:
+                continue
+            if not a or not b:
+                wire["opacity"] = 0
+                continue
+            start = boundary_point(a, (b["x"], b["y"]))
+            end = boundary_point(b, (a["x"], a["y"]))
+            reveal = interpolate(tracks[binding.track_id].poses, u, ("reveal",))["reveal"]
+            wire["points"] = partial_path([start, end], reveal)
+            if binding.directed and reveal >= .999:
+                dx, dy = end[0]-start[0], end[1]-start[1]
+                angle = math.atan2(dy, dx)
+                head = lambda t: (end[0]-12*math.cos(t), end[1]-12*math.sin(t))
+                wire["points"].extend([head(angle-.5), end, head(angle+.5)])
     return result
 
 

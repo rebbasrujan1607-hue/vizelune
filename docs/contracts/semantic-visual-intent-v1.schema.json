@@ -1,0 +1,749 @@
+{
+  "$defs": {
+    "CanvasPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "space": {
+          "enum": [
+            "canvas_percent",
+            "inset_percent"
+          ],
+          "title": "Space",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "space",
+        "x",
+        "y"
+      ],
+      "title": "CanvasPosition",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occurrence"
+        },
+        "passage_id": {
+          "title": "Passage Id",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "passage_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "IntentAction": {
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "End",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "create",
+            "move",
+            "scale",
+            "transform",
+            "highlight",
+            "reveal",
+            "fade"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "maximum": 1.6,
+              "minimum": 0.6,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "start": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "target": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "target_shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "rectangle",
+                "diamond"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Shape"
+        }
+      },
+      "required": [
+        "target",
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "IntentAction",
+      "type": "object"
+    },
+    "IntentConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "directed": {
+          "default": false,
+          "title": "Directed",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "relation": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Relation",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "relation",
+        "source",
+        "target"
+      ],
+      "title": "IntentConnection",
+      "type": "object"
+    },
+    "IntentEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "object",
+            "quantity",
+            "process",
+            "state",
+            "agent",
+            "location",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "subject",
+            "reference",
+            "example",
+            "condition",
+            "result",
+            "unknown"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "term": {
+          "$ref": "#/$defs/EvidenceRef"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "term",
+        "label"
+      ],
+      "title": "IntentEntity",
+      "type": "object"
+    },
+    "IntentGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 2,
+          "title": "Members",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "members"
+      ],
+      "title": "IntentGroup",
+      "type": "object"
+    },
+    "IntentObject": {
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dimensions"
+        },
+        "entity": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Entity",
+          "type": "string"
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PathIntent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "group": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "placement": {
+          "$ref": "#/$defs/Placement"
+        },
+        "shape": {
+          "enum": [
+            "circle",
+            "rectangle",
+            "diamond",
+            "polygon",
+            "path",
+            "text",
+            "math"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "show_label": {
+          "default": true,
+          "title": "Show Label",
+          "type": "boolean"
+        },
+        "size": {
+          "default": "medium",
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "title": "Size",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "shape",
+        "placement"
+      ],
+      "title": "IntentObject",
+      "type": "object"
+    },
+    "IntentObjective": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 160,
+          "minLength": 5,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Objects",
+          "type": "array"
+        },
+        "passages": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Passages",
+          "type": "array"
+        },
+        "requires_motion": {
+          "default": false,
+          "title": "Requires Motion",
+          "type": "boolean"
+        },
+        "requires_visual": {
+          "default": true,
+          "title": "Requires Visual",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "passages",
+        "objects"
+      ],
+      "title": "IntentObjective",
+      "type": "object"
+    },
+    "IntentRelation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "cause",
+            "contains",
+            "transfer",
+            "transform",
+            "compare",
+            "covary",
+            "requires",
+            "association"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "passages": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Passages",
+          "type": "array"
+        },
+        "source": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[a-z][a-z0-9_]{0,23}$",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "kind",
+        "passages"
+      ],
+      "title": "IntentRelation",
+      "type": "object"
+    },
+    "NarrationCue": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "At",
+          "type": "number"
+        },
+        "phrase": {
+          "maxLength": 60,
+          "minLength": 3,
+          "title": "Phrase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "phrase"
+      ],
+      "title": "NarrationCue",
+      "type": "object"
+    },
+    "PathIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "space": {
+          "enum": [
+            "normalized_box",
+            "unit_box"
+          ],
+          "title": "Space",
+          "type": "string"
+        },
+        "target_vertices": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 32,
+          "title": "Target Vertices",
+          "type": "array"
+        },
+        "vertices": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 32,
+          "minItems": 2,
+          "title": "Vertices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "space",
+        "vertices"
+      ],
+      "title": "PathIntent",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "description": "One initial canvas zone or a position relative to another visual object.",
+      "properties": {
+        "canvas": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CanvasPosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gap": {
+          "default": 36,
+          "maximum": 100,
+          "minimum": 16,
+          "title": "Gap",
+          "type": "number"
+        },
+        "relative_to": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,23}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative To"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "above",
+                "below"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "enum": [
+                "auto",
+                "left",
+                "center",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        }
+      },
+      "title": "Placement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/IntentAction"
+      },
+      "maxItems": 24,
+      "title": "Actions",
+      "type": "array"
+    },
+    "connections": {
+      "items": {
+        "$ref": "#/$defs/IntentConnection"
+      },
+      "maxItems": 12,
+      "title": "Connections",
+      "type": "array"
+    },
+    "cues": {
+      "items": {
+        "$ref": "#/$defs/NarrationCue"
+      },
+      "maxItems": 8,
+      "title": "Cues",
+      "type": "array"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/IntentEntity"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Entities",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/IntentGroup"
+      },
+      "maxItems": 8,
+      "title": "Groups",
+      "type": "array"
+    },
+    "narration": {
+      "maxLength": 600,
+      "minLength": 10,
+      "title": "Narration",
+      "type": "string"
+    },
+    "narration_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Narration Evidence",
+      "type": "array"
+    },
+    "objectives": {
+      "items": {
+        "$ref": "#/$defs/IntentObjective"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Objectives",
+      "type": "array"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/IntentObject"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Objects",
+      "type": "array"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/IntentRelation"
+      },
+      "maxItems": 12,
+      "title": "Relationships",
+      "type": "array"
+    },
+    "scope": {
+      "enum": [
+        "conceptual_illustration",
+        "verified_simulation"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "unresolved": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Unresolved",
+      "type": "array"
+    },
+    "version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scope",
+    "entities",
+    "objects",
+    "objectives",
+    "narration",
+    "narration_evidence"
+  ],
+  "title": "SemanticVisualIntent",
+  "type": "object"
+}

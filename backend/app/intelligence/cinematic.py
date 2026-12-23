@@ -108,6 +108,14 @@ class UniversalEvidence(Model):
     planner: Literal["deterministic", "local_or_authorized_model"] = "deterministic"
 
 
+class ConnectionBinding(Model):
+    """Resolve a connector against the current geometry of two visual tracks."""
+    track_id: str = Field(pattern=r"^[a-z][a-z0-9_.]{0,63}$")
+    source_id: str = Field(pattern=r"^[a-z][a-z0-9_.]{0,63}$")
+    target_id: str = Field(pattern=r"^[a-z][a-z0-9_.]{0,63}$")
+    directed: bool = False
+
+
 class CreativeAdvice(Model):
     """Optional semantic advice cannot change source, states or executable code."""
     strategy: Literal["trace", "compare", "construct"]
@@ -136,11 +144,25 @@ class Storyboard(Model):
     objects: list[ObjectTrack] = Field(min_length=1, max_length=100)
     camera: list[CameraPose] = Field(min_length=1, max_length=12)
     universal_evidence: UniversalEvidence | None = None
+    connections: list[ConnectionBinding] = Field(default_factory=list, max_length=40)
 
     @model_validator(mode="after")
     def valid_storyboard(self):
         if len({o.id for o in self.objects}) != len(self.objects):
             raise ValueError("Persistent object identifiers must be unique")
+        tracks = {o.id: o for o in self.objects}
+        wires = {c.track_id for c in self.connections}
+        if len(wires) != len(self.connections):
+            raise ValueError("Duplicate connection binding")
+        for c in self.connections:
+            if (len({c.track_id, c.source_id, c.target_id}) != 3
+                    or any(k not in tracks for k in (c.track_id, c.source_id, c.target_id))
+                    or c.source_id in wires or c.target_id in wires
+                    or tracks[c.track_id].shape != "path"
+                    or any(tracks[k].shape != "circle" and
+                           not (tracks[k].shape == "path" and tracks[k].closed)
+                           for k in (c.source_id, c.target_id))):
+                raise ValueError("Invalid connection endpoints")
         if any(a.at >= b.at for a, b in zip(self.camera, self.camera[1:])):
             raise ValueError("Camera keyframes must be strictly ordered")
         if any(a.at >= b.at for a,b in zip(self.anchors,self.anchors[1:])) or any(

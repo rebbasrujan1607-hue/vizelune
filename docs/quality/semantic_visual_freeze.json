@@ -1,0 +1,16 @@
+{
+  "scope": "implementation frozen before selecting new evaluation input",
+  "files": {
+    "backend/app/intelligence/semantic_visual_intent.py": "1fb12929058a8f27408c14b81f37db6687c84b8881314d2b0dd5e88b67d9023c",
+    "backend/app/intelligence/semantic_world.py": "bcb94862dfa281a08f449778d12974d4d5402088f66c160663985105e27dd129",
+    "backend/app/intelligence/universal_visual.py": "0eaaf758d4aa832df534662a3872cdbd772171b5f1a1e54a70ce5ecc8f792ce2",
+    "backend/app/intelligence/cinematic.py": "2d65357f90b9f55d8149d23b29757ce4fb2d206de0f7056a5fc91631a88d2a58",
+    "backend/app/intelligence/general_direction.py": "95114bb17fcf2ed4e8b19b55fba9385a71b769eab21a59cd67635d46a3320a1c",
+    "backend/app/engines/cinematic_state.py": "a8937801d9d00b40a8a794d28c7606cdcd07e80eb642b4c9587b4877417e7f19",
+    "backend/app/engines/cinematic_render.py": "5b2ea4c347ad9c435f2fffb44a26cb570dfb41aa4aab230e8079893900c01f5c",
+    "backend/app/generation/pipeline.py": "c47f4ce7773f0bd12ab37291127522d4ea05bc601705a7fb7e8c8a632307fb93",
+    "experiments/semantic_visual_qwen.py": "862c9b39c15b4a68e3a5c36b74422e424e5545a4641fda354488d7f79a165539",
+    "experiments/semantic_visual_replay.py": "eebaba3d088aea2a95c3a0f43e3c44221f56998f43894e8968a2d1a4375d011c",
+    "tests/intelligence/test_semantic_visual_intent.py": "726c2e4c9d67ae922846a50039e987d83c3b5a167eeb788eb407f25fb5c8c638"
+  }
+}

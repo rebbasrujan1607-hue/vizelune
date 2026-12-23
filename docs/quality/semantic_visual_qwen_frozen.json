@@ -1,0 +1,22 @@
+{
+  "kind": "local_qwen_single_attempt",
+  "freeze_sha256": "b6a34435ecd9e4f8655298350a87a09b6a9bebf14cb5a318d4793386c12ab8b0",
+  "results": [
+    {
+      "source_id": "watershed_frozen",
+      "source": "A watershed contains streams. Water moves from higher ground to lower ground.",
+      "raw": "{\n  \"version\": \"1.0.0\",\n  \"scope\": \"conceptual_illustration\",\n  \"entities\": [\n    {\n      \"id\": \"e_watershed\",\n      \"kind\": \"concept\",\n      \"role\": \"subject\",\n      \"term\": {\n        \"passage_id\": \"p_d1896ebd76d8cc60\",\n        \"quote\": \"A watershed contains streams.\",\n        \"occurrence\": 0\n      },\n      \"label\": \"Watershed\"\n    },\n    {\n      \"id\": \"e_stream\",\n      \"kind\": \"object\",\n      \"role\": \"example\",\n      \"term\": {\n        \"passage_id\": \"p_d1896ebd76d8cc60\",\n        \"quote\": \"A watershed contains streams.\",\n        \"occurrence\": 0\n      },\n      \"label\": \"Stream\"\n    },\n    {\n      \"id\": \"e_water_flow\",\n      \"kind\": \"process\",\n      \"role\": \"result\",\n      \"term\": {\n        \"passage_id\": \"p_d25b562a4fa44a46\",\n        \"quote\": \"Water moves from higher ground to lower ground.\",\n        \"occurrence\": 0\n      },\n      \"label\": \"Water Flow\"\n    }\n  ],\n  \"relationships\": [\n    {\n      \"id\": \"r_contains\",\n      \"source\": \"e_watershed\",\n      \"target\": \"e_stream\",\n      \"kind\": \"contains\",\n      \"passages\": [\n        \"p_d1896ebd76d8cc60\"\n      ]\n    },\n    {\n      \"id\": \"r_moves\",\n      \"source\": \"e_water_flow\",\n      \"target\": \"e_watershed\",\n      \"kind\": \"transfer\",\n      \"passages\": [\n        \"p_d25b562a4fa44a46\"\n      ]\n    }\n  ],\n  \"objects\": [\n    {\n      \"id\": \"o_watershed\",\n      \"entity\": \"e_watershed\",\n      \"shape\": \"polygon\",\n      \"placement\": {\n        \"zone\": \"center\"\n      },\n      \"size\": \"large\",\n      \"dimensions\": [100, 100]\n    },\n    {\n      \"id\": \"o_stream\",\n      \"entity\": \"e_stream\",\n      \"shape\": \"line\",\n      \"placement\": {\n        \"relative_to\": \"o_watershed\",\n        \"side\": \"below\",\n        \"gap\": 36\n      },\n      \"size\": \"medium\"\n    },\n    {\n      \"id\": \"o_water_flow\",\n      \"entity\": \"e_water_flow\",\n      \"shape\": \"path\",\n      \"placement\": {\n        \"relative_to\": \"o_watershed\",\n        \"side\": \"below\",\n        \"gap\": 60\n      },\n      \"size\": \"medium\",\n      \"geometry\": {\n        \"space\": \"normalized_box\",\n        \"vertices\": [\n          [-0.5, 0.5],\n          [0.5, 0.5],\n          [0.5, 0.2],\n          [0.5, 0.1],\n          [0.0, 0.05],\n          [-0.5, 0.05]\n        ],\n        \"target_vertices\": [\n          [-0.5, 0.5],\n          [0.5, 0.5],\n          [0.5, 0.2],\n          [0.5, 0.1],\n          [0.0, 0.05],\n          [-0.5, 0.05]\n        ]\n      }\n    }\n  ],\n  \"objectives\": [\n    {\n      \"id\": \"o_watershed_flow\",\n      \"description\": \"Illustrate how streams within a watershed channel water from higher to lower elevations.\",\n      \"passages\": [\n        \"p_d1896ebd76d8cc60\",\n        \"p_d25b562a4fa44a46\"\n      ],\n      \"objects\": [\n        \"o_watershed\",\n        \"o_stream\",\n        \"o_water_flow\"\n      ],\n      \"requires_visual\": true,\n      \"requires_motion\": true\n    }\n  ],\n  \"narration\": \"Water flows from higher ground to lower ground, moving through streams within a watershed.\",\n  \"narration_evidence\": [\n    \"p_d1896ebd76d8cc60\",\n    \"p_d25b562a4fa44a46\"\n  ],\n  \"cues\": [\n    {\n      \"at\": 0.3,\n      \"phrase\": \"A watershed contains streams.\"\n    },\n    {\n      \"at\": 0.7,\n      \"phrase\": \"Water moves from higher ground to lower ground.\"\n    }\n  ],\n  \"unresolved\": []\n}",
+      "prompt_tokens": 2664,
+      "output_tokens": 1059,
+      "seconds": 59.729,
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "status": "rejected",
+      "diagnostic": {
+        "category": "mechanical",
+        "code": "invalid_intent_schema",
+        "location": "",
+        "repairs": []
+      }
+    }
+  ]
+}

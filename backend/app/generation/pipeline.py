@@ -242,6 +242,10 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                 visual_spec["order"] = teaching_scene.order
         if authored:
             script = " ".join(b.narration for b in authored.beats)
+        semantic_direction = directed.get(scene.concept_ids[0]) if not authored else None
+        semantic_intent = semantic_direction.semantic_intent if semantic_direction else None
+        if semantic_intent:
+            script = semantic_intent.narration
         if not script or len(script) > 600 or len(visual) > 1200:
             raise GenerationError("A scene exceeds the local narration or display limit.", report=plan_summary(plan))
         code = any(blocks[c].kind == "code" for c in scene.concept_ids)
@@ -299,7 +303,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         else:
             linear_context, linear_remaining = None, 0
         direction = directed.get(scene.concept_ids[0]) if not authored else None
-        if direction and (direction.universal or direction.visual_proposal) and motion:
+        if direction and (direction.universal or direction.visual_proposal or direction.semantic_intent) and motion:
             raise GenerationError("A contextual domain adapter conflicts with the universal composition.",
                                   report=plan_summary(plan))
         if direction and not teaching_scene:
@@ -384,6 +388,22 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             required_visual = bool(re.search(r"(?i)\b(?:must (?:show|animate|simulate|visualize)|(?:animation|simulation|diagram|visual demonstration) (?:is )?required)\b", source_text))
             local = local_results.get(scene.scene_id)
             diagnostic = None
+            if semantic_intent:
+                from ..intelligence.semantic_visual_intent import compile_intent, IntentError
+                from ..engines.cinematic_render import universal_preview
+                try:
+                    candidate, _, _ = compile_intent(semantic_intent, source_text, scene.concept_ids[0])
+                    candidate = candidate.model_copy(update={"concept_ids":scene.concept_ids,
+                                                              "objective_ids":scene.objective_ids})
+                    cinema, preview = universal_preview(candidate)
+                    diagnostic = {"scene_id":scene.scene_id, "state":"semantic_intent", "preview":preview}
+                    plan.visual_planning.append(diagnostic)
+                except (IntentError, ValueError) as exc:
+                    reason = exc.code if isinstance(exc, IntentError) else "preview_rejected"
+                    plan.visual_planning.append({"scene_id":scene.scene_id, "state":"semantic_intent_rejected",
+                                                "reason":reason})
+                    raise GenerationError("The semantic visual intent could not be resolved safely.",
+                                          report=plan_summary(plan)) from None
             if proposal:
                 from ..intelligence.visual_intelligence import compile_proposal, rejection_reason
                 from ..engines.cinematic_render import universal_preview

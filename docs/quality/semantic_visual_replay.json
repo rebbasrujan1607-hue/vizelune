@@ -1,0 +1,1690 @@
+{
+  "scope": "unchanged saved proposals; no model requests",
+  "results": [
+    {
+      "model": "luna",
+      "scene": "src_opportunity",
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "ambiguous_or_missing_entity_term",
+          "location": "object_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "ambiguous_or_missing_entity_term",
+          "location": "object_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_entailment_unverified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_narration_entailment_unverified",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            80.0,
+            38.0
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_3c493d9d291e2f46",
+          "span": [
+            220,
+            235
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            100.0,
+            38.0
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_2e598931c59c9245",
+          "span": [
+            291,
+            302
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            80.0,
+            32.0
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            96.0,
+            32.0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "luna",
+      "scene": "src_surface",
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "ambiguous_or_missing_entity_term",
+          "location": "object_3"
+        },
+        {
+          "category": "geometry",
+          "code": "invalid_declared_normalized_path",
+          "location": "object_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "ambiguous_or_missing_entity_term",
+          "location": "object_4"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_0"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_narration_entailment_unverified",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_c58acc9ca5cb4085",
+          "span": [
+            39,
+            48
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            29.0,
+            29.0
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_c58acc9ca5cb4085",
+          "span": [
+            39,
+            48
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            29.0,
+            29.0
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_c58acc9ca5cb4085",
+          "span": [
+            39,
+            48
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            29.0,
+            29.0
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            136.0,
+            38.0
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            104.0,
+            23.0
+          ]
+        },
+        {
+          "object": 5,
+          "normalization": "source_case_resolution",
+          "passage": "p_d73cd8a170d2711e",
+          "span": [
+            258,
+            271
+          ]
+        },
+        {
+          "object": 5,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            96.0,
+            32.0
+          ]
+        },
+        {
+          "object": 6,
+          "normalization": "source_case_resolution",
+          "passage": "p_d73cd8a170d2711e",
+          "span": [
+            307,
+            317
+          ]
+        },
+        {
+          "object": 6,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            68.0,
+            32.0
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_2d29c5a4e2a7e2d90601",
+      "attempt": 0,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_2"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_3a20cef419b3be52",
+          "span": [
+            2,
+            18
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_d76c535799ace09a",
+          "span": [
+            27,
+            39
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_d76c535799ace09a",
+          "span": [
+            64,
+            80
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_d76c535799ace09a",
+          "span": [
+            88,
+            125
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            53
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "source_case_resolution",
+          "passage": "p_5e2be0f1510c0620",
+          "span": [
+            153,
+            164
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            68,
+            53
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 1,
+          "normalization": "legacy_action_preserved",
+          "kind": "reveal"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_3a20cef419b3be52",
+            "p_d76c535799ace09a",
+            "p_5e2be0f1510c0620"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_2d29c5a4e2a7e2d90601",
+      "attempt": 1,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_2"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_3a20cef419b3be52",
+          "span": [
+            2,
+            18
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_d76c535799ace09a",
+          "span": [
+            27,
+            39
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_d76c535799ace09a",
+          "span": [
+            64,
+            80
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_d76c535799ace09a",
+          "span": [
+            88,
+            125
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            128,
+            53
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "source_case_resolution",
+          "passage": "p_5e2be0f1510c0620",
+          "span": [
+            149,
+            164
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            53
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 1,
+          "normalization": "legacy_action_preserved",
+          "kind": "reveal"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_3a20cef419b3be52",
+            "p_d76c535799ace09a",
+            "p_5e2be0f1510c0620"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_ceaab79e64fb0a10b4a3",
+      "attempt": 0,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_3"
+        },
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_4"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_1"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_b5ed3b7dac9aa8d5",
+          "span": [
+            1,
+            34
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_b5ed3b7dac9aa8d5",
+          "span": [
+            42,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            38
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_b5ed3b7dac9aa8d5",
+          "span": [
+            54,
+            69
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            38
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_b5ed3b7dac9aa8d5",
+            "p_13243a507ce4f13a",
+            "p_13929302b34e42f4"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_ceaab79e64fb0a10b4a3",
+      "attempt": 1,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_2"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_b5ed3b7dac9aa8d5",
+          "span": [
+            42,
+            61
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_b5ed3b7dac9aa8d5",
+          "span": [
+            54,
+            69
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_13243a507ce4f13a",
+          "span": [
+            111,
+            128
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_13243a507ce4f13a",
+          "span": [
+            129,
+            143
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "source_case_resolution",
+          "passage": "p_13929302b34e42f4",
+          "span": [
+            178,
+            208
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            128,
+            53
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 1,
+          "normalization": "legacy_action_preserved",
+          "kind": "fade"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_b5ed3b7dac9aa8d5",
+            "p_13243a507ce4f13a",
+            "p_13929302b34e42f4"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_67c1597d5f6f15cb78bc",
+      "attempt": 0,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_3"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_6897dbb962d9da40",
+          "span": [
+            2,
+            17
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_15be8e0ee0f70f3c",
+          "span": [
+            24,
+            37
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_15be8e0ee0f70f3c",
+          "span": [
+            39,
+            56
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "source_case_resolution",
+          "passage": "p_156801ab80b74a4c",
+          "span": [
+            134,
+            166
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            53
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 1,
+          "normalization": "legacy_action_preserved",
+          "kind": "reveal"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_6897dbb962d9da40",
+            "p_15be8e0ee0f70f3c",
+            "p_bf7fde47ba731493",
+            "p_156801ab80b74a4c"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_67c1597d5f6f15cb78bc",
+      "attempt": 1,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_1"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_6897dbb962d9da40",
+          "span": [
+            2,
+            17
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_15be8e0ee0f70f3c",
+          "span": [
+            24,
+            37
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_156801ab80b74a4c",
+          "span": [
+            129,
+            140
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            53
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_6897dbb962d9da40",
+            "p_15be8e0ee0f70f3c",
+            "p_bf7fde47ba731493",
+            "p_156801ab80b74a4c"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_a9b58e68d9d9b866be93",
+      "attempt": 0,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "unsupported",
+          "code": "legacy_shape",
+          "location": "object_4"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_2"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_0ceea3d2f10b8a9e",
+          "span": [
+            20,
+            26
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_0ceea3d2f10b8a9e",
+          "span": [
+            43,
+            56
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            38
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_8f80cd06e95aa9a6",
+          "span": [
+            90,
+            121
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_normalized_path_preserved"
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            108,
+            53
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_8f80cd06e95aa9a6",
+          "span": [
+            151,
+            188
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            44
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "source_case_resolution",
+          "passage": "p_8f80cd06e95aa9a6",
+          "span": [
+            189,
+            207
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 1,
+          "normalization": "legacy_action_preserved",
+          "kind": "reveal"
+        },
+        {
+          "action": 2,
+          "normalization": "legacy_action_preserved",
+          "kind": "fade"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_0ceea3d2f10b8a9e",
+            "p_8f80cd06e95aa9a6"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "segmented",
+      "scene": "scene_a9b58e68d9d9b866be93",
+      "attempt": 1,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_2"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_0ceea3d2f10b8a9e",
+          "span": [
+            20,
+            26
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_0ceea3d2f10b8a9e",
+          "span": [
+            49,
+            56
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_8f80cd06e95aa9a6",
+          "span": [
+            151,
+            158
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_8f80cd06e95aa9a6",
+          "span": [
+            90,
+            97
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            38
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 1,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "action": 2,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_0ceea3d2f10b8a9e",
+            "p_8f80cd06e95aa9a6"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "same_full_excerpts",
+      "scene": "src_opportunity",
+      "attempt": 0,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "evidence_unresolved",
+          "code": "ambiguous_or_missing_entity_term",
+          "location": "object_4"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_1"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_f2feb4184d32ebc1",
+          "span": [
+            2,
+            18
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_3c493d9d291e2f46",
+          "span": [
+            208,
+            219
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_3c493d9d291e2f46",
+          "span": [
+            220,
+            231
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "source_case_resolution",
+          "passage": "p_2e598931c59c9245",
+          "span": [
+            277,
+            290
+          ]
+        },
+        {
+          "object": 3,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            72,
+            56
+          ]
+        },
+        {
+          "object": 4,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            53
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_f2feb4184d32ebc1",
+            "p_39de9ee2045f6987",
+            "p_5e0fed5773b78f95",
+            "p_3c493d9d291e2f46",
+            "p_2e598931c59c9245",
+            "p_3ec2908828d82c3b"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "same_full_excerpts",
+      "scene": "src_opportunity",
+      "attempt": 1,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_0"
+        },
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_1"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_3c493d9d291e2f46",
+          "span": [
+            208,
+            227
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            38
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_2e598931c59c9245",
+          "span": [
+            245,
+            256
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            88,
+            38
+          ]
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_f2feb4184d32ebc1",
+            "p_39de9ee2045f6987",
+            "p_5e0fed5773b78f95",
+            "p_3c493d9d291e2f46",
+            "p_2e598931c59c9245",
+            "p_3ec2908828d82c3b"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "same_full_excerpts",
+      "scene": "src_surface",
+      "attempt": 0,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_2"
+        },
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_3"
+        },
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_4"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_1"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_ac41743db723d8a4",
+          "span": [
+            2,
+            17
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_c58acc9ca5cb4085",
+          "span": [
+            24,
+            37
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            44,
+            44
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_ac41743db723d8a4",
+            "p_c58acc9ca5cb4085",
+            "p_f85998a2c4f54dfb",
+            "p_0ff34cb77caa23b4",
+            "p_7f55c8162f360563",
+            "p_d73cd8a170d2711e"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "partition": "same_full_excerpts",
+      "scene": "src_surface",
+      "attempt": 1,
+      "status": "rejected",
+      "issues": [
+        {
+          "category": "unsupported",
+          "code": "legacy_shape",
+          "location": "object_2"
+        },
+        {
+          "category": "mechanical",
+          "code": "invalid_word_indices",
+          "location": "object_3"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_0"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "legacy_relationship_kind_unspecified",
+          "location": "link_1"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "endpoint_identity_unresolved",
+          "location": "link_2"
+        },
+        {
+          "category": "evidence_unresolved",
+          "code": "action_target_identity_unresolved",
+          "location": "action_1"
+        },
+        {
+          "category": "educational_incomplete",
+          "code": "required_demonstration_has_no_dynamic_action",
+          "location": "scene"
+        }
+      ],
+      "audit": [
+        {
+          "object": 0,
+          "normalization": "source_case_resolution",
+          "passage": "p_ac41743db723d8a4",
+          "span": [
+            2,
+            17
+          ]
+        },
+        {
+          "object": 0,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "source_case_resolution",
+          "passage": "p_c58acc9ca5cb4085",
+          "span": [
+            24,
+            37
+          ]
+        },
+        {
+          "object": 1,
+          "normalization": "legacy_inset_percent_and_dimensions",
+          "dimensions": [
+            53,
+            53
+          ]
+        },
+        {
+          "object": 2,
+          "normalization": "source_case_resolution",
+          "passage": "p_f85998a2c4f54dfb",
+          "span": [
+            70,
+            83
+          ]
+        },
+        {
+          "action": 0,
+          "normalization": "legacy_action_preserved",
+          "kind": "highlight"
+        },
+        {
+          "normalization": "exact_narration_passages",
+          "passages": [
+            "p_ac41743db723d8a4",
+            "p_c58acc9ca5cb4085",
+            "p_f85998a2c4f54dfb",
+            "p_0ff34cb77caa23b4",
+            "p_7f55c8162f360563",
+            "p_d73cd8a170d2711e"
+          ]
+        }
+      ]
+    }
+  ]
+}
