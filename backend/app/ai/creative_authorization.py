@@ -21,7 +21,7 @@ class CreativeGrant(Model):
     request_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
     approval_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     max_request_nanos: int = Field(strict=True, gt=0, le=20_000_000)
-    variant: Literal["brief", "indexed"] = "brief"
+    variant: Literal["brief", "indexed", "universal"] = "brief"
 
 
 def source_digest(explanation, instructions):
@@ -47,10 +47,15 @@ def authorized_direction(data, snapshot):
     grant = read_grant(path)
     if not hmac.compare_digest(grant.source_digest, source_digest(data.explanation, data.instructions)):
         return None
-    from ..intelligence.creative_service import (INSTRUCTIONS, INDEXED_INSTRUCTIONS, direction_request,
-                                                 indexed_direction_request)
+    from ..intelligence.creative_service import (INSTRUCTIONS, INDEXED_INSTRUCTIONS, UNIVERSAL_INSTRUCTIONS,
+                                                 direction_request, indexed_direction_request, universal_direction_request)
     from ..intelligence.general_direction import DirectorBrief, IndexedDirectorBrief
-    if grant.variant == "indexed":
+    from ..intelligence.universal_planner import UniversalDirectorBrief
+    if grant.variant == "universal":
+        if not grant.approval_id.startswith("universal_visual_"):
+            raise ValueError("Universal grant requires a phase scoped approval")
+        request, contract, instructions = universal_direction_request(data, snapshot), UniversalDirectorBrief, UNIVERSAL_INSTRUCTIONS
+    elif grant.variant == "indexed":
         if not grant.approval_id.startswith("creative_closure_"):
             raise ValueError("Indexed grant requires a phase scoped approval")
         request, contract, instructions = indexed_direction_request(data, snapshot), IndexedDirectorBrief, INDEXED_INSTRUCTIONS
@@ -64,6 +69,7 @@ def authorized_direction(data, snapshot):
         raise ValueError("Existing budget ledger required")
     auth = SpendAuthorization(scope="cinematic_upgrade", approval_id=grant.approval_id,
         request_digest=grant.request_digest, max_request_nanos=grant.max_request_nanos)
-    ledger = Ledger(ledger_path, phase_budget=(("product_first_", "creative_closure_"), 20_000_000)) if grant.variant == "indexed" else Ledger(ledger_path)
+    ledger = (Ledger(ledger_path, phase_budget=(("product_first_", "creative_closure_", "universal_visual_"), 20_000_000))
+              if grant.variant in ("indexed", "universal") else Ledger(ledger_path))
     service = SemanticService(ledger, live_enabled=True)
-    return (service, auth, "indexed") if grant.variant == "indexed" else (service, auth)
+    return (service, auth, grant.variant) if grant.variant != "brief" else (service, auth)

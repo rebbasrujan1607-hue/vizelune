@@ -13,6 +13,7 @@ from ..ai.errors import ReferenceError
 from .cinematic import CameraPose, Storyboard, path, pose, txt
 from .director import MotionPlan
 from .learning_profile import Method
+from .universal_planner import VisualChoice
 
 Palette = Literal["primary", "accent", "muted"]
 COLORS = {"primary": "#e6ecff", "accent": "#58e2c3", "muted": "#aabbd0"}
@@ -49,9 +50,14 @@ class DirectedScene(Model):
     transition: Literal["cut", "fade"]
     bridge: str = Field(max_length=80)
     rationale: str = Field(min_length=10, max_length=240)
+    universal: VisualChoice | None = None
 
     @model_validator(mode="after")
     def geometry(self):
+        if self.universal:
+            if self.method not in ("statement", "sequence", "comparison", "relationship") or self.elements or self.links:
+                raise ValueError("Universal choices cannot override domain visuals")
+            return self
         ids = {e.id for e in self.elements}
         if len(ids) != len(self.elements):
             raise ValueError("Duplicate visual identity")
@@ -80,6 +86,11 @@ class LessonDirection(Model):
             raise ValueError("Every source must occur once in source order")
         identities = {}
         for scene in self.scenes:
+            if scene.universal:
+                from .semantic_world import extract_world
+                if len(scene.sources) != 1:
+                    raise ValueError("Universal scenes require one source block")
+                scene.universal.check(extract_world(texts[scene.sources[0]]))
             for element in scene.elements:
                 if (element.source not in scene.sources or not element.quote.strip()
                         or element.quote not in texts[element.source]):

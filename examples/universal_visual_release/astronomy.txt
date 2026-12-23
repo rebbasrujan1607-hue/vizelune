@@ -1,0 +1,5 @@
+# Lunar eclipses
+
+A lunar eclipse occurs when the Moon passes through Earth's shadow. The Sun, Earth and Moon must be close to alignment for this to happen.
+
+Earth blocks direct sunlight from reaching part of the Moon. The umbra contains the darkest part of the shadow. A partial eclipse occurs when only part of the Moon enters the umbra.

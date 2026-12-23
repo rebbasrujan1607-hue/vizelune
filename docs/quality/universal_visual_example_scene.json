@@ -1,0 +1,294 @@
+{
+  "origin": "frozen astronomy normal job; source-asserted conceptual view",
+  "world": {
+    "version": "1.0.0",
+    "entities": [
+      {
+        "id": "ent_a2659b7e6b802fa7",
+        "label": "The umbra",
+        "evidence": [
+          {
+            "start": 62,
+            "end": 71,
+            "text": "The umbra"
+          }
+        ]
+      },
+      {
+        "id": "ent_67f615b622e3bd3d",
+        "label": "the darkest part of the shadow",
+        "evidence": [
+          {
+            "start": 81,
+            "end": 111,
+            "text": "the darkest part of the shadow"
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "id": "rel_4e17fee68d37c3b1",
+        "kind": "contains",
+        "subject": "ent_a2659b7e6b802fa7",
+        "objects": [
+          "ent_67f615b622e3bd3d"
+        ],
+        "predicate": "contains",
+        "evidence": {
+          "start": 62,
+          "end": 112,
+          "text": "The umbra contains the darkest part of the shadow."
+        },
+        "verification": "source_asserted"
+      }
+    ],
+    "unparsed": [
+      {
+        "start": 1,
+        "end": 61,
+        "text": "Earth blocks direct sunlight from reaching part of the Moon."
+      },
+      {
+        "start": 113,
+        "end": 182,
+        "text": "A partial eclipse occurs when only part of the Moon enters the umbra."
+      }
+    ],
+    "unrepresented_count": 2
+  },
+  "spec": {
+    "version": "1.0.0",
+    "objects": [
+      {
+        "id": "scope_label",
+        "shape": "text",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 24.0,
+        "width": 40.0,
+        "height": 40.0,
+        "points": [],
+        "target_points": [],
+        "text": "Conceptual view · source claims",
+        "font_size": 16.0,
+        "tone": "muted",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 7,
+        "source_entity": null
+      },
+      {
+        "id": "container",
+        "shape": "rectangle",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 230.0,
+        "width": 800.0,
+        "height": 310.0,
+        "points": [],
+        "target_points": [],
+        "text": "",
+        "font_size": 24.0,
+        "tone": "muted",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 0,
+        "source_entity": null
+      },
+      {
+        "id": "v_ent_a2659b7e6b802fa7_0",
+        "shape": "text",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 100.0,
+        "width": 40.0,
+        "height": 40.0,
+        "points": [],
+        "target_points": [],
+        "text": "The umbra",
+        "font_size": 24.0,
+        "tone": "primary",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 6,
+        "source_entity": "ent_a2659b7e6b802fa7"
+      },
+      {
+        "id": "shape_ent_67f615b622e3bd3d",
+        "shape": "circle",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 192.0,
+        "width": 68.0,
+        "height": 68.0,
+        "points": [],
+        "target_points": [],
+        "text": "",
+        "font_size": 24.0,
+        "tone": "accent",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 2,
+        "source_entity": null
+      },
+      {
+        "id": "v_ent_67f615b622e3bd3d_0",
+        "shape": "text",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 237.0,
+        "width": 40.0,
+        "height": 40.0,
+        "points": [],
+        "target_points": [],
+        "text": "the darkest",
+        "font_size": 24.0,
+        "tone": "primary",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 6,
+        "source_entity": "ent_67f615b622e3bd3d"
+      },
+      {
+        "id": "v_ent_67f615b622e3bd3d_1",
+        "shape": "text",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 264.0,
+        "width": 40.0,
+        "height": 40.0,
+        "points": [],
+        "target_points": [],
+        "text": "part of the",
+        "font_size": 24.0,
+        "tone": "primary",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 6,
+        "source_entity": "ent_67f615b622e3bd3d"
+      },
+      {
+        "id": "v_ent_67f615b622e3bd3d_2",
+        "shape": "text",
+        "parent": null,
+        "copy_of": null,
+        "x": 480.0,
+        "y": 291.0,
+        "width": 40.0,
+        "height": 40.0,
+        "points": [],
+        "target_points": [],
+        "text": "shadow",
+        "font_size": 24.0,
+        "tone": "primary",
+        "alternate_tone": "accent",
+        "filled": false,
+        "layer": 6,
+        "source_entity": "ent_67f615b622e3bd3d"
+      }
+    ],
+    "actions": [
+      {
+        "target": "container",
+        "kind": "reveal",
+        "start": 0.02,
+        "end": 0.22,
+        "delta": [
+          0.0,
+          0.0
+        ],
+        "amount": 1.0,
+        "degrees": 0.0,
+        "state": true
+      },
+      {
+        "target": "v_ent_a2659b7e6b802fa7_0",
+        "kind": "create",
+        "start": 0.03,
+        "end": 0.16,
+        "delta": [
+          0.0,
+          0.0
+        ],
+        "amount": 1.0,
+        "degrees": 0.0,
+        "state": true
+      },
+      {
+        "target": "shape_ent_67f615b622e3bd3d",
+        "kind": "create",
+        "start": 0.02,
+        "end": 0.18,
+        "delta": [
+          0.0,
+          0.0
+        ],
+        "amount": 1.0,
+        "degrees": 0.0,
+        "state": true
+      },
+      {
+        "target": "v_ent_67f615b622e3bd3d_0",
+        "kind": "create",
+        "start": 0.03,
+        "end": 0.16,
+        "delta": [
+          0.0,
+          0.0
+        ],
+        "amount": 1.0,
+        "degrees": 0.0,
+        "state": true
+      },
+      {
+        "target": "v_ent_67f615b622e3bd3d_1",
+        "kind": "create",
+        "start": 0.03,
+        "end": 0.16,
+        "delta": [
+          0.0,
+          0.0
+        ],
+        "amount": 1.0,
+        "degrees": 0.0,
+        "state": true
+      },
+      {
+        "target": "v_ent_67f615b622e3bd3d_2",
+        "kind": "create",
+        "start": 0.03,
+        "end": 0.16,
+        "delta": [
+          0.0,
+          0.0
+        ],
+        "amount": 1.0,
+        "degrees": 0.0,
+        "state": true
+      }
+    ],
+    "camera": [
+      {
+        "at": 0.0,
+        "x": 480.0,
+        "y": 240.0,
+        "zoom": 1.0
+      },
+      {
+        "at": 1.0,
+        "x": 480.0,
+        "y": 240.0,
+        "zoom": 1.0
+      }
+    ],
+    "anchors": [],
+    "transition": "fade"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "actions": [
+    "create",
+    "remove",
+    "move",
+    "rotate",
+    "scale",
+    "transform",
+    "fade",
+    "highlight",
+    "connect",
+    "disconnect",
+    "duplicate",
+    "rearrange",
+    "fill",
+    "drain",
+    "color",
+    "state",
+    "reveal"
+  ],
+  "automatic_planning": {
+    "image": "existing approved asset pipeline only; no arbitrary paths in this language",
+    "source": "explicit affirmative prose relationships only",
+    "specialized_adapters": "existing checked adapters retain priority",
+    "verification": "source-linked and geometric; source claims are not independently verified"
+  },
+  "canvas": [
+    960,
+    540
+  ],
+  "constructors": {
+    "code_display": "inert source text, at most six lines",
+    "collection": "bounded ordered text cells",
+    "graph": "axes and supplied finite numeric samples; no formula execution",
+    "table": "bounded 5x5 text cells"
+  },
+  "layouts": [
+    "containment",
+    "transfer",
+    "transformation",
+    "comparison",
+    "network",
+    "sequence",
+    "cluster",
+    "spatial"
+  ],
+  "limits": {
+    "actions": 80,
+    "compiled_keyframes_per_object": 16,
+    "group_depth": 4,
+    "objects": 60,
+    "path_vertices": 80
+  },
+  "scope": "declarative conceptual visualization; not independent factual verification",
+  "shapes": [
+    "group",
+    "point",
+    "circle",
+    "rectangle",
+    "polygon",
+    "path",
+    "arrow",
+    "text",
+    "math"
+  ],
+  "source_relationships": [
+    "cause",
+    "contains",
+    "transfer",
+    "transform",
+    "compare",
+    "covary",
+    "requires"
+  ],
+  "version": "1.0.0"
+}

@@ -5,7 +5,14 @@ from ..intelligence.cinematic import interpolate
 from ..intelligence.gate_lesson import gate_value
 
 LOW, HIGH = "#647897", "#58e2c3"
-FIELDS = ("x", "y", "scale", "opacity", "reveal", "morph", "travel", "rotation")
+FIELDS = ("x", "y", "scale", "opacity", "reveal", "morph", "travel", "rotation",
+          "stretch_x", "stretch_y", "tint")
+
+
+def mix_color(a, b, t):
+    if not a or not b:
+        return a
+    return "#" + "".join(f"{round(int(a[i:i+2],16)*(1-t)+int(b[i:i+2],16)*t):02x}" for i in (1,3,5))
 
 
 def logical_signals(motion, index):
@@ -103,12 +110,14 @@ def evaluate(board, frame, frames, events, anchors=()):
             if obj.target:
                 qx,qy = obj.target[j]
                 px,py = px+(qx-px)*p["morph"],py+(qy-py)*p["morph"]
+            px, py = px*p["stretch_x"], py*p["stretch_y"]
             pts.append((x+scale*(px*co-py*si),y+scale*(px*si+py*co)))
         if obj.shape == "path":
             pts = partial_path(pts,p["reveal"],obj.closed)
             if len(pts) < 2:
                 continue
-        color = (HIGH if signal else LOW) if obj.signal and not obj.value_text else obj.stroke
+        color = ((HIGH if signal else LOW) if obj.signal and not obj.value_text else
+                 mix_color(obj.stroke, obj.alternate_stroke, p["tint"]))
         if board.motion.kind == "gate_step" and obj.id in ("wire.a","wire.b","wire.y"):
             threshold = .60 if obj.id == "wire.y" else .12
             if stage_progress < threshold:
@@ -117,7 +126,7 @@ def evaluate(board, frame, frames, events, anchors=()):
             color = HIGH
         item = {"id":obj.id,"shape":obj.shape,"x":x,"y":y,"scale":scale,"points":pts,
                 "closed":obj.closed and p["reveal"] >= .999,"opacity":p["opacity"]*fade,
-                "stroke":color,"fill":obj.fill,"width":obj.stroke_width*scale,
+                "stroke":color,"fill":mix_color(obj.fill, obj.alternate_fill, p["tint"]),"width":obj.stroke_width*scale,
                 "glow":obj.glow,
                 "radius":obj.radius*scale,"font_size":obj.font_size*scale,
                 "text":obj.state_labels[index] if obj.state_labels else str(signal) if obj.value_text else obj.text,

@@ -17,8 +17,10 @@ from .common import ExperimentError
 from .motion import FPS, H, W, caption_lines, event_schedule, font_config
 
 
-@lru_cache(maxsize=1)
-def background():
+@lru_cache(maxsize=2)
+def background(scale=2):
+    if scale not in (.5, 2):
+        raise ValueError("Unsupported render scale")
     svg = '''<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 960 540">
     <defs>
       <linearGradient id="base" x2="0.8" y2="1"><stop stop-color="#192743"/><stop offset="1" stop-color="#090f20"/></linearGradient>
@@ -26,6 +28,8 @@ def background():
       <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#7690b6" opacity=".26"/></pattern>
     </defs><rect width="960" height="540" fill="url(#base)"/><rect width="960" height="540" fill="url(#light)"/>
     <rect width="960" height="465" fill="url(#dots)"/></svg>'''
+    svg = svg.replace('width="1920" height="1080"',
+                      f'width="{round(960*scale)}" height="{round(540*scale)}"', 1)
     raw = svg_to_bytes(svg_string=svg, skip_system_fonts=True)
     with Image.open(io.BytesIO(raw)) as image:
         return image.convert("RGB")
@@ -40,26 +44,26 @@ def rgba(color, opacity):
     return (*ImageColor.getrgb(color), max(0,min(255,round(255*opacity))))
 
 
-def draw_items(image, items):
+def draw_items(image, items, scale=2):
     d = ImageDraw.Draw(image, "RGBA")
     for obj in items:
         alpha = obj["opacity"]
         stroke = rgba(obj["stroke"],alpha)
         fill = rgba(obj["fill"],alpha) if obj["fill"] else None
-        w = max(1,round(obj["width"]*2))
-        xy = (obj["x"]*2,obj["y"]*2)
+        w = max(1,round(obj["width"]*scale))
+        xy = (obj["x"]*scale,obj["y"]*scale)
         if obj["shape"] == "text":
-            d.text(xy,obj["text"],font=font(obj["font_size"]),fill=stroke,anchor="mm",
+            d.text(xy,obj["text"],font=font(obj["font_size"]*scale/2),fill=stroke,anchor="mm",
                    stroke_width=1,stroke_fill=rgba("#101a2b",alpha*.75))
         elif obj["shape"] == "circle":
-            r = obj["radius"]*2
+            r = obj["radius"]*scale
             box = (xy[0]-r,xy[1]-r,xy[0]+r,xy[1]+r)
             if obj["signal"] and alpha > .1:
                 d.ellipse((box[0]-7,box[1]-7,box[2]+7,box[3]+7),
                           outline=rgba(obj["stroke"],alpha*.24),width=4)
             d.ellipse(box,fill=fill,outline=stroke,width=w)
         elif obj["shape"] == "path":
-            points = [(x*2,y*2) for x,y in obj["points"]]
+            points = [(x*scale,y*scale) for x,y in obj["points"]]
             if obj.get("glow") and obj.get("signal") == 1 and len(points) > 1:
                 d.line(points,fill=rgba("#58e2c3",alpha*.16),width=w+9,joint="curve")
             if obj["closed"] and fill:
@@ -68,25 +72,26 @@ def draw_items(image, items):
                 d.line(points,fill=stroke,width=w,joint="curve")
 
 
-def draw_caption(image, text):
+def draw_caption(image, text, scale=2):
     if not text:
         return
     lines = caption_lines(text)
     d = ImageDraw.Draw(image, "RGBA")
     # The caption safe area stays in screen space while the camera moves.
-    d.rectangle((0,930,W,H),fill=(8,14,29,225))
-    d.line((72,930,W-72,930),fill=(155,143,255,85),width=2)
+    s = scale/2
+    d.rectangle((0,930*s,W*s,H*s),fill=(8,14,29,225))
+    d.line((72*s,930*s,(W-72)*s,930*s),fill=(155,143,255,85),width=max(1,round(2*s)))
     for i,line in enumerate(lines):
-        d.text((W/2,1003+(i-(len(lines)-1)/2)*49),line,font=font(24),
+        d.text((W/2*s,(1003+(i-(len(lines)-1)/2)*49)*s),line,font=font(24*s),
                fill="#edf4ff",anchor="mm")
 
 
-def render_frame(board, frame, frames, events, anchors, cues):
-    image = background().copy()
+def render_frame(board, frame, frames, events, anchors, cues, scale=2):
+    image = background(scale).copy()
     items = evaluate(board,frame,frames,events,anchors)
-    draw_items(image,items)
+    draw_items(image,items,scale)
     caption = next((c["text"] for c in cues if c["start"] <= frame < c["end"]), "")
-    draw_caption(image,caption)
+    draw_caption(image,caption,scale)
     return image
 
 
@@ -114,8 +119,52 @@ def layout_report(board, frames, events, anchors=()):
     return sorted(problems)
 
 
+def universal_preview(board):
+    """Render a bounded low-resolution contact preview and check geometric bounds.
+
+    This checks geometry and text layout, not the meaning of the drawing.
+    One conservative text-size correction is allowed before final rendering.
+    """
+    frames = 121
+    events = storyboard_events(board, frames, [])
+
+    def inspect(candidate):
+        issues = set(layout_report(candidate, frames, events))
+        for frame in (12, 36, 60, 84, 108):
+            for obj in evaluate(candidate, frame, frames, events):
+                if obj["opacity"] < .7 or obj["shape"] == "text":
+                    continue
+                if obj["shape"] == "circle":
+                    x, y, r = obj["x"], obj["y"], obj["radius"]
+                    pts = [(x-r,y-r),(x+r,y+r)]
+                else:
+                    pts = obj["points"]
+                if any(x < 12 or x > 948 or y < 6 or y > 460 for x,y in pts):
+                    issues.add("bounds:" + obj["id"])
+            # Exercise the same trusted drawing path at review resolution.
+            render_frame(candidate, frame, frames, events, [], [], scale=.5)
+        return sorted(issues)
+
+    issues = inspect(board)
+    corrections = 0
+    if issues:
+        board = board.model_copy(update={"objects": [
+            o.model_copy(update={"font_size": max(16, o.font_size*.9)}) if o.shape == "text" else o
+            for o in board.objects]})
+        corrections = 1
+        issues = inspect(board)
+    if issues:
+        raise ExperimentError("Universal visual preview failed layout validation")
+    return board, {"preview_samples": 5, "preview_size": [480, 270],
+                   "preview_corrections": corrections, "preview_issues": [],
+                   "preview_scope": "geometry_only"}
+
+
 def render_cinematic(ctx, board, manifest, audio_key, path):
     board = Storyboard.model_validate(board)
+    preview = {}
+    if board.universal_evidence:
+        board, preview = universal_preview(board)
     frames, cues = manifest["frames"], manifest["cues"]
     if manifest["fps"] != FPS:
         raise ExperimentError("Cinematic rendering requires 30 fps")
@@ -130,7 +179,7 @@ def render_cinematic(ctx, board, manifest, audio_key, path):
         raise ExperimentError("Cinematic text layout failed validation")
     if board.backend == "manim":
         render_manim(ctx,board,manifest,audio_key,path,events,anchors)
-        return path, {"layout_samples":41,"layout_issues":issues,"cue_anchors_used":len(anchors),
+        return path, {**preview,"layout_samples":41,"layout_issues":issues,"cue_anchors_used":len(anchors),
                       "cue_anchors":anchors,"logical_events":len(events),
                       "alignment":"segment_estimate","backend":"manim"}
     args = ["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24",
@@ -152,7 +201,7 @@ def render_cinematic(ctx, board, manifest, audio_key, path):
             proc.wait()
             path.unlink(missing_ok=True)
             raise
-    return path, {"layout_samples":41,"layout_issues":issues,"cue_anchors_used":len(anchors),
+    return path, {**preview,"layout_samples":41,"layout_issues":issues,"cue_anchors_used":len(anchors),
                   "cue_anchors":anchors,"logical_events":len(events),"alignment":"segment_estimate","backend":"vector"}
 
 

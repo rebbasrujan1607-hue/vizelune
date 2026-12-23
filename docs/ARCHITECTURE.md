@@ -102,6 +102,17 @@ E17 exposes local model-predicted token timing to E18 when complete and monotoni
 
 See [quality evaluation](quality/README.md) for evidence boundaries and operational limits.
 
+## Universal visual composition
+
+The existing E04/E06 path can derive a bounded semantic world from explicit
+source relationships. E12 compiles versioned declarative objects and actions
+into the existing cinematic tracks; E07 and E21 retain their execution and
+audit roles. Specialized verified adapters take priority. The optional private
+director can choose validated spatial compositions; live use requires the
+existing exact-source grant and budget controls. The source extractor does not
+establish factual truth, and no new verified knowledge service is provided.
+See the [vertical slice and evaluation](quality/universal_visual.md).
+
 ## Deployment
 
 Local-first modular monolith with a bounded in-process generation worker. React/TypeScript/Vite, Python/FastAPI, SQLite, local storage and programmatic rendering. Keep provider credentials and user assets out of Git. Do not run arbitrary untrusted code until adequate sandboxing is implemented.

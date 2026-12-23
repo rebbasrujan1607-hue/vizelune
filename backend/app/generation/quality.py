@@ -112,6 +112,18 @@ def audit(plan, execution, results, renders):
         if board:
             checks.append({"scene_id": scene.scene_id, "check": "cinematic_layout",
                            **manifest.get("cinematic_validation", {})})
+            if board.universal_evidence:
+                evidence = board.universal_evidence
+                source_text = " ".join(blocks[c].text for c in scene.concept_ids)
+                if (compact(evidence.source_text) != compact(source_text) or
+                        any(not 0 <= a < b <= len(evidence.source_text) for _, a, b in evidence.relations) or
+                        any(not 0 <= a < b <= len(evidence.source_text) for a, b in evidence.unrepresented)):
+                    raise GenerationError("Universal visual source evidence changed.")
+                checks.append({"scene_id": scene.scene_id, "check": "universal_visual_source",
+                    "state": "source_asserted", "relations": evidence.relations,
+                    "unrepresented": evidence.unrepresented, "unrepresented_count": evidence.unrepresented_count,
+                    "scope": evidence.scope,
+                    "visual_objects": evidence.object_ids})
         excerpts = []
         if board and board.motion.kind == "concept":
             groups = {}

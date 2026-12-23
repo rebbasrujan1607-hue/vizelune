@@ -253,3 +253,12 @@ completed; local development and frozen transfer results are recorded in the
 [creative closure report](quality/creative_closure.md). V5 remains disabled.
 Independent teaching and narration acceptance is still outstanding. Formal
 Binary Search Test 2 remains paused.
+
+## Universal visual composition
+
+Added a bounded declarative visual language, source-linked relationship
+planning, reusable component constructors and a private typed director path.
+The normal job workflow uses the local planner without a grant. The
+[evaluation report](quality/universal_visual.md) records the frozen tests,
+scope and unresolved limitations. V5 remains disabled; no new model training
+or paid inference is part of this work.

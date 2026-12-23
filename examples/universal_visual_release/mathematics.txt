@@ -1,0 +1,5 @@
+# Area of a trapezoid
+
+A trapezoid has a pair of parallel sides called bases. The area is the average of the base lengths multiplied by the perpendicular height.
+
+Two matching trapezoids can form a parallelogram. For bases of three and five units and a height of two units, the area is eight square units.

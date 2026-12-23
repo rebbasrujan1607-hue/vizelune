@@ -1,0 +1,7 @@
+# Belt drive
+
+In a belt drive, a flexible belt loops around two pulleys. Friction allows the belt to transfer motion between them.
+
+The motor causes rotation of the drive pulley. The drive pulley causes motion of the belt. The moving belt causes rotation of the driven pulley.
+
+The pulleys can have different diameters. With no slipping, the belt has the same speed at both pulleys, so the smaller pulley rotates faster.

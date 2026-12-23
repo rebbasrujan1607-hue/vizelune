@@ -1,0 +1,5 @@
+# Word morphology
+
+A morpheme is a small unit of meaning or grammatical function. A word can contain several morphemes.
+
+The word replayed contains the prefix re, the root play and the suffix ed. The prefix adds a sense of repetition, while the suffix marks past tense. Not every word has all three parts.

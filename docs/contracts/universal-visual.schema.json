@@ -1,0 +1,367 @@
+{
+  "$defs": {
+    "CameraPose": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "At",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 960,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 540,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "zoom": {
+          "default": 1,
+          "maximum": 1.35,
+          "minimum": 0.75,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "at",
+        "x",
+        "y"
+      ],
+      "title": "CameraPose",
+      "type": "object"
+    },
+    "VisualAction": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 0.05,
+          "title": "Amount",
+          "type": "number"
+        },
+        "degrees": {
+          "default": 0,
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Degrees",
+          "type": "number"
+        },
+        "delta": {
+          "default": [
+            0,
+            0
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Delta",
+          "type": "array"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "End",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "create",
+            "remove",
+            "move",
+            "rotate",
+            "scale",
+            "transform",
+            "fade",
+            "highlight",
+            "connect",
+            "disconnect",
+            "duplicate",
+            "rearrange",
+            "fill",
+            "drain",
+            "color",
+            "state",
+            "reveal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "state": {
+          "default": true,
+          "title": "State",
+          "type": "boolean"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "VisualAction",
+      "type": "object"
+    },
+    "VisualObject": {
+      "additionalProperties": false,
+      "properties": {
+        "alternate_tone": {
+          "default": "accent",
+          "enum": [
+            "primary",
+            "accent",
+            "muted",
+            "warm"
+          ],
+          "title": "Alternate Tone",
+          "type": "string"
+        },
+        "copy_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Copy Of"
+        },
+        "filled": {
+          "default": false,
+          "title": "Filled",
+          "type": "boolean"
+        },
+        "font_size": {
+          "default": 24,
+          "maximum": 64,
+          "minimum": 14,
+          "title": "Font Size",
+          "type": "number"
+        },
+        "height": {
+          "default": 40,
+          "maximum": 420,
+          "minimum": 2,
+          "title": "Height",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "layer": {
+          "default": 3,
+          "maximum": 8,
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 80,
+          "title": "Points",
+          "type": "array"
+        },
+        "shape": {
+          "enum": [
+            "group",
+            "point",
+            "circle",
+            "rectangle",
+            "polygon",
+            "path",
+            "arrow",
+            "text",
+            "math"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "source_entity": {
+          "anyOf": [
+            {
+              "pattern": "^ent_[a-f0-9]{16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Entity"
+        },
+        "target_points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 80,
+          "title": "Target Points",
+          "type": "array"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Text",
+          "type": "string"
+        },
+        "tone": {
+          "default": "primary",
+          "enum": [
+            "primary",
+            "accent",
+            "muted",
+            "warm"
+          ],
+          "title": "Tone",
+          "type": "string"
+        },
+        "width": {
+          "default": 40,
+          "maximum": 900,
+          "minimum": 2,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 960,
+          "minimum": -960,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 540,
+          "minimum": -540,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "shape",
+        "x",
+        "y"
+      ],
+      "title": "VisualObject",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/VisualAction"
+      },
+      "maxItems": 80,
+      "title": "Actions",
+      "type": "array"
+    },
+    "anchors": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Anchors",
+      "type": "array"
+    },
+    "camera": {
+      "items": {
+        "$ref": "#/$defs/CameraPose"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Camera",
+      "type": "array"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/VisualObject"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "title": "Objects",
+      "type": "array"
+    },
+    "transition": {
+      "default": "fade",
+      "enum": [
+        "cut",
+        "fade"
+      ],
+      "title": "Transition",
+      "type": "string"
+    },
+    "version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "objects",
+    "camera"
+  ],
+  "title": "UniversalScene",
+  "type": "object"
+}

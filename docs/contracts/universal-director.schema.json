@@ -1,0 +1,87 @@
+{
+  "$defs": {
+    "DraftVisualScene": {
+      "additionalProperties": false,
+      "description": "Model-facing choices; all geometry and source identities resolve locally.",
+      "properties": {
+        "animation": {
+          "enum": [
+            "progressive",
+            "trace",
+            "steady"
+          ],
+          "title": "Animation",
+          "type": "string"
+        },
+        "focus_index": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Focus Index",
+          "type": "integer"
+        },
+        "glyphs": {
+          "items": {
+            "enum": [
+              "circle",
+              "rectangle",
+              "polygon"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Glyphs",
+          "type": "array"
+        },
+        "layout_index": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Layout Index",
+          "type": "integer"
+        },
+        "positions": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 4,
+          "title": "Positions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "layout_index",
+        "glyphs",
+        "focus_index",
+        "animation"
+      ],
+      "title": "DraftVisualScene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/DraftVisualScene"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenes"
+  ],
+  "title": "UniversalDirectorBrief",
+  "type": "object"
+}

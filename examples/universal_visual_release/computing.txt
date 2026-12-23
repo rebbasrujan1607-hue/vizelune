@@ -1,0 +1,5 @@
+# Cache locality
+
+A cache stores recently used data near the processor. Temporal locality means that recently used data is likely to be used again.
+
+Spatial locality means that nearby addresses are likely to be used soon. Reading consecutive elements of an array often benefits from a cache line. Random access may bring in data that is never used.

@@ -22,6 +22,9 @@ class Pose(Model):
     morph: float = Field(default=0, ge=0, le=1)
     travel: float = Field(default=0, ge=0, le=1)
     rotation: float = Field(default=0, ge=-360, le=360)
+    stretch_x: float = Field(default=1, ge=.05, le=4)
+    stretch_y: float = Field(default=1, ge=.05, le=4)
+    tint: float = Field(default=0, ge=0, le=1)
     anchor: str | None = Field(default=None, max_length=60)
 
 
@@ -40,6 +43,8 @@ class ObjectTrack(Model):
     stroke_width: float = Field(default=3, ge=0, le=16)
     stroke: str = Field(default="#a99aff", pattern=r"^#[0-9a-fA-F]{6}$")
     fill: str | None = Field(default=None, pattern=r"^#[0-9a-fA-F]{6}$")
+    alternate_stroke: str | None = Field(default=None, pattern=r"^#[0-9a-fA-F]{6}$")
+    alternate_fill: str | None = Field(default=None, pattern=r"^#[0-9a-fA-F]{6}$")
     closed: bool = False
     layer: int = Field(default=0, ge=0, le=9)
     row_index: int | None = Field(default=None, ge=0, le=3)
@@ -92,6 +97,16 @@ class StateCue(Model):
     row: int = Field(ge=0, le=3)
 
 
+class UniversalEvidence(Model):
+    version: Literal["1.0.0"] = "1.0.0"
+    source_text: str = Field(max_length=1200)
+    relations: list[tuple[str, int, int]] = Field(max_length=8)
+    unrepresented: list[tuple[int, int]] = Field(max_length=20)
+    unrepresented_count: int = Field(default=0, ge=0)
+    object_ids: list[str] = Field(max_length=60)
+    scope: Literal["source_asserted_conceptual"] = "source_asserted_conceptual"
+
+
 class CreativeAdvice(Model):
     """Optional semantic advice cannot change source, states or executable code."""
     strategy: Literal["trace", "compare", "construct"]
@@ -119,6 +134,7 @@ class Storyboard(Model):
     backend: Literal["vector", "manim"] = "vector"
     objects: list[ObjectTrack] = Field(min_length=1, max_length=100)
     camera: list[CameraPose] = Field(min_length=1, max_length=12)
+    universal_evidence: UniversalEvidence | None = None
 
     @model_validator(mode="after")
     def valid_storyboard(self):

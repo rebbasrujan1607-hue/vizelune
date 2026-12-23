@@ -178,7 +178,9 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     inferred = None if lesson else inferred_gate(list(blocks.values()))
     linear_context, linear_remaining = None, 0
     signal_names, signal_remaining = None, 0
+    previous_visual = {}
     for scene_index, scene in enumerate(scenes):
+        next_visual = {}
         teaching_scene = teaching_by_scene.get(scene.concept_ids[0])
         authored = creative_direction.scenes[scene_index] if creative_direction else None
         caps = {c.capability for c in scene.contributions}
@@ -269,6 +271,9 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         else:
             linear_context, linear_remaining = None, 0
         direction = directed.get(scene.concept_ids[0]) if not authored else None
+        if direction and direction.universal and motion:
+            raise GenerationError("A contextual domain adapter conflicts with the universal composition.",
+                                  report=plan_summary(plan))
         if direction and not teaching_scene:
             expected = ("logic" if motion and motion.gate else "formula" if motion and motion.kind == "linear"
                         else "code" if motion and motion.kind == "stack" else None)
@@ -344,10 +349,27 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             cinema = cinema.model_copy(update={"backend": backend})
         elif not authored and (len(scene.concept_ids) == 1 or direction) and not supporting_text and not images and not re.search(r"(?im)^\s*graph\s*:", visual) and not visual_spec and not code and not math and not caps - {"screen_content", "narration_specification", "subtitle_specification"} and importlib.util.find_spec("resvg_py"):
             from ..intelligence.general_direction import automatic_scene, compose_teaching_scene
-            generic = direction or automatic_scene(scene.concept_ids[0], blocks[scene.concept_ids[0]].text,
-                                                   profiles[scene.concept_ids[0]])
-            if generic:
-                cinema = compose_teaching_scene(generic, scene.concept_ids, scene.objective_ids, script)
+            from ..intelligence.universal_planner import universal_board, visual_positions
+            source_text = blocks[scene.concept_ids[0]].text
+            choice = getattr(direction, "universal", None) if direction else None
+            if re.search(r"(?i)\b(?:must (?:show|animate|simulate|visualize)|(?:animation|simulation|diagram|visual demonstration) (?:is )?required)\b", source_text):
+                raise GenerationError("A required visual capability is unresolved.", report=plan_summary(plan))
+            if not direction or choice:
+                try:
+                    result = universal_board(source_text, script, scene.concept_ids, scene.objective_ids, choice,
+                                             previous=previous_visual)
+                    if result:
+                        cinema = result[0]
+                        next_visual = visual_positions(result[2])
+                except ValueError:
+                    raise GenerationError("A source relationship could not be composed safely.",
+                                          report=plan_summary(plan)) from None
+            if not cinema:
+                generic = direction or automatic_scene(scene.concept_ids[0], source_text,
+                                                       profiles[scene.concept_ids[0]])
+                if generic:
+                    cinema = compose_teaching_scene(generic, scene.concept_ids, scene.objective_ids, script)
+            if cinema:
                 motion = cinema.motion
         if direction and not cinema:
             raise GenerationError("Directed scene has no supported local renderer.")
@@ -459,6 +481,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                 ["subtitle_intervals", ref(subs, "cues"), ref(voice, "duration_us")]]}, dep(render, subs, voice))
         rendered.append(render)
         validations.append(validation)
+        previous_visual = next_visual
     if set(advice) != used_advice:
         raise GenerationError("Creative advice has no supported visual scene.", report=plan_summary(plan))
     limits = Limits(concurrency=2, max_tasks=200, run_seconds=1800)
