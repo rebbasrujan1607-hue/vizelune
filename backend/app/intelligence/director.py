@@ -7,6 +7,7 @@ from pydantic import Field, model_validator
 
 from ..contracts.common import Model
 from .gate_lesson import expected_rows
+from ..veim.trace import Trace
 
 LINEAR = re.compile(r"(?im)^\s*y\s*=\s*(-?\d+(?:\.\d{1,2})?)\s*\*?\s*x\s*([+-])\s*(\d+(?:\.\d{1,2})?)\s*$")
 
@@ -14,7 +15,7 @@ LINEAR = re.compile(r"(?im)^\s*y\s*=\s*(-?\d+(?:\.\d{1,2})?)\s*\*?\s*x\s*([+-])\
 class MotionPlan(Model):
     version: Literal["1.0.0"] = "1.0.0"
     kind: Literal["gate_intro", "gate_rule", "gate_circuit", "gate_table", "gate_step",
-                  "gate_compare", "linear", "stack", "concept"]
+                  "gate_compare", "linear", "stack", "array_trace", "concept"]
     title: str = Field(min_length=1, max_length=64)
     gate: Literal["and", "or", "nand", "nor", "xor", "xnor", "not"] | None = None
     rows: list[list[int]] = Field(default_factory=list, max_length=4)
@@ -24,9 +25,15 @@ class MotionPlan(Model):
     operations: list[str] = Field(default_factory=list, max_length=6)
     stacks: list[list[int]] = Field(default_factory=list, max_length=6)
     code_lines: list[str] = Field(default_factory=list, max_length=7)
+    trace: Trace | None = None
+    trace_mode: Literal["walk", "code", "cost"] | None = None
 
     @model_validator(mode="after")
     def consistent(self):
+        if self.kind == "array_trace" and (not self.trace or not self.trace_mode):
+            raise ValueError("An independently checked trace is required")
+        if self.kind != "array_trace" and (self.trace is not None or self.trace_mode is not None):
+            raise ValueError("Trace data belongs only to array scenes")
         if self.kind.startswith("gate_"):
             expected = expected_rows(self.gate) if self.gate else []
             if not expected or self.rows != [list(r) for r in expected]:
@@ -172,6 +179,9 @@ def directed_narration(plan, original):
         branch = ("Each AND branch checks one way the bits can differ." if plan.gate == "xor" else
                   "Each AND branch checks one way the bits can match.")
         return f"{branch} {original} The final OR joins the two branches."
+    if plan.kind == "gate_circuit" and plan.gate in ("nor", "nand"):
+        base = "OR" if plan.gate == "nor" else "AND"
+        return f"First {base} combines the inputs. NOT then inverts that result. {original}"
     if plan.kind == "gate_compare" and plan.gate in ("xor", "xnor"):
         recap = ("In short, a one flags a difference." if plan.gate == "xor" else
                  "In short, a one flags a match.")

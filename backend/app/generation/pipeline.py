@@ -11,7 +11,7 @@ from ..intelligence import plan_intelligence
 from ..intelligence.execution import prepare_invocations, request_id
 from ..intelligence.knowledge import key
 from ..intelligence.gate_lesson import gate_lesson, inferred_gate, presentation
-from ..intelligence.director import direct_scene, directed_narration, narration_cue
+from ..intelligence.director import MotionPlan, direct_scene, directed_narration, narration_cue
 from ..intelligence.cinematic import CreativeAdvice, storyboard
 from ..intelligence.models import IntelligenceInput
 from ..decision.prepared import GraphInput
@@ -109,6 +109,9 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
         raise GenerationError("This request requires an unsupported simulation, animation or code execution.",
                               report=plan_summary(plan))
+    from ..veim.preflight import abstain_without_content
+    if abstain_without_content(explanation, instructions or ""):
+        raise GenerationError("This request needs source content. Provide an explanation or a verified reference.")
     if not plan.review_passed or not plan.decision or plan.decision.feasibility != "feasible":
         raise GenerationError("The explanation has unresolved objectives or unsupported requirements. Review its structure and instructions.",
                               report=plan_summary(plan))
@@ -157,6 +160,11 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     inv = prepare_invocations(plan)
     extras, rendered, validations = [], [], []
     blocks = {key("con", b): b for b in plan.blocks if b.source_id == "src_primary"}
+    from ..intelligence.array_teaching import search_directions, search_narration
+    try:
+        array_directions = search_directions(primary_blocks) if not supporting and not images else {}
+    except ValueError as exc:
+        raise GenerationError(str(exc), report=plan_summary(plan)) from None
     profiles = {p.concept_id:p for p in plan.learning_profiles}
     directed = {}
     if general_direction is not None:
@@ -169,6 +177,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     used_advice = set()
     inferred = None if lesson else inferred_gate(list(blocks.values()))
     linear_context, linear_remaining = None, 0
+    signal_names, signal_remaining = None, 0
     for scene_index, scene in enumerate(scenes):
         teaching_scene = teaching_by_scene.get(scene.concept_ids[0])
         authored = creative_direction.scenes[scene_index] if creative_direction else None
@@ -212,24 +221,62 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         motion = (teaching_scene.motion(lesson.gate) if teaching_scene else
                   direct_scene(visual, visual_spec, code) if not authored and len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
+        array_direction = (array_directions.get(blocks[scene.concept_ids[0]].start)
+                           if len(scene.concept_ids) == 1 and not authored and not supporting_text
+                           and not motion and not code and importlib.util.find_spec("resvg_py") else None)
+        if array_direction:
+            trace, trace_mode = array_direction
+            motion = MotionPlan(
+                kind="array_trace", title="Linear search", trace=trace, trace_mode=trace_mode)
+            script = search_narration(blocks[scene.concept_ids[0]].text, trace, trace_mode)
+            if len(script) > 600:
+                raise GenerationError("The checked search narration exceeds the local scene limit.")
+        # Carry only explicit signal definitions into nearby application scenes.
+        from ..intelligence.logic_scene import signal_aliases
+        aliases = signal_aliases(visual) if inferred and not authored and not teaching_scene else None
+        if aliases:
+            signal_names, signal_remaining = aliases, 3
+        elif signal_remaining:
+            signal_remaining -= 1
+            if not any(re.search(r"(?i)\b" + re.escape(v.split()[-1]) + r"s?\b", visual)
+                       for v in signal_names.values()) and not re.search(r"(?i)\bwhen\s+A\s*=", visual):
+                signal_names, signal_remaining = None, 0
+        else:
+            signal_names = None
+        contextual = bool(signal_names and inferred and not authored and not teaching_scene)
+        if contextual and not motion and not code and not supporting_text:
+            from ..intelligence.gate_lesson import expected_rows
+            motion = MotionPlan(kind="gate_rule", title=inferred.upper() + " gate", gate=inferred,
+                                rows=[list(row) for row in expected_rows(inferred)])
+            # The render boundary requires the same checked gate visual as
+            # other gate scenes, even when the source only defines aliases.
+            visual_spec = {"mode": "cycle", "gate": inferred}
         continuation_role = None
-        if recovery_direction:
-            from ..intelligence.recovery_direction import continuation
-            link = (continuation(visual, linear_context, linear_remaining)
+        # Carry a checked formula only into explicitly related source passages.
+        # The legacy research flag remains accepted for existing callers.
+        from ..intelligence.recovery_direction import continuation
+        try:
+            link = (continuation(visual, linear_context, linear_remaining, allow_generic=recovery_direction)
                     if not motion and len(scene.concept_ids) == 1 and not supporting_text
                     and not code and not visual_spec and not authored else None)
-            if link:
-                motion, continuation_role = link
-                linear_remaining -= 1
-            elif motion and motion.kind == "linear":
-                linear_context, linear_remaining = motion, 2
-            else:
-                linear_context, linear_remaining = None, 0
+        except ValueError as exc:
+            raise GenerationError(str(exc), report=plan_summary(plan)) from None
+        if link:
+            motion, continuation_role = link
+            linear_remaining -= 1
+        elif motion and motion.kind == "linear":
+            linear_context, linear_remaining = motion, 3
+        else:
+            linear_context, linear_remaining = None, 0
         direction = directed.get(scene.concept_ids[0]) if not authored else None
         if direction and not teaching_scene:
             expected = ("logic" if motion and motion.gate else "formula" if motion and motion.kind == "linear"
                         else "code" if motion and motion.kind == "stack" else None)
-            if (expected and direction.method != expected) or (not expected and direction.method in
+            # The catalog sees isolated source passages. A checked continuation
+            # or signal context may add a domain adapter after cataloging.
+            derived_method = (contextual or continuation_role) and direction.method in (
+                "statement", "sequence", "comparison", "relationship")
+            if (expected and direction.method != expected and not derived_method) or (not expected and direction.method in
                     ("logic", "formula", "code", "graph")):
                 raise GenerationError("Directed method does not match the verified local capability.")
             if direction.method == "graph" or visual_spec and not expected:
@@ -279,14 +326,21 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             if motion.gate:
                 from ..intelligence.logic_scene import logic_storyboard
                 from ..intelligence.gate_teaching import polish_gate_board
-                cinema = logic_storyboard(motion, script, scene.concept_ids, scene.objective_ids, scene_advice)
+                cinema = logic_storyboard(motion, script, scene.concept_ids, scene.objective_ids,
+                                          None if direction else scene_advice)
                 cinema = polish_gate_board(cinema)
+                if contextual and motion.kind == "gate_rule":
+                    from ..intelligence.logic_scene import label_signals
+                    cinema = label_signals(cinema, signal_names)
             else:
-                cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,
+                cinema = storyboard(motion, advice=None if direction else scene_advice, narration=script, concept_ids=scene.concept_ids,
                                     objective_ids=scene.objective_ids)
                 if continuation_role:
                     from ..intelligence.recovery_direction import continue_linear
                     cinema = continue_linear(cinema, continuation_role)
+            if direction:
+                from ..intelligence.general_direction import guide_authored_scene
+                cinema = guide_authored_scene(cinema, [direction])
             cinema = cinema.model_copy(update={"backend": backend})
         elif not authored and (len(scene.concept_ids) == 1 or direction) and not supporting_text and not images and not re.search(r"(?im)^\s*graph\s*:", visual) and not visual_spec and not code and not math and not caps - {"screen_content", "narration_specification", "subtitle_specification"} and importlib.util.find_spec("resvg_py"):
             from ..intelligence.general_direction import automatic_scene, compile_direction_scene
@@ -311,6 +365,8 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                            "order":list(dict.fromkeys(b.row for b in authored.beats))}
         elif visual_spec:
             gate = visual_spec.get("gate")
+        elif motion and motion.gate:
+            gate = motion.gate
         elif lesson:
             gate = None
         else:

@@ -177,3 +177,13 @@ The [pretrained benchmark](veim/pretrained_v3.md) adds a local MLX evaluation
 and bounded trace evidence adapters at the E08/E09/E12/E20/E21/E22 boundaries.
 These are experimental and are not registered with the production executor.
 Model drafts require source validation and review; they cannot authorize tasks.
+
+## Product-first teaching composition
+
+The normal E04/E06 plan can select checked gate circuits, bounded array search
+traces and source-linked affine graph continuations. E12 renders their typed
+objects; E07 owns execution. E21 records source, script, scene and timing evidence
+separately from semantic and subjective review. Optional operator direction uses
+the existing exact-source grant and ledger; it cannot override verified states.
+The implementation remains V3.3 with E01–E24. See the
+[evaluation](quality/product_first.md) for limits and live-request outcomes.

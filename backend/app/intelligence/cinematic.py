@@ -141,8 +141,9 @@ class Storyboard(Model):
         if any(o.state_labels and (not self.motion.gate or len(o.state_labels) != len(self.motion.rows))
                for o in self.objects):
             raise ValueError("State labels must cover the verified gate rows")
-        if self.motion.gate not in ("xor", "xnor") and any(
-                o.signal in ("term1", "term2") for o in self.objects):
+        if any((o.signal == "term2" and self.motion.gate not in ("xor", "xnor")) or
+               (o.signal == "term1" and self.motion.gate not in ("xor", "xnor", "nor", "nand"))
+               for o in self.objects):
             raise ValueError("This gate has no verified sum of products")
         return self
 
@@ -553,6 +554,9 @@ def stack_story(motion):
 def storyboard(motion, advice=None, narration="", concept_ids=(), objective_ids=()):
     if motion.kind == "concept":
         raise ValueError("Concept scenes require the source bound direction compiler")
+    if motion.kind == "array_trace":
+        from .array_scene import array_story
+        return array_story(motion, narration, concept_ids, objective_ids)
     if advice is not None:
         advice = CreativeAdvice.model_validate(advice)
     base = (gate_story(motion, advice) if motion.gate else

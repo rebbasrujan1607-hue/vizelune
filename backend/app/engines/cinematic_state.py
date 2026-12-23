@@ -17,6 +17,10 @@ def logical_signals(motion, index):
     if y != row[-1]:
         raise ValueError("Storyboard state conflicts with the verified gate")
     terms = ((1-a)&b, a&(1-b)) if motion.gate == "xor" else ((1-a)&(1-b), a&b)
+    if motion.gate == "nor":
+        terms = (a | b, 0)
+    elif motion.gate == "nand":
+        terms = (a & b, 0)
     return {"A":a,"B":b,"Y":y,"notA":1-a,"notB":1-b,"term1":terms[0],"term2":terms[1]}
 
 

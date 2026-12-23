@@ -65,14 +65,14 @@ def rule_prediction(text):
 
 
 def train_models(rows):
+    if not rows or any(r["review"] != "author_checked" or r["split"] != "train" for r in rows):
+        raise ValueError("Smoke fitting is restricted to author-checked original training rows")
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
     from sklearn.multiclass import OneVsRestClassifier
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import MultiLabelBinarizer
 
-    if not rows or any(r["review"] != "author_checked" or r["split"] != "train" for r in rows):
-        raise ValueError("Smoke fitting is restricted to author-checked original training rows")
     texts = [r["source"] for r in rows]
     models = {}
     for name in TARGETS:

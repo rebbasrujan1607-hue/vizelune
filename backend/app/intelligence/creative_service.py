@@ -118,11 +118,20 @@ async def generate_with_direction(data, supporting, storage, cancel, progress, s
     direction, usage = await execute_direction(data, snapshot, service, authorization, grouped=False)
     if cancel.is_set():
         raise asyncio.CancelledError()
-    report = await generate(str(data.job_id), data.explanation, data.instructions, [], storage, cancel, progress,
-                            general_direction=direction)
-    # Keep the applied choices auditable without storing model prose or secrets.
-    report["creative_guidance"] = [{"sources": s.sources, "method": s.method, "focus": s.focus,
+    guidance = [{"sources": s.sources, "method": s.method, "focus": s.focus,
         "motion": s.motion, "strategy": s.strategy, "transition": s.transition} for s in direction.scenes]
+    try:
+        report = await generate(str(data.job_id), data.explanation, data.instructions, [], storage, cancel, progress,
+                                general_direction=direction)
+    except Exception as exc:
+        # Preserve bounded, validated decisions on a local rendering failure so
+        # an operator can diagnose it without paying for the same inference again.
+        from ..generation.pipeline import GenerationError
+        if isinstance(exc, GenerationError):
+            exc.report = {**(exc.report or {}), "creative_guidance": guidance}
+        raise
+    # Keep the applied choices auditable without storing model prose or secrets.
+    report["creative_guidance"] = guidance
     return report, usage
 
 

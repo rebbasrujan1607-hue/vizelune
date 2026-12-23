@@ -56,6 +56,18 @@ def python_structure(source, nodes):
     return all((kinds[type(n)], n.lineno) in found for n in ast.walk(tree) if type(n) in kinds)
 
 
+def teaching_evidence(board, script, caption_matches):
+    """Describe executed scene evidence without treating links as semantic proof."""
+    objects = board.objects if board else []
+    diagrams = [o.id for o in objects if o.shape in ("path", "circle")]
+    text = [o.id for o in objects if o.shape == "text" and o.text]
+    return {"visual_objects": diagrams, "text_objects": text,
+            "visual_kind": board.motion.kind if board else "legacy_layout",
+            "narration_script_present": bool(script), "caption_script_match": caption_matches,
+            "rendered_pixels": "not_independently_verified", "spoken_meaning": "unverified",
+            "educational_effectiveness": "requires_review"}
+
+
 def audit(plan, execution, results, renders):
     """Check source text against executed render manifests and narration scripts.
 
@@ -136,6 +148,16 @@ def audit(plan, execution, results, renders):
             raise GenerationError("A visual layer exceeds the subtitle safe area.")
         motion_events = []
         frame_checks = []
+        if motion and motion.kind == "array_trace":
+            from ..veim.trace import replay
+            states = replay(motion.trace)
+            comparisons = sum(s["op"] == "compare" for s in states)
+            if not comparisons or any(c.get("layout_issues") for c in
+                                      [manifest.get("cinematic_validation", {})]):
+                raise GenerationError("The array trace or layout is invalid.")
+            checks.append({"scene_id": scene.scene_id, "check": "array_trace_states",
+                           "state": "passed", "comparisons": comparisons,
+                           "scope": "Checked declarative comparisons; pixels not independently decoded."})
         if motion:
             from ..engines.motion import event_schedule
             motion_events = [{"frame": frame, "state_index": index} for frame, index in
@@ -208,7 +230,11 @@ def audit(plan, execution, results, renders):
                         if lesson or spec:
                             display, spoken = rendered, narrated
                     if motion and ref.source_id == "src_primary":
-                        spoken = directed_narration(motion, spoken)
+                        if motion.kind == "array_trace":
+                            from ..intelligence.array_teaching import search_narration
+                            spoken = search_narration(text, motion.trace, motion.trace_mode)
+                        else:
+                            spoken = directed_narration(motion, spoken)
                     if spec and not teaching_scene:
                         actual = manifest.get("structured_visual") or {}
                         if any(actual.get(k) != v for k, v in spec.items()):
@@ -227,10 +253,13 @@ def audit(plan, execution, results, renders):
                            "narration_script": bool(expected_spoken and expected_spoken in script),
                            "caption_text": bool(expected_spoken and expected_spoken in captions),
                            "visual_evidence": ("source_excerpts_only" if excerpts else
+                                               "checked_array_trace" if motion and motion.kind == "array_trace" else
                                                "structured_domain" if motion and motion.gate else
                                                "not_independently_verified"),
                            "visual_excerpts": excerpts,
                            "semantic_correctness": "unverified", "spoken_audio": "not_transcribed"}
+                    row["teaching_evidence"] = teaching_evidence(
+                        board, script, row["caption_text"])
                     if teaching_scene and ref.source_id == "src_primary":
                         # The domain adapter represents the checked source through a
                         # canonical visual and a derived script, not verbatim slides.

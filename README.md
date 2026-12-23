@@ -138,6 +138,7 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 8: internal Intelligence Core planning and offline verification implemented for review. See [Intelligence Core](docs/intelligence/README.md).
 - Phase 9: local multimedia pipeline implemented and verified for supported examples; final developer review pending. See [pipeline verification](docs/generation/README.md).
 - Phase 10: quality evaluation and local optimizations implemented for review. See [quality methodology](docs/quality/README.md).
+- Product-first teaching composition: see the [benchmark, limitations and reproduction guide](docs/quality/product_first.md). Live direction did not produce a verified final video in this evaluation.
 
 Run the prepared, local narrated demonstration from the repository root after installing the optional tools and model described in the [experiment guide](docs/engines/README.md):
 

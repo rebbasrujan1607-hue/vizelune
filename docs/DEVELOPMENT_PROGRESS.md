@@ -235,3 +235,12 @@ constrained choices and teaching text, and rendered two synthetic lessons.
 V5 remains rejected; the opt-in graph continuity experiment is not enabled in
 the application. See the [recovery report](veim/recovery.md) for evidence and
 limitations. No further training or paid inference occurred. Test 2 remains paused.
+
+## Product-first educational composition evaluation
+
+The local job workflow now supports checked complemented-gate circuits, bounded
+linear search scenes and linked affine graph demonstrations. Five synthetic jobs
+were evaluated, including two transfer cases. Two capped Luna requests settled,
+but neither produced a verified AI-directed final video. Educational and voice
+quality still require independent review; Test 2 remains paused. See the
+[product-first report](quality/product_first.md) for evidence, costs and limits.

@@ -352,7 +352,7 @@ def event_schedule(plan, frames, cues):
             return [(0, -1), *zip(anchors, range(len(anchors)))]
         count = len(plan.operations)+1
         return [(round(i*frames/count), i-1) for i in range(count)]
-    if plan.kind in ("linear", "concept"):
+    if plan.kind in ("linear", "concept", "array_trace"):
         return [(0, 0)]
     if plan.kind == "gate_rule":
         # Match the narrated condition, rather than cycling through unrelated
