@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import UUID
 
 from sqlalchemy import select
+from ..ai.errors import AIError
 
 from ..models import GenerationJob, GenerationOutput
 from .pipeline import GenerationError
@@ -130,6 +131,12 @@ class JobManager:
                     raise
             except GenerationError as exc:
                 self.transition(job_id, "failed", "failed", 0, str(exc), report=getattr(exc, "report", None))
+            except AIError as exc:
+                diagnostic = {"code": exc.code}
+                if exc.diagnostic:
+                    diagnostic.update(exc.diagnostic)
+                self.transition(job_id, "failed", "failed", 0, "Creative direction was rejected.",
+                                report={"creative_rejection": diagnostic})
             except Exception:
                 self.transition(job_id, "failed", "failed", 0, "Local generation failed. Check local tools and input structure.")
             finally:

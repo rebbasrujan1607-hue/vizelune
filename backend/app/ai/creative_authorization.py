@@ -5,6 +5,7 @@ import json
 import os
 import stat
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 
@@ -20,6 +21,7 @@ class CreativeGrant(Model):
     request_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
     approval_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     max_request_nanos: int = Field(strict=True, gt=0, le=20_000_000)
+    variant: Literal["brief", "indexed"] = "brief"
 
 
 def source_digest(explanation, instructions):
@@ -45,9 +47,16 @@ def authorized_direction(data, snapshot):
     grant = read_grant(path)
     if not hmac.compare_digest(grant.source_digest, source_digest(data.explanation, data.instructions)):
         return None
-    from ..intelligence.creative_service import INSTRUCTIONS, direction_request
-    from ..intelligence.general_direction import DirectorBrief
-    quote, _, _ = prepare(direction_request(data, snapshot), output_type=DirectorBrief, instructions=INSTRUCTIONS)
+    from ..intelligence.creative_service import (INSTRUCTIONS, INDEXED_INSTRUCTIONS, direction_request,
+                                                 indexed_direction_request)
+    from ..intelligence.general_direction import DirectorBrief, IndexedDirectorBrief
+    if grant.variant == "indexed":
+        if not grant.approval_id.startswith("creative_closure_"):
+            raise ValueError("Indexed grant requires a phase scoped approval")
+        request, contract, instructions = indexed_direction_request(data, snapshot), IndexedDirectorBrief, INDEXED_INSTRUCTIONS
+    else:
+        request, contract, instructions = direction_request(data, snapshot), DirectorBrief, INSTRUCTIONS
+    quote, _, _ = prepare(request, output_type=contract, instructions=instructions)
     if quote.model != "gpt-6-luna" or not hmac.compare_digest(quote.request_digest, grant.request_digest):
         raise ValueError("Creative grant does not match the request")
     ledger_path = Path(os.getenv("VIZELUNE_AI_LEDGER_PATH", PROJECT_ROOT / "storage/ai_budget.sqlite3"))
@@ -55,4 +64,6 @@ def authorized_direction(data, snapshot):
         raise ValueError("Existing budget ledger required")
     auth = SpendAuthorization(scope="cinematic_upgrade", approval_id=grant.approval_id,
         request_digest=grant.request_digest, max_request_nanos=grant.max_request_nanos)
-    return SemanticService(Ledger(ledger_path), live_enabled=True), auth
+    ledger = Ledger(ledger_path, phase_budget=(("product_first_", "creative_closure_"), 20_000_000)) if grant.variant == "indexed" else Ledger(ledger_path)
+    service = SemanticService(ledger, live_enabled=True)
+    return (service, auth, "indexed") if grant.variant == "indexed" else (service, auth)

@@ -18,13 +18,30 @@ def signal_aliases(text):
 
 
 def label_signals(board, aliases):
-    """Reuse a checked gate composition with the source's own signal names."""
+    """Show named application signals as checked indicator lamps."""
+    from .cinematic import path, pose, track
     objects = []
     for obj in board.objects:
         signal = {"label.a": "A", "label.b": "B", "label.y": "Y"}.get(obj.id)
         if signal:
             obj = obj.model_copy(update={"text": f"{signal}: {aliases[signal]}", "font_size": 16})
         objects.append(obj)
+        if obj.id not in ("signal.a", "signal.b", "signal.y") or obj.shape != "circle" or not obj.signal:
+            continue
+        end = obj.poses[-1]
+        x, y, signal = end.x, end.y, obj.signal
+        poses = [pose(0, x, y), pose(1, x, y)]
+        objects.append(track(f"lamp.{signal.lower()}.rim", "circle", poses, radius=36,
+                             signal=signal, stroke_width=2, layer=3))
+        # Rays appear only for rows in which this actual signal is high.
+        column = {"A": 0, "B": 1, "Y": -1}[signal]
+        for row_index, row in enumerate(board.motion.rows):
+            if not row[column]:
+                continue
+            for ray, points in enumerate(([(x-29,y+29),(x-36,y+36)],
+                                           [(x+29,y+29),(x+36,y+36)])):
+                objects.append(path(f"lamp.{signal.lower()}.{row_index}.{ray}", points, [pose(0, 0, 0), pose(1, 0, 0)],
+                    signal=signal, row_index=row_index, active_only=True, stroke_width=3, layer=4))
     return Storyboard.model_validate({**board.model_dump(), "objects": objects})
 
 

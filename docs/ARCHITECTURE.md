@@ -187,3 +187,9 @@ separately from semantic and subjective review. Optional operator direction uses
 the existing exact-source grant and ledger; it cannot override verified states.
 The implementation remains V3.3 with E01–E24. See the
 [evaluation](quality/product_first.md) for limits and live-request outcomes.
+
+The [creative closure evaluation](quality/creative_closure.md) adds an optional
+indexed direction contract at the same private authorization boundary. E06
+expands only catalog selections; E12 and E21 retain responsibility for trusted
+geometry and validation. Source-bound composition and named signal indicators
+also work without a model. No public paid route or new engine is introduced.

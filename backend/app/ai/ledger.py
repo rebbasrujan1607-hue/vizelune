@@ -28,8 +28,14 @@ class Ceilings:
 
 
 class Ledger:
-    def __init__(self, path: Path, ceilings=Ceilings(), clock=lambda: datetime.now(timezone.utc)):
+    def __init__(self, path: Path, ceilings=Ceilings(), clock=lambda: datetime.now(timezone.utc), phase_budget=None):
         self.path, self.ceilings, self.clock = Path(path), ceilings, clock
+        self.phase_budget = phase_budget
+        if phase_budget is not None:
+            prefixes, limit = phase_budget
+            if (not prefixes or any(not isinstance(p, str) or not p for p in prefixes)
+                    or type(limit) is not int or not 0 < limit <= 20_000_000):
+                raise ValueError("Invalid phase budget")
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         if self.path.is_symlink():
             raise AIError("ledger_unavailable")
@@ -83,6 +89,12 @@ class Ledger:
                     raise AIError("approval_limit_exceeded")
                 rows = db.execute("""SELECT month, scope, CASE WHEN status='settled' THEN cost ELSE reserved END
                     FROM reservations WHERE status IN ('reserved','uncertain','settled')""").fetchall()
+                if self.phase_budget:
+                    prefixes, limit = self.phase_budget
+                    phase_rows = db.execute("""SELECT approval_id, CASE WHEN status='settled' THEN cost ELSE reserved END
+                        FROM reservations WHERE status IN ('reserved','uncertain','settled')""").fetchall()
+                    if sum(n for key, n in phase_rows if key.startswith(tuple(prefixes))) + amount > limit:
+                        raise AIError("budget_exhausted")
                 total = sum(r[2] for r in rows)
                 live = sum(r[2] for r in rows if r[1] == "live_test")
                 cinematic = sum(r[2] for r in rows if r[1] == "cinematic_upgrade")

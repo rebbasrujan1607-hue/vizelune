@@ -244,3 +244,12 @@ were evaluated, including two transfer cases. Two capped Luna requests settled,
 but neither produced a verified AI-directed final video. Educational and voice
 quality still require independent review; Test 2 remains paused. See the
 [product-first report](quality/product_first.md) for evidence, costs and limits.
+
+## Creative direction reliability and quality closure
+
+The private indexed direction path now retains sanitized rejection diagnostics
+and enforces the product-first spending ceiling. One Luna-directed NOR job
+completed; local development and frozen transfer results are recorded in the
+[creative closure report](quality/creative_closure.md). V5 remains disabled.
+Independent teaching and narration acceptance is still outstanding. Formal
+Binary Search Test 2 remains paused.

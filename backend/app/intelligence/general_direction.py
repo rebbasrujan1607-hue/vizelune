@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from ..contracts.common import Model
+from ..ai.errors import ReferenceError
 from .cinematic import CameraPose, Storyboard, path, pose, txt
 from .director import MotionPlan
 from .learning_profile import Method
@@ -124,20 +125,20 @@ class DirectorBrief(Model):
     def validate_references(self, request):
         items = json.loads(next(e.text for e in request.excerpts if e.source_id == "src_catalog"))
         if [s.source for s in self.scenes] != [i["id"] for i in items]:
-            raise ValueError("Source order differs")
-        for scene, item in zip(self.scenes, items):
+            raise ReferenceError("source_order")
+        for index, (scene, item) in enumerate(zip(self.scenes, items)):
             if scene.method not in item["available_methods"]:
-                raise ValueError("Method is unavailable")
+                raise ReferenceError("unavailable_method", index)
             domain = scene.method in ("logic", "formula", "code", "graph")
             if domain and scene.labels or not domain and not scene.labels:
-                raise ValueError("Visual labels do not match the method")
+                raise ReferenceError("method_labels", index)
             if any(not label.strip() or len(label) > 42 or label not in item["text"]
                    or re.search(r"[\n\r`|<>]", label) for label in scene.labels):
-                raise ValueError("Labels must be exact source excerpts")
+                raise ReferenceError("label_not_source", index)
             if scene.method == "sequence":
                 positions = [item["text"].find(label) for label in scene.labels]
                 if any(a >= b for a, b in zip(positions, positions[1:])):
-                    raise ValueError("Sequence labels must follow source order")
+                    raise ReferenceError("label_order", index)
 
     def resolve(self, items):
         scenes = []
@@ -156,6 +157,45 @@ class DirectorBrief(Model):
                 strategy=brief.strategy, elements=elements, links=[], focus=brief.focus, motion=brief.motion,
                 transition=brief.transition, bridge="", rationale=brief.rationale))
         return LessonDirection(scenes=scenes)
+
+
+class IndexedScene(Model):
+    method_index: int = Field(ge=0, le=3)
+    label_indices: list[int] = Field(max_length=3)
+    strategy: Literal["trace", "compare", "construct"]
+    focus: Literal["balanced", "focal", "spatial"]
+    motion: Literal["steady", "progressive", "pulse"]
+    transition: Literal["cut", "fade"]
+    rationale: str = Field(min_length=10, max_length=240)
+
+
+class IndexedDirectorBrief(Model):
+    """Select catalog entries rather than reproduce fragile verbatim strings."""
+    scenes: list[IndexedScene] = Field(min_length=1, max_length=16)
+
+    def validate_references(self, request):
+        items = json.loads(next(e.text for e in request.excerpts if e.source_id == "src_catalog"))
+        self.expand(items).validate_references(request)
+
+    def expand(self, items):
+        if len(self.scenes) != len(items):
+            raise ReferenceError("scene_count")
+        scenes = []
+        for index, (scene, item) in enumerate(zip(self.scenes, items, strict=True)):
+            if scene.method_index >= len(item["available_methods"]):
+                raise ReferenceError("unavailable_method", index)
+            labels = item["label_options"]
+            if any(i < 0 or i >= len(labels) for i in scene.label_indices):
+                raise ReferenceError("label_index", index)
+            if len(set(scene.label_indices)) != len(scene.label_indices):
+                raise ReferenceError("duplicate_label", index)
+            fields = scene.model_dump(exclude={"method_index", "label_indices"})
+            scenes.append(SceneBrief(source=item["id"], method=item["available_methods"][scene.method_index],
+                                     labels=[labels[i] for i in scene.label_indices], **fields))
+        return DirectorBrief(scenes=scenes)
+
+    def resolve(self, items):
+        return self.expand(items).resolve(items)
 
 
 class GroupedSceneBrief(SceneDesign):
@@ -260,18 +300,25 @@ def compile_direction_scene(scene, concept_ids, objective_ids, narration):
 
 
 def automatic_scene(cid, text, profile):
-    """Conservative local fallback: reveal source excerpts; retain the full script."""
-    import textwrap
-    clean = re.sub(r"(?m)^\s*#{1,6}\s+", "", text).strip()
-    clean = re.sub(r"[\n\r`|<>]", " ", clean)
-    pieces = textwrap.wrap(" ".join(clean.split()), width=38, break_long_words=False,
-                           break_on_hyphens=False)
-    # Only exact source excerpts may become visual labels. Whitespace normalization
-    # can prevent an exact match, so omit those labels rather than inventing text.
-    pieces = [p for p in pieces if len(p) <= 42 and p in text][:3]
+    """Select complete source phrases; narration retains the full source."""
+    from .creative_service import label_options
+    # Explicit co-varying quantities make a more useful comparison than
+    # fragmenting the title and first sentence into unrelated labels.
+    change = r"[A-Za-z][A-Za-z0-9_]*\s+(?:increases|decreases|rises|falls|grows|shrinks)"
+    paired = re.search(rf"\b({change})\s+(?:as|when|while)\s+({change})\b", text, re.I)
+    pieces = list(paired.groups()) if paired else label_options(re.sub(r"(?m)^\s*#{1,6}\s+[^\n]*\n?", "", text))[:3]
     if not pieces:
         return None
-    method = next((m for m in profile.methods if m in ("comparison", "sequence", "relationship")), "statement")
+    if paired:
+        method = "relationship"
+    elif re.search(r"(?i)\b(whereas|versus|compared with|unlike)\b", text) and len(pieces) >= 2:
+        method = "comparison"
+    elif re.search(r"(?i)\b(because|therefore|causes|leads to|as a result)\b", text) and len(pieces) >= 2:
+        method = "relationship"
+    elif re.search(r"(?i)\b(first|next|then|finally|each step)\b", text) and len(pieces) >= 2:
+        method = "sequence"
+    else:
+        method = "statement"
     count = len(pieces)
     elements = []
     for i, quote in enumerate(pieces):
@@ -282,6 +329,78 @@ def automatic_scene(cid, text, profile):
     return DirectedScene(sources=[cid], method=method, strategy="compare" if method == "comparison" else "construct",
         elements=elements, links=[], focus="balanced", motion="progressive", transition="fade",
         bridge="", rationale="Reveal source excerpts in order while retaining the complete narration.")
+
+
+def compose_teaching_scene(scene, concept_ids, objective_ids, narration):
+    """Lay out source-bound teaching objects in reusable, method-specific compositions.
+
+    Geometry is local and bounded; diagrams express only the selected relationship
+    type. Specialized verified simulations continue to use their own adapters.
+    """
+    import textwrap
+    from .cinematic import track
+
+    elements = scene.elements
+    if not elements or len(elements) > 4:
+        raise ValueError("A teaching composition requires source elements")
+    n = len(elements)
+    if scene.method == "statement" and n > 1:
+        positions = [(490, 225 + (i-(n-1)/2)*90) for i in range(n)]
+    elif scene.method == "comparison" and n == 2:
+        positions = [(255, 215), (705, 215)]
+    elif scene.method == "relationship" and n == 2:
+        positions = [(250, 215), (710, 215)]
+    elif scene.method == "sequence" or n >= 3:
+        positions = [(480 + (i-(n-1)/2)*(800/n), 205) for i in range(n)]
+    elif n == 2:
+        positions = [(255, 215), (705, 215)]
+    else:
+        positions = [(480, 215)]
+    objects = []
+    for i, (element, (x, y)) in enumerate(zip(elements, positions)):
+        start = .025 + i*.10 if scene.motion != "steady" else .025
+        end = start + .18
+        keys = [pose(0, x, y+10, opacity=0), pose(start, x, y+10, opacity=0),
+                pose(end, x, y), pose(1, x, y)]
+        color = "#58e2c3" if i == 0 else "#e6ecff"
+        width = 36 if n == 1 or scene.method == "statement" else 23 if n == 2 else 17 if n == 3 else 13
+        lines = textwrap.wrap(element.quote, width=width, break_long_words=False, break_on_hyphens=False)
+        size = 32 if n == 1 else 26 if scene.method == "statement" else 27 if n == 2 else 23 if n == 3 else 20
+        for j, line in enumerate(lines):
+            offset = (j-(len(lines)-1)/2)*size*1.18
+            objects.append(txt(f"v.{element.id}.{j}", line,
+                [p.model_copy(update={"y": p.y+offset}) for p in keys], font_size=size, stroke=color, layer=6))
+        # A progressively drawn baseline and node establish visual grouping.
+        if scene.method == "statement" and n > 1:
+            objects.append(track(f"node.{i}", "circle",
+                [p.model_copy(update={"x": 135}) for p in keys], radius=7, stroke="#58e2c3",
+                fill="#58e2c3", layer=3))
+            continue
+        objects.append(track(f"node.{i}", "circle",
+            [p.model_copy(update={"y": 330}) for p in keys], radius=7, stroke="#58e2c3",
+            fill="#58e2c3", layer=3))
+        objects.append(path(f"base.{i}", [(x-min(95, 350/n), 348), (x+min(95, 350/n), 348)],
+            [pose(0, 0, 0, reveal=0), pose(start, 0, 0, reveal=0),
+             pose(end, 0, 0, reveal=1), pose(1, 0, 0, reveal=1)],
+            stroke="#647897", stroke_width=2, layer=1))
+    if n > 1 and scene.method in ("sequence", "relationship"):
+        for i, ((x1, _), (x2, _)) in enumerate(zip(positions, positions[1:])):
+            start = .20+(i+1)*.10 if scene.motion != "steady" else .20
+            objects.append(path(f"flow.{i}", [(x1+10, 330), (x2-10, 330)],
+                [pose(0, 0, 0, reveal=0), pose(start, 0, 0, reveal=0),
+                 pose(start+.16, 0, 0, reveal=1), pose(1, 0, 0, reveal=1)],
+                stroke="#58e2c3", stroke_width=3, layer=2))
+            # A single moving point emphasizes the connection without changing
+            # the underlying source labels or asserting a direction of causality.
+            objects.append(track(f"flowpoint.{i}", "circle",
+                [pose(0, x1+10, 330, opacity=0), pose(start, x1+10, 330, opacity=0),
+                 pose(start+.03, x1+10, 330), pose(start+.16, x2-10, 330, opacity=0),
+                 pose(1, x2-10, 330, opacity=0)], radius=5, fill="#58e2c3", stroke="#58e2c3", layer=4))
+    return Storyboard(motion=MotionPlan(kind="concept", title="Source teaching composition"),
+        objective="Explain the source relationships", relationships=["Source linked visual excerpts"],
+        strategy=scene.strategy, continuity="concept", narration=narration, concept_ids=concept_ids,
+        objective_ids=objective_ids, transition=scene.transition, objects=objects,
+        camera=[CameraPose(at=0,x=480,y=240), CameraPose(at=1,x=480,y=240)])
 
 
 def guide_authored_scene(board, directions):

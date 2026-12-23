@@ -343,11 +343,11 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
                 cinema = guide_authored_scene(cinema, [direction])
             cinema = cinema.model_copy(update={"backend": backend})
         elif not authored and (len(scene.concept_ids) == 1 or direction) and not supporting_text and not images and not re.search(r"(?im)^\s*graph\s*:", visual) and not visual_spec and not code and not math and not caps - {"screen_content", "narration_specification", "subtitle_specification"} and importlib.util.find_spec("resvg_py"):
-            from ..intelligence.general_direction import automatic_scene, compile_direction_scene
+            from ..intelligence.general_direction import automatic_scene, compose_teaching_scene
             generic = direction or automatic_scene(scene.concept_ids[0], blocks[scene.concept_ids[0]].text,
                                                    profiles[scene.concept_ids[0]])
             if generic:
-                cinema = compile_direction_scene(generic, scene.concept_ids, scene.objective_ids, script)
+                cinema = compose_teaching_scene(generic, scene.concept_ids, scene.objective_ids, script)
                 motion = cinema.motion
         if direction and not cinema:
             raise GenerationError("Directed scene has no supported local renderer.")

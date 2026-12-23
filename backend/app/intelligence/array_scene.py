@@ -63,7 +63,8 @@ def array_story(motion, narration, concept_ids, objective_ids):
             label(f"decision.{i}", f"{value} {relation} {trace.target}", 480, 266, 24,
                   "#58e2c3", window(480, 266, lo, hi))
             if motion.trace_mode == "code":
-                objects.append(path(f"code.focus.{i}", [(110, 355), (125, 355)],
+                line_y = 325 + compares[i]["line"]*30
+                objects.append(path(f"code.focus.{i}", [(120, line_y+12), (840, line_y+12)],
                                     window(0, 0, lo, hi), stroke="#58e2c3", stroke_width=5, layer=3))
         pointer.append(pose(1, xs[count-1], 218))
         objects.append(txt("pointer", "i", pointer, font_size=19, stroke="#58e2c3", layer=6))
@@ -71,9 +72,13 @@ def array_story(motion, narration, concept_ids, objective_ids):
         result = f"Return index {found}" if found is not None else "Return no result"
         label("result", result, 480, 266, 24, "#58e2c3", window(480, 266, .88, 1))
         if motion.trace_mode == "code":
+            from ..engines.cinematic_render import font
+            code_font = font(21)
             for i, line in enumerate(trace.source_lines):
-                label(f"code.line.{i}", line.strip() if not line.startswith(" ") else "  "+line.strip(),
-                      400, 325+i*30, 18, "#edf4ff")
+                # Text is center-anchored by the renderer; use measured width to
+                # align each line to the same left edge, preserving indentation.
+                x = 130 + code_font.getlength(line)/4
+                label(f"code.line.{i}", line, x, 325+i*30, 21, "#edf4ff")
     anchors = []
     if motion.trace_mode == "walk":
         for i in range(len(compares)):

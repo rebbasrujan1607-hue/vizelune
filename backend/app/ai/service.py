@@ -7,7 +7,8 @@ import re
 from dataclasses import dataclass
 
 from .contracts import SemanticOutput, SemanticRequest, SemanticResult, SpendAuthorization
-from .errors import AIError
+from .errors import AIError, ReferenceError
+from pydantic import ValidationError
 from .ledger import Ledger
 from .image_evidence import IMAGE_INPUT_ALLOWANCE, ImageEvidence
 from .pricing import MAX_INPUT_TOKENS, PRICES, estimate_input
@@ -21,6 +22,25 @@ INSTRUCTIONS = (
     "objective in items or unresolved_objective_ids. Do not invent facts or references. "
     "Return only the requested structured output. Results require independent review."
 )
+
+_SAFE_OUTPUT_FIELDS = frozenset({
+    "scenes", "source", "sources", "method", "method_index", "labels", "label_indices",
+    "strategy", "focus", "motion", "transition", "rationale", "elements", "links",
+    "items", "unresolved_objective_ids", "findings",
+})
+
+
+def schema_diagnostic(error):
+    """Keep only known field names, bounded indexes and validator categories."""
+    first = error.errors(include_input=False, include_context=False, include_url=False)[0]
+    loc = first.get("loc", ())
+    result = {"stage": "schema", "reason": "invalid_schema"}
+    if len(loc) >= 2 and loc[0] == "scenes" and type(loc[1]) is int and 0 <= loc[1] < 16:
+        result["scene_index"] = loc[1]
+    field = next((v for v in reversed(loc) if isinstance(v, str) and v in _SAFE_OUTPUT_FIELDS), None)
+    if field:
+        result["field"] = field
+    return result
 
 
 def live_enabled_from_environment():
@@ -145,8 +165,15 @@ class SemanticService:
         try:
             output = output_type.model_validate_json(reply.text)
             output.validate_references(request)
+        except ValidationError as exc:
+            raise AIError("invalid_structured_output", schema_diagnostic(exc)) from None
+        except ReferenceError as exc:
+            diagnostic = {"stage": "references", "reason": exc.reason}
+            if exc.scene_index is not None:
+                diagnostic["scene_index"] = exc.scene_index
+            raise AIError("invalid_structured_output", diagnostic) from None
         except ValueError:
-            raise AIError("invalid_structured_output") from None
+            raise AIError("invalid_structured_output", {"stage": "references", "reason": "invalid_reference"}) from None
         result_type = SemanticResult if output_type is SemanticOutput else TypedSemanticResult
         return result_type(output=output, model=quote.model, reservation_id=reservation,
                               estimated_cost_nanos=cost)
