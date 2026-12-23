@@ -1,0 +1,274 @@
+{
+  "nor": {
+    "video": "storage/veim/recovery_nor_v2/videos/74bcebb4-384d-47c7-8dae-d9a058a51f60/video.mp4",
+    "sha256": "c7dca26162812e37c4707edca8dd0dc8741189c4d696fdf8d210047d231ea367",
+    "duration_seconds": 64.066667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "64.066667"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "64.066667"
+      }
+    ],
+    "full_decode": "passed",
+    "elapsed_seconds": 68.421,
+    "stage_seconds": {
+      "intake": 0.0018,
+      "planning": 0.0275,
+      "execution": 63.3486,
+      "quality_audit": 0.0124,
+      "delivery": 5.03
+    },
+    "scenes": 6,
+    "source_objectives": 6,
+    "source_linked": 6,
+    "visual_evidence": [
+      "structured_domain",
+      "structured_domain",
+      "structured_domain",
+      "source_excerpts_only",
+      "structured_domain",
+      "structured_domain"
+    ],
+    "layout_checks": [
+      {
+        "scene_id": "scene_d4a998cbe398f4baf0bb",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_b04ca9b951b8dd502b0f",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 4,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_c2435ffb91343cd14e7b",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 4,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_72397ff8701ff2dd7add",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_28293d53bcb307978427",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 4,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_68d204436480cdac0f10",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 2,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      }
+    ],
+    "gate_state_checks": [
+      {
+        "scene_id": "scene_d4a998cbe398f4baf0bb",
+        "check": "motion_gate_states",
+        "state": "passed",
+        "states": 4
+      },
+      {
+        "scene_id": "scene_b04ca9b951b8dd502b0f",
+        "check": "motion_gate_states",
+        "state": "passed",
+        "states": 4
+      },
+      {
+        "scene_id": "scene_c2435ffb91343cd14e7b",
+        "check": "motion_gate_states",
+        "state": "passed",
+        "states": 4
+      },
+      {
+        "scene_id": "scene_28293d53bcb307978427",
+        "check": "motion_gate_states",
+        "state": "passed",
+        "states": 4
+      },
+      {
+        "scene_id": "scene_68d204436480cdac0f10",
+        "check": "motion_gate_states",
+        "state": "passed",
+        "states": 4
+      }
+    ],
+    "decoded_signal_samples": 43,
+    "caption_intervals_valid": true,
+    "semantic_correctness": "unverified",
+    "spoken_audio": "not_transcribed",
+    "independent_math_check": {
+      "truth_table_rows_checked": 4
+    }
+  },
+  "negative_slope": {
+    "video": "storage/veim/recovery_slope_v3/videos/fcaecef9-7981-43e0-bc1d-98bbe7138b2d/video.mp4",
+    "sha256": "df14f3b8a00c54f39b86e87a5d6dba1419162b0dbc7ee93f7e63c29d4ea8b936",
+    "duration_seconds": 56.566667,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "56.566667"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "56.566667"
+      }
+    ],
+    "full_decode": "passed",
+    "elapsed_seconds": 65.025,
+    "stage_seconds": {
+      "intake": 0.0014,
+      "planning": 0.0194,
+      "execution": 60.567,
+      "quality_audit": 0.0097,
+      "delivery": 4.4277
+    },
+    "scenes": 5,
+    "source_objectives": 5,
+    "source_linked": 5,
+    "visual_evidence": [
+      "source_excerpts_only",
+      "not_independently_verified",
+      "not_independently_verified",
+      "not_independently_verified",
+      "source_excerpts_only"
+    ],
+    "layout_checks": [
+      {
+        "scene_id": "scene_9de459455cec7c3d7ec7",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_6ddaccb77bcbdb28cd7e",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_774b006037f22b340f55",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_8360ccec88a65595a9c6",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      },
+      {
+        "scene_id": "scene_7c67e16febd29854982b",
+        "check": "cinematic_layout",
+        "layout_samples": 41,
+        "layout_issues": [],
+        "cue_anchors_used": 0,
+        "cue_anchors": [],
+        "logical_events": 1,
+        "alignment": "segment_estimate",
+        "backend": "vector"
+      }
+    ],
+    "gate_state_checks": [],
+    "decoded_signal_samples": 0,
+    "caption_intervals_valid": true,
+    "semantic_correctness": "unverified",
+    "spoken_audio": "not_transcribed",
+    "independent_math_check": {
+      "formula": "y = -2x + 3",
+      "sample_points": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "zero_at": 1.5,
+      "physical_domain_minutes": [
+        0,
+        1.5
+      ]
+    }
+  }
+}

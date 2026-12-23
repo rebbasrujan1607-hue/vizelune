@@ -1,0 +1,117 @@
+{
+  "raw": {
+    "base": {
+      "rows": 108,
+      "valid": 0,
+      "at_token_cap": 0,
+      "starts_object": 108,
+      "ends_object": 108,
+      "min_tokens": 238,
+      "max_tokens": 466,
+      "schema_errors": {
+        "sequence:too_long": 84,
+        "outcome:string_type": 82,
+        "knowledge_needed:bool_parsing": 58,
+        "unresolved:string_type": 54,
+        "intent:literal_error": 17,
+        "capabilities.1:literal_error": 15,
+        "capabilities.2:literal_error": 8,
+        "visual:literal_error": 2,
+        "capabilities.0:literal_error": 1
+      },
+      "synthetic_samples": [
+        {
+          "id": "cell_respiration_1",
+          "prefix": "{\n  \"intent\": \"mixed\",\n  \"topic\": \"cellular respiration and glycolysis\",\n  \"outcome\": [\n    \"Students can explain the role of glycolysis in breaking down glucose into pyruvate.\",\n ",
+          "suffix": "ta or clarification needed; statement is consistent with established biology.\"\n}",
+          "tokens": 388
+        },
+        {
+          "id": "energy_1",
+          "prefix": "{\n  \"intent\": \"mixed\",\n  \"topic\": \"kinetic energy\",\n  \"outcome\": [\n    \"Students can define kinetic energy as the energy an object possesses due to its motion.\",\n    \"Students can ",
+          "suffix": "rgy associated with motion.\",\n  \"knowledge_needed\": \"true\",\n  \"unresolved\": []\n}",
+          "tokens": 332
+        }
+      ]
+    },
+    "tuned": {
+      "rows": 108,
+      "valid": 0,
+      "at_token_cap": 11,
+      "starts_object": 0,
+      "ends_object": 58,
+      "min_tokens": 2,
+      "max_tokens": 512,
+      "schema_errors": {
+        "root:json_invalid": 108
+      },
+      "synthetic_samples": [
+        {
+          "id": "cell_respiration_1",
+          "prefix": " modne:{\"capabilities\":[\"screen_content\",\"code_analysis\",\"code_trace\",\"math_calculation\"],\"example\":\"\",\"intent\":\"source_content\",\"knowledge_needed\":false,\"method\":\"sequence\",\"misco",
+          "suffix": "ter stages.\",\"topic\":\"Cellular respiration\",\"unresolved\":\"\",\"visual\":\"sequence\"}",
+          "tokens": 168
+        },
+        {
+          "id": "energy_1",
+          "prefix": " capabilities: [\"screen_content\", \"code_analysis\", \"code_trace\", \"math_calculation\", \"animation_specification\", \"diagram_specification\", \"graph_specification\"]\r\n\ncapabilities: [\"sc",
+          "suffix": "_specification\", \"graph_specification\"]\r\n\ncapabilities: [\"screen_content\", \"code",
+          "tokens": 512
+        }
+      ]
+    }
+  },
+  "tokenizer": {
+    "rows": 119,
+    "training_prefix_matches": 119,
+    "inference_prompt_matches": 119,
+    "completion_within_512": 119,
+    "completion_token_range": [
+      109,
+      171
+    ],
+    "template_endings": {
+      "['<|im_end|>', 'Ċ']": 119
+    },
+    "tokenizer_eos_id": 151645,
+    "example": {
+      "prompt_tail": [
+        "<|im_end|>",
+        "Ċ",
+        "<|im_start|>",
+        "assistant",
+        "Ċ"
+      ],
+      "completion_start": [
+        "<think>",
+        "ĊĊ",
+        "</think>",
+        "ĊĊ",
+        "{\"",
+        "capabilities"
+      ],
+      "completion_tail": [
+        "\":\"",
+        "comparison",
+        "\"}",
+        "<|im_end|>",
+        "Ċ"
+      ],
+      "target_key_order": [
+        "capabilities",
+        "example",
+        "intent",
+        "knowledge_needed",
+        "method",
+        "misconception",
+        "outcome",
+        "prerequisite",
+        "sequence",
+        "source_context",
+        "topic",
+        "unresolved",
+        "visual"
+      ]
+    }
+  }
+}

@@ -103,7 +103,7 @@ def reframe_groups(plan, groups, purposes):
 
 
 def build(job_id, explanation, instructions, supporting, snapshot, images=(), creative_advice=None,
-          creative_direction=None, general_direction=None):
+          creative_direction=None, general_direction=None, recovery_direction=False):
     plan = plan_intelligence(IntelligenceInput(job_id=job_id, explanation=explanation,
         instructions=instructions or "", supporting=supporting, language="en-US"), snapshot=snapshot, block_chars=240)
     if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
@@ -168,6 +168,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         raise GenerationError("Creative advice refers to an unknown source concept.", report=plan_summary(plan))
     used_advice = set()
     inferred = None if lesson else inferred_gate(list(blocks.values()))
+    linear_context, linear_remaining = None, 0
     for scene_index, scene in enumerate(scenes):
         teaching_scene = teaching_by_scene.get(scene.concept_ids[0])
         authored = creative_direction.scenes[scene_index] if creative_direction else None
@@ -211,6 +212,19 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         motion = (teaching_scene.motion(lesson.gate) if teaching_scene else
                   direct_scene(visual, visual_spec, code) if not authored and len(scene.concept_ids) == 1
                   and not supporting_text and importlib.util.find_spec("resvg_py") else None)
+        continuation_role = None
+        if recovery_direction:
+            from ..intelligence.recovery_direction import continuation
+            link = (continuation(visual, linear_context, linear_remaining)
+                    if not motion and len(scene.concept_ids) == 1 and not supporting_text
+                    and not code and not visual_spec and not authored else None)
+            if link:
+                motion, continuation_role = link
+                linear_remaining -= 1
+            elif motion and motion.kind == "linear":
+                linear_context, linear_remaining = motion, 2
+            else:
+                linear_context, linear_remaining = None, 0
         direction = directed.get(scene.concept_ids[0]) if not authored else None
         if direction and not teaching_scene:
             expected = ("logic" if motion and motion.gate else "formula" if motion and motion.kind == "linear"
@@ -270,6 +284,9 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             else:
                 cinema = storyboard(motion, advice=scene_advice, narration=script, concept_ids=scene.concept_ids,
                                     objective_ids=scene.objective_ids)
+                if continuation_role:
+                    from ..intelligence.recovery_direction import continue_linear
+                    cinema = continue_linear(cinema, continuation_role)
             cinema = cinema.model_copy(update={"backend": backend})
         elif not authored and (len(scene.concept_ids) == 1 or direction) and not supporting_text and not images and not re.search(r"(?im)^\s*graph\s*:", visual) and not visual_spec and not code and not math and not caps - {"screen_content", "narration_specification", "subtitle_specification"} and importlib.util.find_spec("resvg_py"):
             from ..intelligence.general_direction import automatic_scene, compile_direction_scene

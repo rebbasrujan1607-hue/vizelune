@@ -227,3 +227,11 @@ not establish educational generalization. Three bounded trace demonstrations
 passed decoded marker checks. Candidate training data is prepared but untrained
 and lacks independent expert review. No paid requests or production integration
 occurred. See [the benchmark report](veim/pretrained_v3.md). Test 2 remains paused.
+
+## VEIM V5 recovery
+
+The local recovery audit isolated schema and prefix sensitivity, compared
+constrained choices and teaching text, and rendered two synthetic lessons.
+V5 remains rejected; the opt-in graph continuity experiment is not enabled in
+the application. See the [recovery report](veim/recovery.md) for evidence and
+limitations. No further training or paid inference occurred. Test 2 remains paused.

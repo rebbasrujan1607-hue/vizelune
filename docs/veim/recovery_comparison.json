@@ -1,0 +1,650 @@
+{
+  "scope": "Six inspected synthetic validation cases; no sealed holdout",
+  "warning": "Schema and source linkage do not establish factual or teaching quality.",
+  "cases": [
+    {
+      "id": "cell_respiration_1",
+      "source": "First glycolysis breaks glucose into pyruvate, then aerobic respiration can continue through later stages.",
+      "rules": {
+        "intent": "content",
+        "objectives": [
+          {
+            "id": "obj_0",
+            "outcome": "Explain: First glycolysis breaks glucose into pyruvate, then aerobic respiration can continue through later stages.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 106,
+                "kind": "content"
+              }
+            ],
+            "method": "sequence",
+            "visualization": "sequence",
+            "animation": "unknown",
+            "worked_example": null,
+            "prerequisites": [],
+            "required_capabilities": [
+              "screen_content"
+            ],
+            "correctness_evidence": [],
+            "confidence": "low"
+          }
+        ],
+        "unresolved": [
+          "Verify step states and required visualization with a domain adapter."
+        ]
+      },
+      "v4": {
+        "valid": true,
+        "plan": {
+          "understanding": {
+            "intent": "content",
+            "category": "definition",
+            "concepts": [
+              "First glycolysis breaks glucose into pyruvate, then aerobic respiration can continue through later stages."
+            ],
+            "misconceptions": [],
+            "unresolved": []
+          },
+          "pedagogy": [
+            {
+              "concept": 0,
+              "outcome": "Students identify glycolysis as the initial step breaking glucose into pyruvate",
+              "method": "definition",
+              "visual": "text",
+              "prerequisites": [],
+              "capabilities": [
+                "screen_content"
+              ],
+              "example": null
+            }
+          ]
+        },
+        "error": null
+      },
+      "base": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "sequence"
+          },
+          "visual": "sequence",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 106,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [
+            "Verify step states and required visualization with a domain adapter."
+          ],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand the sequence and significance of glycolysis and its role in enabling aerobic respiration.  \nPrerequisite: Basic knowledge of cellular respiration and metabolic pathways.  \nExample: Glucose is split into two pyruvate molecules in glycolysis (occurs in cytoplasm), producing a net gain of 2 ATP and 2 NADH per glucose molecule.  \nMisconception: Glycolysis requires oxygen to proceed—correct: it is anaerobic and occurs regardless of oxygen presence.  \nSequence: Glucose → (glycolysis) → 2 pyruvate → (pyruvate oxidation) → acetyl-CoA → (Krebs cycle) → electron transport chain (aerobic).  \nVisual: Diagram showing glucose entering glycolysis, pyruvate formation, and transition to mitochondria for aerobic stages.",
+          "tokens": 179,
+          "finish": "stop"
+        },
+        "prefill": {
+          "text": "{\"intent\": \"mixed\", \"topic\": \"glycolysis and aerobic respiration\", \"outcome\": \"Students can explain the role of glycolysis in initiating cellular respiration and the requirement of oxygen for subsequent stages.\", \"method\": \"sequence\", \"visual\": \"sequence\", \"capabilities\": [\"screen_content\", \"math_calculation\", \"diagram_specification\"], \"sequence\": [\"Explain that glycolysis occurs in the cytoplasm and does not require oxygen.\", \"Describe how one glucose molecule is split into two pyruvate molecules during glycolysis.\", \"State that pyruvate is then transported into the mitochondria for further processing.\", \"Clarify that aerobic respiration requires oxygen and occurs after glycolysis in the mitochondria.\", \"Summarize the key stages: glycolysis, pyruvate oxidation, the Krebs cycle, and oxidative phosphorylation.\"], \"prerequisite\": \"\", \"misconception\": \"Students may believe that glycolysis requires oxygen or that aerobic respiration begins directly in the mitochondria.\", \"example\": \"Glucose → (glycolysis) → 2 pyruvate → (aerobic respiration) → ATP and carbon dioxide.\", \"source_context\": \"First glycolysis breaks glucose into pyruvate, then aerobic respiration can continue through later stages.\", \"knowledge_needed\": \"basic understanding of cellular respiration stages\", \"unresolved\": \"No additional data or clarification needed.\"}",
+          "tokens": 303,
+          "finish": "stop",
+          "source_schema_valid": false,
+          "error": "ValidationError"
+        }
+      },
+      "tuned": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "sequence"
+          },
+          "visual": "sequence",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 106,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [
+            "Verify step states and required visualization with a domain adapter."
+          ],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Teach the sequence of glycolysis and its role in enabling aerobic respiration.  \nPrerequisite: Basic knowledge of cellular respiration and glucose metabolism.  \nExample: Glucose is split into two pyruvate molecules during glycolysis, which then enters the mitochondria to be converted to acetyl-CoA for the Krebs cycle.  \nMisconception: Some believe glycolysis requires oxygen; it does not—glycolysis occurs anaerobically.  \nSequence: Glucose → Glucose-6-phosphate → Fructose-1,6-bisphosphate → Two pyruvate → (if oxygen present) → Acetyl-CoA → Krebs cycle → ATP production.  \nVisual: An animated flowchart showing glucose splitting into pyruvate, followed by pyruvate entry into mitochondria.",
+          "tokens": 173,
+          "finish": "stop"
+        },
+        "prefill": {
+          "text": "{\"capabilities\":[\"animation_specification\",\"screen_content\"],\"example\":\"\",\"intent\":\"source_content\",\"knowledge_needed\":false,\"method\":\"sequence\",\"misconception\":\"aerobic respiration can occur without glycolysis\",\"outcome\":\"Distinguish between glycolysis and aerobic respiration.\",\"prerequisite\":\"a basic understanding of cellular respiration.\",\"sequence\":[\"Review the breakdown of glucose into pyruvate during glycolysis.\",\"Explain that pyruvate is transported to mitochondria for aerobic respiration.\",\"Clarify that glycolysis occurs in the cytoplasm and does not require oxygen.\"],\"source_context\":\"First glycolysis breaks glucose into pyruvate, then aerobic respiration can continue through later stages.\",\"topic\":\"Cellular respiration\",\"unresolved\":\"\",\"visual\":\"sequence\"}",
+          "tokens": 159,
+          "finish": "stop",
+          "source_schema_valid": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "moment_arm_2",
+      "source": "A force applied farther from a pivot can produce a larger torque for the same angle.",
+      "rules": {
+        "intent": "content",
+        "objectives": [
+          {
+            "id": "obj_0",
+            "outcome": "Explain: A force applied farther from a pivot can produce a larger torque for the same angle.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 84,
+                "kind": "content"
+              }
+            ],
+            "method": "definition",
+            "visualization": "text",
+            "animation": "unknown",
+            "worked_example": null,
+            "prerequisites": [],
+            "required_capabilities": [
+              "screen_content"
+            ],
+            "correctness_evidence": [],
+            "confidence": "low"
+          }
+        ],
+        "unresolved": []
+      },
+      "v4": {
+        "valid": true,
+        "plan": {
+          "understanding": {
+            "intent": "content",
+            "category": "definition",
+            "concepts": [
+              "A force applied farther from a pivot can produce a larger torque for the same angle."
+            ],
+            "misconceptions": [],
+            "unresolved": []
+          },
+          "pedagogy": [
+            {
+              "concept": 0,
+              "outcome": "Student identifies that increasing distance from pivot increases torque for same force and angle.",
+              "method": "definition",
+              "visual": "text",
+              "prerequisites": [],
+              "capabilities": [
+                "screen_content"
+              ],
+              "example": null
+            }
+          ]
+        },
+        "error": null
+      },
+      "base": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "comparison"
+          },
+          "visual": "comparison",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 84,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand that torque depends on the force magnitude and the perpendicular distance from the pivot (lever arm), not just the angle.  \nPrerequisite: Knowledge of basic vector concepts and rotational motion fundamentals.  \nExample: Pushing a door at the handle (far from hinge) creates greater torque than pushing near the hinge, even with the same force.  \nMisconception: Believing that torque depends only on the angle of application, not the distance from the pivot.  \nSequence: Start with force and distance concepts → introduce torque formula (τ = r × F × sinθ) → apply to real-world examples.  \nVisual: Diagram of a door with force vectors at different distances from the hinge, showing greater torque at the handle.",
+          "tokens": 149,
+          "finish": "stop"
+        },
+        "prefill": {
+          "text": "{\"intent\": \"mixed\", \"topic\": \"torque and mechanical advantage\", \"outcome\": [\"students can explain how distance from pivot affects torque\", \"students can calculate torque for different lever arm lengths\", \"students can apply the concept to real-world examples like seesaws or wrenches\"], \"method\": \"worked_example\", \"visual\": \"diagram\", \"capabilities\": [\"diagram_specification\", \"math_calculation\"], \"sequence\": [\"introduce the concept of torque as force times distance from pivot\", \"present a worked example with equal force but different distances\", \"compare torque values using the formula τ = F × d\", \"apply the concept to a real-world example such as using a longer wrench to loosen a bolt\"], \"prerequisite\": \"\", \"misconception\": \"students may believe that more force is needed to produce torque when the distance is increased\", \"example\": \"A 10 N force applied 2 meters from a pivot produces 20 N·m of torque. If the same force is applied 3 meters from the pivot, the torque increases to 30 N·m.\", \"source_context\": \"A force applied farther from a pivot can produce a larger torque for the same angle.\", \"knowledge_needed\": \"verified\", \"unresolved\": []}",
+          "tokens": 263,
+          "finish": "stop",
+          "source_schema_valid": false,
+          "error": "ValidationError"
+        }
+      },
+      "tuned": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "comparison"
+          },
+          "visual": "comparison",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 84,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand that torque depends on the force and the distance from the pivot, not the force alone.\n\nPrerequisite: Knowledge of force, distance, and rotational equilibrium.\n\nExample: A door is easier to open by pushing near the edge (farther from hinge) than near the hinge, as the torque increases with distance.\n\nMisconception: Some believe that a larger force is required to produce a larger torque, but torque depends on both force and distance.\n\nSequence: Review force and distance → Introduce torque as F × d → Apply to real-world example (door, seesaw) → Practice with different distances.\n\nVisual: Show a door with two push points: one near hinge, one at edge, and compare the turning effect.",
+          "tokens": 149,
+          "finish": "stop"
+        },
+        "prefill": {
+          "text": "{\"capabilities\":[\"screen_content\",\"code_analysis\",\"code_trace\",\"math_calculation\"],\"example\":\"\",\"intent\":\"source_content\",\"knowledge_needed\":false,\"method\":\"worked_example\",\"misconception\":\"A larger force is required to produce a larger torque.\",\"outcome\":\"A student can explain that torque depends on the force and the distance from the pivot.\",\"prerequisite\":\"A basic understanding of force and distance.\",\"sequence\":[\"Review the definition of torque.\",\"Apply the torque equation: torque = force × distance.\",\"Explain that increasing distance increases torque for the same force.\"],\"source_context\":\"A force applied farther from a pivot can produce a larger torque for the same angle.\",\"topic\":\"torque\",\"unresolved\":\"\",\"visual\":\"diagram\"}",
+          "tokens": 144,
+          "finish": "stop",
+          "source_schema_valid": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "scope_local_2",
+      "source": "Unlike a local name inside a function, a module global name can be read by functions in that module.",
+      "rules": {
+        "intent": "content",
+        "objectives": [
+          {
+            "id": "obj_0",
+            "outcome": "Explain: Unlike a local name inside a function, a module global name can be read by functions in that module.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 100,
+                "kind": "content"
+              }
+            ],
+            "method": "comparison",
+            "visualization": "comparison",
+            "animation": "unknown",
+            "worked_example": null,
+            "prerequisites": [],
+            "required_capabilities": [
+              "screen_content"
+            ],
+            "correctness_evidence": [],
+            "confidence": "low"
+          }
+        ],
+        "unresolved": []
+      },
+      "v4": {
+        "valid": true,
+        "plan": {
+          "understanding": {
+            "intent": "content",
+            "category": "definition",
+            "concepts": [
+              "Unlike a local name inside a function, a module global name can be read by functions in that module."
+            ],
+            "misconceptions": [],
+            "unresolved": []
+          },
+          "pedagogy": [
+            {
+              "concept": 0,
+              "outcome": "Students can identify that module global names are accessible to functions within the same module.",
+              "method": "definition",
+              "visual": "text",
+              "prerequisites": [],
+              "capabilities": [
+                "screen_content"
+              ],
+              "example": null
+            }
+          ]
+        },
+        "error": null
+      },
+      "base": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "definition"
+          },
+          "visual": "text",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 100,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand how module-level global names differ from local names in scope and accessibility.  \n\nPrerequisite: Knowledge of Python's scoping rules and module-level variables.  \n\nExample: In a module `math_utils.py`, a global variable `PI = 3.14159` can be accessed by any function within the same module, e.g., `def calculate_area(): return PI * r**2`.  \n\nMisconception: Believing that only local variables are accessible within a function; in reality, global variables defined in the module are accessible to all functions in that module.  \n\nSequence: Define a global variable in a module → define a function in the same module → access the global variable inside the function.  \n\nVisual: A diagram showing a module with a global variable (e.g., \"PI\") accessible to multiple functions within the same module, unlike a local variable confined to one function.",
+          "tokens": 185,
+          "finish": "stop"
+        }
+      },
+      "tuned": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "comparison"
+          },
+          "visual": "comparison",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 100,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Clarify that a module-level global name can be accessed by any function within the same module, unlike local variables that are confined to their function.\n\nPrerequisite: Knowledge of Python's scoping rules, including local, global, and module-level variables.\n\nExample: In a module named `math_utils.py`, a global variable `PI = 3.14159` can be accessed by any function in the module, e.g., `def calculate_area(): return PI * r**2`.\n\nMisconception: A global name is only accessible if it is explicitly passed as a parameter; it is not automatically available to all functions.\n\nSequence: 1. Define a global variable in a module. 2. Define a function that uses the global variable. 3. Demonstrate that the function can access the global variable without importing it.\n\nVisual: Show a module file with a global variable and a function that uses it, and a",
+          "tokens": 192,
+          "finish": "length"
+        }
+      }
+    },
+    {
+      "id": "variance_calc_2",
+      "source": "For values one and three, the population mean is two and the population variance is one.",
+      "rules": {
+        "intent": "content",
+        "objectives": [
+          {
+            "id": "obj_0",
+            "outcome": "Explain: For values one and three, the population mean is two and the population variance is one.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 88,
+                "kind": "content"
+              }
+            ],
+            "method": "definition",
+            "visualization": "text",
+            "animation": "unknown",
+            "worked_example": null,
+            "prerequisites": [],
+            "required_capabilities": [
+              "screen_content"
+            ],
+            "correctness_evidence": [],
+            "confidence": "low"
+          }
+        ],
+        "unresolved": []
+      },
+      "v4": {
+        "valid": true,
+        "plan": {
+          "understanding": {
+            "intent": "content",
+            "category": "definition",
+            "concepts": [
+              "For values one and three, the population mean is two and the population variance is one."
+            ],
+            "misconceptions": [],
+            "unresolved": []
+          },
+          "pedagogy": [
+            {
+              "concept": 0,
+              "outcome": "Identify population mean as 2 and variance as 1 for values 1 and 3",
+              "method": "definition",
+              "visual": "text",
+              "prerequisites": [],
+              "capabilities": [
+                "screen_content"
+              ],
+              "example": null
+            }
+          ]
+        },
+        "error": null
+      },
+      "base": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "definition"
+          },
+          "visual": "text",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 88,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand how to compute and interpret the population mean and variance given a dataset with specified values.\n\nPrerequisite: Knowledge of basic statistical concepts, including mean, variance, and population vs. sample distinctions.\n\nExample: Given values: 1 and 3. Population mean = 2, population variance = 1.  \n- Mean: (1 + 3)/2 = 2 → correct.  \n- Variance: E[X²] - (E[X])² = [(1² + 3²)/2] - 2² = (1 + 9)/2 - 4 = 5 - 4 = 1 → matches given variance.\n\nMisconception: Believing that the variance must be greater than zero only if data points are spread apart; in reality, variance of 1 with mean 2 is consistent with symmetric, equally spaced values.\n\nSequence:  \n1. State the population values (1, 3",
+          "tokens": 192,
+          "finish": "length"
+        }
+      },
+      "tuned": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "none"
+          },
+          "visual": "text",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 88,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [
+            "Content has no teaching method."
+          ],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand the relationship between population mean, population variance, and individual values.\n\nPrerequisite: Knowledge of population mean and variance, and the concept of a probability distribution.\n\nExample: Given a population with mean = 2 and variance = 1, if a value is observed as 1 or 3, it is consistent with a symmetric distribution (e.g., normal or discrete symmetric distribution) where 1 and 3 are equidistant from the mean.\n\nMisconception: A value of 1 or 3 implies a probability of 1/2; this is false—variance being 1 does not imply equal probability for all values. The actual distribution is unknown.\n\nSequence: 1. Review population mean and variance. 2. Apply the known mean and variance to a symmetric distribution. 3. Evaluate whether values 1 and 3 are plausible. 4. Clarify that variance measures spread, not probability.\n\nVisual:",
+          "tokens": 192,
+          "finish": "length"
+        }
+      }
+    },
+    {
+      "id": "velocity_axes_2",
+      "source": "The slope of a straight line on a velocity-time graph represents acceleration.",
+      "rules": {
+        "intent": "content",
+        "objectives": [
+          {
+            "id": "obj_0",
+            "outcome": "Explain: The slope of a straight line on a velocity-time graph represents acceleration.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 78,
+                "kind": "content"
+              }
+            ],
+            "method": "definition",
+            "visualization": "text",
+            "animation": "unknown",
+            "worked_example": null,
+            "prerequisites": [],
+            "required_capabilities": [
+              "screen_content"
+            ],
+            "correctness_evidence": [],
+            "confidence": "low"
+          }
+        ],
+        "unresolved": []
+      },
+      "v4": {
+        "valid": true,
+        "plan": {
+          "understanding": {
+            "intent": "content",
+            "category": "definition",
+            "concepts": [
+              "The slope of a straight line on a velocity-time graph represents acceleration."
+            ],
+            "misconceptions": [],
+            "unresolved": []
+          },
+          "pedagogy": [
+            {
+              "concept": 0,
+              "outcome": "Identify that slope on a velocity-time graph equals acceleration",
+              "method": "definition",
+              "visual": "text",
+              "prerequisites": [],
+              "capabilities": [
+                "screen_content"
+              ],
+              "example": null
+            }
+          ]
+        },
+        "error": null
+      },
+      "base": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "definition"
+          },
+          "visual": "text",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 78,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand that the slope of a line on a velocity-time graph equals acceleration.  \nPrerequisite: Knowledge of velocity, time, and how slope measures rate of change.  \nExample: A car speeding up from 0 to 10 m/s in 5 seconds has a slope of 2 m/s², indicating constant acceleration.  \nMisconception: Some believe the area under the graph represents acceleration; in fact, it represents displacement.  \nSequence: Start with interpreting velocity-time graphs, define slope as acceleration, apply to real-world motion.  \nVisual: Show a straight-line velocity-time graph with positive slope, labeling slope as acceleration.",
+          "tokens": 132,
+          "finish": "stop"
+        }
+      },
+      "tuned": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "definition"
+          },
+          "visual": "text",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 78,
+              "kind": "content"
+            }
+          ],
+          "unresolved": [],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Understand that the slope of a straight line on a velocity-time graph represents acceleration.\n\nPrerequisite: Knowledge of slope as rise over run, and the definition of acceleration as the rate of change of velocity.\n\nExample: A line with a slope of 2 m/s² on a velocity-time graph indicates a constant acceleration of 2 meters per second squared.\n\nMisconception: Some students may believe that a horizontal line (slope = 0) represents a change in acceleration, but it actually represents constant velocity (zero acceleration).\n\nSequence: Review slope calculation → Review velocity-time graph basics → Apply slope to find acceleration → Practice with constant and changing velocity scenarios.\n\nVisual: Show a velocity-time graph with a straight line at an upward slope, and explain how the slope equals acceleration. Compare with a flat line (zero slope) to reinforce zero acceleration.",
+          "tokens": 171,
+          "finish": "stop"
+        }
+      }
+    },
+    {
+      "id": "conditional_probability_3",
+      "source": "Calculate a conditional probability.",
+      "rules": {
+        "intent": "instruction_only",
+        "objectives": [],
+        "unresolved": [
+          "Unavailable capabilities: math_calculation",
+          "Supply educational content or a reviewed reference."
+        ]
+      },
+      "v4": {
+        "valid": true,
+        "plan": {
+          "understanding": {
+            "intent": "instruction_only",
+            "category": "unknown",
+            "concepts": [],
+            "misconceptions": [],
+            "unresolved": [
+              "Supply source content or a reviewed reference."
+            ]
+          },
+          "pedagogy": []
+        },
+        "error": null
+      },
+      "base": {
+        "choice": {
+          "choice": {
+            "intent": "content",
+            "method": "formula"
+          },
+          "visual": "formula",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 36,
+              "kind": "instruction"
+            }
+          ],
+          "unresolved": [
+            "Unavailable capabilities: math_calculation",
+            "Supply educational content or a reviewed reference.",
+            "Model intent differs from source partition.",
+            "No source content to teach; reviewed knowledge required."
+          ],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Compute a conditional probability using the formula $ P(A|B) = \\frac{P(A \\cap B)}{P(B)} $, where $ P(B) > 0 $.\n\nPrerequisite: Knowledge of basic probability, independent and dependent events, and the multiplication rule.\n\nExample: Suppose 50% of students own a dog (P(D)) and 30% own both a dog and a cat (P(D ∩ C)). What is the probability a student owns a cat given they own a dog?  \n$ P(C|D) = \\frac{P(D \\cap C)}{P(D)} = \\frac{0.30}{0.50} = 0.60 $.\n\nMisconception: Believing that $ P(A|B) = P(A) $ if A and B are unrelated—this is false; conditional probability adjusts for the occurrence of B.\n\nSequence:",
+          "tokens": 192,
+          "finish": "length"
+        }
+      },
+      "tuned": {
+        "choice": {
+          "choice": {
+            "intent": "instruction_only",
+            "method": "formula"
+          },
+          "visual": "formula",
+          "source_spans": [
+            {
+              "start": 0,
+              "end": 36,
+              "kind": "instruction"
+            }
+          ],
+          "unresolved": [
+            "Unavailable capabilities: math_calculation",
+            "Supply educational content or a reviewed reference.",
+            "No source content to teach; reviewed knowledge required."
+          ],
+          "semantic_status": "unverified"
+        },
+        "teaching": {
+          "text": "Objective: Calculate a conditional probability using the formula: P(A|B) = P(A ∩ B) / P(B), where A and B are events.\n\nPrerequisite: Knowledge of basic probability, independent and dependent events, and the multiplication rule.\n\nExample: A bag contains 5 red and 3 blue marbles. If one marble is drawn, what is the probability it is red given that it is not blue?  \nSolution: P(red|not blue) = P(red ∩ not blue) / P(not blue) = 5/8 / 5/8 = 1.\n\nMisconception: Some believe conditional probability is the same as joint probability; it is not—conditional probability depends on a known condition.\n\nSequence: Review sample space → Identify events → Apply multiplication rule → Apply conditional probability formula → Simplify.\n\nVisual: Use a tree diagram or Venn diagram to show the overlap of A and B, and the total",
+          "tokens": 192,
+          "finish": "length"
+        }
+      }
+    }
+  ]
+}

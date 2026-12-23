@@ -198,6 +198,12 @@ The script fits only training families, reports separate validation/test counts,
 and refuses to overwrite an artifact. Do not load untrusted joblib files. No
 trained artifact or production model loader is included.
 
+## V5 recovery
+
+The [local recovery evaluation](recovery.md) records the failure diagnosis,
+constrained decoding comparison and two synthetic narrated lessons. V5 remains
+rejected; the sealed holdout and production planner are unchanged.
+
 ## Milestones
 
 1. Commission independent review and expand family coverage toward 200–500
