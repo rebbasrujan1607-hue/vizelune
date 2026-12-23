@@ -1,0 +1,25 @@
+{
+  "ciphertext_hmac_sha256": "c192cea8c1eefd575208fadf04a120f598b12470094a49221c39c656e41a0517",
+  "ciphertext_sha256": "8d0cfb36f1065904a348818f4b201acbededbdcb271cc3f57d8449d7ed246be8",
+  "encryption": "OpenSSL AES-256-CBC PBKDF2 200000 iterations, encrypt-then-HMAC-SHA256 with separate key",
+  "families": [
+    "accessible_images",
+    "fiscal_budget",
+    "image_compression",
+    "map_scale",
+    "meiosis",
+    "musical_intervals",
+    "passive_voice",
+    "photosynthesis",
+    "plate_boundaries",
+    "poetic_meter",
+    "random_assignment",
+    "sound_resonance"
+  ],
+  "input_sha256": "461244816f1b99068f79c9e989105bfce0225fa348632d9f3fa73bee94c3cbdc",
+  "limitations": "Authors saw the examples and labels; not an independent blind holdout. Family boundaries require human review.",
+  "policy": "Do not unseal for tuning. Independent reviewer should hold the private key and authorize one final evaluation.",
+  "rows": 24,
+  "status": "sealed_author_generated_pending_independent_review",
+  "version": "4.0.0"
+}

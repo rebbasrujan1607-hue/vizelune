@@ -1,0 +1,24 @@
+{"id": "holdout_01", "family": "plate_boundaries", "source": "At a divergent boundary, plates move apart and new crust can form.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_02", "family": "plate_boundaries", "source": "At a transform boundary, plates slide past each other.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_03", "family": "photosynthesis", "source": "Plants use light energy to build sugars from carbon dioxide and water.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_04", "family": "photosynthesis", "source": "First light is absorbed by pigments, then chemical reactions use the captured energy.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_05", "family": "poetic_meter", "source": "An iamb has an unstressed syllable followed by a stressed syllable.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_06", "family": "poetic_meter", "source": "An iamb rises from unstressed to stressed; a trochee reverses that pattern.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_07", "family": "map_scale", "source": "A scale of 1 to 100 means one unit on the map represents 100 units on the ground.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_08", "family": "map_scale", "source": "A map length of 3 cm at a scale of 1 to 200 represents 600 cm.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_09", "family": "passive_voice", "source": "In passive voice, the grammatical subject receives the action.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_10", "family": "passive_voice", "source": "The active sentence names the doer as subject; the passive sentence makes the receiver the subject.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_11", "family": "meiosis", "source": "Meiosis involves two divisions that can produce four haploid cells.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_12", "family": "meiosis", "source": "During the first meiotic division, homologous chromosomes separate.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_13", "family": "sound_resonance", "source": "Resonance occurs when a system responds strongly near one of its natural frequencies.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_14", "family": "sound_resonance", "source": "A tuning fork vibrates most strongly when driven near its natural frequency.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_15", "family": "image_compression", "source": "Lossless compression preserves the original data; lossy compression can discard detail.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_16", "family": "image_compression", "source": "Run length encoding stores a repeated value and its count, then reconstructs the run.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_17", "family": "random_assignment", "source": "Random assignment places participants into groups by chance.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_18", "family": "random_assignment", "source": "Assign each participant a number, then use a random draw to choose a group.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_19", "family": "accessible_images", "source": "Alternative text conveys the purpose of an informative image to people who cannot see it.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_20", "family": "accessible_images", "source": "A decorative image can use empty alternative text; an informative image needs a meaningful description.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_21", "family": "musical_intervals", "source": "An octave spans eight letter names when both endpoints are counted.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_22", "family": "musical_intervals", "source": "C to E is a third because the letter names C, D and E are counted.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_23", "family": "fiscal_budget", "source": "A budget records planned income and spending over a period.", "provenance": "original_synthetic", "license": "CC0-1.0"}
+{"id": "holdout_24", "family": "fiscal_budget", "source": "Subtract planned spending of 80 from income of 100 to obtain a surplus of 20.", "provenance": "original_synthetic", "license": "CC0-1.0"}

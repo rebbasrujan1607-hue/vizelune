@@ -1,0 +1,156 @@
+{
+  "search": {
+    "sha256": "7bafb96f06fc449e8dcd1a162db29a340e4faa953aa0faff291d39fa56c7aee4",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "duration": "40.200000",
+        "nb_frames": "603"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "40.200000",
+        "nb_frames": "944"
+      }
+    ],
+    "audio_rms_pcm16": 4201.06,
+    "decoded": {
+      "states_checked": 10,
+      "pixel_checks": 104,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 10,
+        "semantic_outcome_verified": false
+      }
+    ]
+  },
+  "ordering": {
+    "sha256": "acbfb6bb5a3c19b9b6192efc055fe3098c76149f584c25b02d3f4b43cfa8dfe1",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "duration": "124.533333",
+        "nb_frames": "1868"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "124.533333",
+        "nb_frames": "2920"
+      }
+    ],
+    "audio_rms_pcm16": 4254.46,
+    "decoded": {
+      "states_checked": 32,
+      "pixel_checks": 396,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 32,
+        "semantic_outcome_verified": false
+      },
+      {
+        "objective": "obj_1",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 32,
+        "semantic_outcome_verified": false
+      }
+    ]
+  },
+  "queue": {
+    "sha256": "bf6d2f15f23b00e759be6b800a2c966fe61e21ac7c9e94d112268c3321607951",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "duration": "63.266667",
+        "nb_frames": "949"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "63.266667",
+        "nb_frames": "1484"
+      }
+    ],
+    "audio_rms_pcm16": 4326.11,
+    "decoded": {
+      "states_checked": 13,
+      "pixel_checks": 129,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 13,
+        "semantic_outcome_verified": false
+      }
+    ]
+  },
+  "arithmetic": {
+    "unresolved": "Unresolved requirements: sequence method and visualization required"
+  },
+  "doubling": {
+    "sha256": "335b2f3b1f57af923c55b02bd8a8c2e5bcf398a4dcb7ebeab56a3d8f35fe0e23",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "15/1",
+        "duration": "80.066667",
+        "nb_frames": "1201"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "80.066667",
+        "nb_frames": "1878"
+      }
+    ],
+    "audio_rms_pcm16": 4487.41,
+    "decoded": {
+      "states_checked": 13,
+      "pixel_checks": 156,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 13,
+        "semantic_outcome_verified": false
+      }
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # VEIM V1.0 foundation (experimental)
 
+The latest [reliability experiment](reliability_v4.md) adds bounded semantic
+planning, deterministic compilation, review and holdout packages, narrated
+trace lessons and an untrained adapter compatibility probe.
+
 For the subsequent isolated smoke model and expanded dataset, see
 [dataset engineering and baseline training](dataset_training_v2.md). The
 subsequent [pretrained benchmark and trace work](pretrained_v3.md) evaluates

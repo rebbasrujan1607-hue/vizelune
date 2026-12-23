@@ -133,6 +133,7 @@ See [contract specifications](docs/contracts/SPECIFICATIONS.md) for bundle valid
 - Phase 4: completed and approved at experimental maturity; see [engine experiments](docs/engines/README.md) and [verification](docs/engines/verification.md).
 - Phase 5: completed and approved for closure; see [Decision Engine](docs/decision/README.md) and [evaluation](docs/decision/evaluation.md).
 - Phase 6: completed and approved at experimental maturity; see [orchestration guide](docs/orchestration/README.md).
+- VEIM reliability work remains experimental and local only; see the [reliability report](docs/veim/reliability_v4.md).
 - Phase 7: offline provider infrastructure implemented for review; live inference requires separate authorization. See [AI infrastructure](docs/ai/README.md).
 - Phase 8: internal Intelligence Core planning and offline verification implemented for review. See [Intelligence Core](docs/intelligence/README.md).
 - Phase 9: local multimedia pipeline implemented and verified for supported examples; final developer review pending. See [pipeline verification](docs/generation/README.md).

@@ -1,0 +1,1731 @@
+{
+  "search": {
+    "id": "search",
+    "frames": 603,
+    "fps": 15,
+    "seconds": 40.2,
+    "sha256": "7bafb96f06fc449e8dcd1a162db29a340e4faa953aa0faff291d39fa56c7aee4",
+    "validation": {
+      "states_checked": 10,
+      "pixel_checks": 104,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "semantic_plan": {
+      "understanding": {
+        "intent": "content",
+        "category": "definition",
+        "concepts": [
+          "Sequential search checks each item against a target until it finds a match or reaches the end without a result."
+        ],
+        "misconceptions": [],
+        "unresolved": []
+      },
+      "pedagogy": [
+        {
+          "concept": 0,
+          "outcome": "Witness element-by-element scan: 8\u21922\u21926\u21924; each fails match with target 11; sequence ends with no match",
+          "method": "sequence",
+          "visual": "sequence",
+          "prerequisites": [],
+          "capabilities": [
+            "screen_content"
+          ],
+          "example": null
+        }
+      ]
+    },
+    "semantic_checks": [
+      {
+        "criterion": "instruction_repetition",
+        "state": "partial",
+        "evidence": [
+          "Exact instruction overlap only."
+        ]
+      },
+      {
+        "criterion": "objective_coverage",
+        "state": "partial",
+        "evidence": [
+          "Unlinked source fragments: 0; sentence linkage does not establish semantic completeness."
+        ]
+      },
+      {
+        "criterion": "capabilities",
+        "state": "partial",
+        "evidence": [
+          "Missing requested: none; runtime preparation still required."
+        ]
+      },
+      {
+        "criterion": "prerequisites",
+        "state": "passed",
+        "evidence": [
+          "Compiler enforces earlier references and acyclic graph."
+        ]
+      },
+      {
+        "criterion": "worked_examples",
+        "state": "unverified",
+        "evidence": [
+          "Exact source evidence only."
+        ]
+      },
+      {
+        "criterion": "contradictions",
+        "state": "unverified",
+        "evidence": [
+          "Only direct simple oppositions are checked."
+        ]
+      },
+      {
+        "criterion": "factual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Source linkage does not establish factual truth."
+        ]
+      },
+      {
+        "criterion": "visual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Requires prepared and independently decoded state evidence."
+        ]
+      },
+      {
+        "criterion": "educational_effectiveness",
+        "state": "unverified",
+        "evidence": [
+          "Requires independent learner evaluation."
+        ]
+      }
+    ],
+    "objective_evidence": [
+      {
+        "id": "obj_0",
+        "outcome": "Witness element-by-element scan: 8\u21922\u21926\u21924; each fails match with target 11; sequence ends with no match",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 111,
+            "kind": "content"
+          }
+        ],
+        "method": "sequence",
+        "visualization": "sequence",
+        "animation": "unknown",
+        "worked_example": null,
+        "prerequisites": [],
+        "required_capabilities": [
+          "screen_content"
+        ],
+        "correctness_evidence": [],
+        "confidence": "low"
+      }
+    ],
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 10,
+        "semantic_outcome_verified": false
+      }
+    ],
+    "narration": [
+      "Follow the sequence of changes. Sequential search checks each item against a target until it finds a match or reaches the end without a result. Start with the supplied values.",
+      "Move i to position 0.",
+      "Compare the values: 8 is less than 11.",
+      "Move i to position 1.",
+      "Compare the values: 2 is less than 11.",
+      "Move i to position 2.",
+      "Compare the values: 6 is less than 11.",
+      "Move i to position 3.",
+      "Compare the values: 4 is less than 11.",
+      "Inspect the value at the current position. The final values are 8, 2, 6, 4."
+    ],
+    "trace": {
+      "version": "1.0.0",
+      "title": "Linear Search",
+      "elements": [
+        {
+          "id": "item_0",
+          "value": 8
+        },
+        {
+          "id": "item_1",
+          "value": 2
+        },
+        {
+          "id": "item_2",
+          "value": 6
+        },
+        {
+          "id": "item_3",
+          "value": 4
+        }
+      ],
+      "pointers": {
+        "i": 0
+      },
+      "source_lines": [
+        "for i in range(len(items)):",
+        "    if items[i] == target:",
+        "        return i",
+        "return None"
+      ],
+      "steps": [
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            0
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 1,
+          "indices": [
+            0
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": true,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            1
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 1,
+          "indices": [
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": true,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            2
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 1,
+          "indices": [
+            2
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": true,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            3
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 1,
+          "indices": [
+            3
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": true,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "highlight",
+          "line": 3,
+          "indices": [],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        }
+      ],
+      "target": 11,
+      "inactive_state": "inactive",
+      "defined_prefix": null
+    },
+    "offset_frames": [
+      0,
+      169,
+      201,
+      253,
+      285,
+      335,
+      366,
+      419,
+      451,
+      503
+    ]
+  },
+  "ordering": {
+    "id": "ordering",
+    "frames": 1868,
+    "fps": 15,
+    "seconds": 124.53333333333333,
+    "sha256": "acbfb6bb5a3c19b9b6192efc055fe3098c76149f584c25b02d3f4b43cfa8dfe1",
+    "validation": {
+      "states_checked": 32,
+      "pixel_checks": 396,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "semantic_plan": {
+      "understanding": {
+        "intent": "content",
+        "category": "definition",
+        "concepts": [
+          "In each selection sort pass, the smallest remaining item is swapped into the next sorted position, growing the sorted prefix."
+        ],
+        "misconceptions": [],
+        "unresolved": []
+      },
+      "pedagogy": [
+        {
+          "concept": 0,
+          "outcome": "In selection sort pass 1, the smallest value 2 is found and swapped with 6, growing the sorted prefix to [2, 6, 7, 3]",
+          "method": "sequence",
+          "visual": "sequence",
+          "prerequisites": [],
+          "capabilities": [
+            "screen_content"
+          ],
+          "example": null
+        },
+        {
+          "concept": 0,
+          "outcome": "In selection sort pass 2, the next smallest 3 is found and swapped with 7, growing the sorted prefix to [2, 3, 6, 7]",
+          "method": "sequence",
+          "visual": "sequence",
+          "prerequisites": [
+            0
+          ],
+          "capabilities": [
+            "screen_content"
+          ],
+          "example": null
+        }
+      ]
+    },
+    "semantic_checks": [
+      {
+        "criterion": "instruction_repetition",
+        "state": "partial",
+        "evidence": [
+          "Exact instruction overlap only."
+        ]
+      },
+      {
+        "criterion": "objective_coverage",
+        "state": "partial",
+        "evidence": [
+          "Unlinked source fragments: 0; sentence linkage does not establish semantic completeness."
+        ]
+      },
+      {
+        "criterion": "capabilities",
+        "state": "partial",
+        "evidence": [
+          "Missing requested: none; runtime preparation still required."
+        ]
+      },
+      {
+        "criterion": "prerequisites",
+        "state": "passed",
+        "evidence": [
+          "Compiler enforces earlier references and acyclic graph."
+        ]
+      },
+      {
+        "criterion": "worked_examples",
+        "state": "unverified",
+        "evidence": [
+          "Exact source evidence only."
+        ]
+      },
+      {
+        "criterion": "contradictions",
+        "state": "unverified",
+        "evidence": [
+          "Only direct simple oppositions are checked."
+        ]
+      },
+      {
+        "criterion": "factual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Source linkage does not establish factual truth."
+        ]
+      },
+      {
+        "criterion": "visual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Requires prepared and independently decoded state evidence."
+        ]
+      },
+      {
+        "criterion": "educational_effectiveness",
+        "state": "unverified",
+        "evidence": [
+          "Requires independent learner evaluation."
+        ]
+      }
+    ],
+    "objective_evidence": [
+      {
+        "id": "obj_0",
+        "outcome": "In selection sort pass 1, the smallest value 2 is found and swapped with 6, growing the sorted prefix to [2, 6, 7, 3]",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 125,
+            "kind": "content"
+          }
+        ],
+        "method": "sequence",
+        "visualization": "sequence",
+        "animation": "unknown",
+        "worked_example": null,
+        "prerequisites": [],
+        "required_capabilities": [
+          "screen_content"
+        ],
+        "correctness_evidence": [],
+        "confidence": "low"
+      },
+      {
+        "id": "obj_1",
+        "outcome": "In selection sort pass 2, the next smallest 3 is found and swapped with 7, growing the sorted prefix to [2, 3, 6, 7]",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 125,
+            "kind": "content"
+          }
+        ],
+        "method": "sequence",
+        "visualization": "sequence",
+        "animation": "unknown",
+        "worked_example": null,
+        "prerequisites": [
+          "obj_0"
+        ],
+        "required_capabilities": [
+          "screen_content"
+        ],
+        "correctness_evidence": [],
+        "confidence": "low"
+      }
+    ],
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 32,
+        "semantic_outcome_verified": false
+      },
+      {
+        "objective": "obj_1",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 32,
+        "semantic_outcome_verified": false
+      }
+    ],
+    "narration": [
+      "Follow the sequence of changes. In each selection sort pass, the smallest remaining item is swapped into the next sorted position, growing the sorted prefix. Start with the supplied values.",
+      "Move i to position 0.",
+      "Move m to position 0.",
+      "The active range is now positions 0 to 4 (end excluded). Positions before the range are now in the sorted prefix.",
+      "Move j to position 1.",
+      "Compare the values: 2 is less than 6.",
+      "Move m to position 1.",
+      "Move j to position 2.",
+      "Compare the values: 7 is greater than 2.",
+      "Move j to position 3.",
+      "Compare the values: 3 is greater than 2.",
+      "Swap positions 0 and 1 to move the selected value.",
+      "Move i to position 1.",
+      "Move m to position 1.",
+      "The active range is now positions 1 to 4 (end excluded). Positions before the range are now in the sorted prefix.",
+      "Move j to position 2.",
+      "Compare the values: 7 is greater than 6.",
+      "Move j to position 3.",
+      "Compare the values: 3 is less than 6.",
+      "Move m to position 3.",
+      "Swap positions 1 and 3 to move the selected value.",
+      "Move i to position 2.",
+      "Move m to position 2.",
+      "The active range is now positions 2 to 4 (end excluded). Positions before the range are now in the sorted prefix.",
+      "Move j to position 3.",
+      "Compare the values: 6 is less than 7.",
+      "Move m to position 3.",
+      "Swap positions 2 and 3 to move the selected value.",
+      "Move i to position 3.",
+      "Move m to position 3.",
+      "The active range is now positions 3 to 4 (end excluded). Positions before the range are now in the sorted prefix.",
+      "The active range is now positions 4 to 4 (end excluded). Positions before the range are now in the sorted prefix. The final values are 2, 3, 6, 7."
+    ],
+    "trace": {
+      "version": "1.0.0",
+      "title": "Selection Order",
+      "elements": [
+        {
+          "id": "item_0",
+          "value": 6
+        },
+        {
+          "id": "item_1",
+          "value": 2
+        },
+        {
+          "id": "item_2",
+          "value": 7
+        },
+        {
+          "id": "item_3",
+          "value": 3
+        }
+      ],
+      "pointers": {
+        "i": 0,
+        "j": 0,
+        "m": 0
+      },
+      "source_lines": [
+        "for i in range(len(items)):",
+        "    m = i",
+        "    for j in range(i + 1, len(items)):",
+        "        if items[j] < items[m]:",
+        "            m = j",
+        "    items[i], items[m] = items[m], items[i]"
+      ],
+      "steps": [
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            0
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            0
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            0,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 2,
+          "indices": [
+            1
+          ],
+          "pointer": "j",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 3,
+          "indices": [
+            1,
+            0
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 4,
+          "indices": [
+            1
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 2,
+          "indices": [
+            2
+          ],
+          "pointer": "j",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 3,
+          "indices": [
+            2,
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "greater",
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 2,
+          "indices": [
+            3
+          ],
+          "pointer": "j",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 3,
+          "indices": [
+            3,
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "greater",
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "swap",
+          "line": 5,
+          "indices": [
+            0,
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            1
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            1
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            1,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 2,
+          "indices": [
+            2
+          ],
+          "pointer": "j",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 3,
+          "indices": [
+            2,
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "greater",
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 2,
+          "indices": [
+            3
+          ],
+          "pointer": "j",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 3,
+          "indices": [
+            3,
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 4,
+          "indices": [
+            3
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "swap",
+          "line": 5,
+          "indices": [
+            1,
+            3
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            2
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            2
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            2,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 2,
+          "indices": [
+            3
+          ],
+          "pointer": "j",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "compare",
+          "line": 3,
+          "indices": [
+            3,
+            2
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": "less",
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 4,
+          "indices": [
+            3
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "swap",
+          "line": 5,
+          "indices": [
+            2,
+            3
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 0,
+          "indices": [
+            3
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            3
+          ],
+          "pointer": "m",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            3,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 0,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            4,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        }
+      ],
+      "target": null,
+      "inactive_state": "sorted",
+      "defined_prefix": null
+    },
+    "offset_frames": [
+      0,
+      193,
+      225,
+      257,
+      375,
+      408,
+      458,
+      490,
+      522,
+      576,
+      608,
+      659,
+      719,
+      751,
+      783,
+      900,
+      932,
+      987,
+      1019,
+      1070,
+      1102,
+      1160,
+      1191,
+      1222,
+      1338,
+      1370,
+      1422,
+      1454,
+      1512,
+      1544,
+      1576,
+      1693
+    ]
+  },
+  "queue": {
+    "id": "queue",
+    "frames": 949,
+    "fps": 15,
+    "seconds": 63.266666666666666,
+    "sha256": "bf6d2f15f23b00e759be6b800a2c966fe61e21ac7c9e94d112268c3321607951",
+    "validation": {
+      "states_checked": 13,
+      "pixel_checks": 129,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "semantic_plan": {
+      "understanding": {
+        "intent": "content",
+        "category": "definition",
+        "concepts": [
+          "A queue removes items in the order they were added, advancing the front after each removal."
+        ],
+        "misconceptions": [],
+        "unresolved": []
+      },
+      "pedagogy": [
+        {
+          "concept": 0,
+          "outcome": "Observe queue removing item 5 first, then 1, then 8, then 3 in addition order",
+          "method": "sequence",
+          "visual": "sequence",
+          "prerequisites": [],
+          "capabilities": [
+            "screen_content"
+          ],
+          "example": null
+        }
+      ]
+    },
+    "semantic_checks": [
+      {
+        "criterion": "instruction_repetition",
+        "state": "partial",
+        "evidence": [
+          "Exact instruction overlap only."
+        ]
+      },
+      {
+        "criterion": "objective_coverage",
+        "state": "partial",
+        "evidence": [
+          "Unlinked source fragments: 0; sentence linkage does not establish semantic completeness."
+        ]
+      },
+      {
+        "criterion": "capabilities",
+        "state": "partial",
+        "evidence": [
+          "Missing requested: none; runtime preparation still required."
+        ]
+      },
+      {
+        "criterion": "prerequisites",
+        "state": "passed",
+        "evidence": [
+          "Compiler enforces earlier references and acyclic graph."
+        ]
+      },
+      {
+        "criterion": "worked_examples",
+        "state": "unverified",
+        "evidence": [
+          "Exact source evidence only."
+        ]
+      },
+      {
+        "criterion": "contradictions",
+        "state": "unverified",
+        "evidence": [
+          "Only direct simple oppositions are checked."
+        ]
+      },
+      {
+        "criterion": "factual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Source linkage does not establish factual truth."
+        ]
+      },
+      {
+        "criterion": "visual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Requires prepared and independently decoded state evidence."
+        ]
+      },
+      {
+        "criterion": "educational_effectiveness",
+        "state": "unverified",
+        "evidence": [
+          "Requires independent learner evaluation."
+        ]
+      }
+    ],
+    "objective_evidence": [
+      {
+        "id": "obj_0",
+        "outcome": "Observe queue removing item 5 first, then 1, then 8, then 3 in addition order",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 91,
+            "kind": "content"
+          }
+        ],
+        "method": "sequence",
+        "visualization": "sequence",
+        "animation": "unknown",
+        "worked_example": null,
+        "prerequisites": [],
+        "required_capabilities": [
+          "screen_content"
+        ],
+        "correctness_evidence": [],
+        "confidence": "low"
+      }
+    ],
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 13,
+        "semantic_outcome_verified": false
+      }
+    ],
+    "narration": [
+      "Follow the sequence of changes. A queue removes items in the order they were added, advancing the front after each removal. Start with the supplied values.",
+      "Inspect the value at the current position.",
+      "The active range is now positions 1 to 4 (end excluded). Positions before the range have been consumed.",
+      "Move front to position 1.",
+      "Inspect the value at the current position.",
+      "The active range is now positions 2 to 4 (end excluded). Positions before the range have been consumed.",
+      "Move front to position 2.",
+      "Inspect the value at the current position.",
+      "The active range is now positions 3 to 4 (end excluded). Positions before the range have been consumed.",
+      "Move front to position 3.",
+      "Inspect the value at the current position.",
+      "The active range is now positions 4 to 4 (end excluded). Positions before the range have been consumed.",
+      "Move front to position 4. The final values are 5, 1, 8, 3."
+    ],
+    "trace": {
+      "version": "1.0.0",
+      "title": "Consume Queue",
+      "elements": [
+        {
+          "id": "item_0",
+          "value": 5
+        },
+        {
+          "id": "item_1",
+          "value": 1
+        },
+        {
+          "id": "item_2",
+          "value": 8
+        },
+        {
+          "id": "item_3",
+          "value": 3
+        }
+      ],
+      "pointers": {
+        "front": 0
+      },
+      "source_lines": [
+        "front = 0",
+        "while front < len(items):",
+        "    item = items[front]",
+        "    front += 1"
+      ],
+      "steps": [
+        {
+          "op": "highlight",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 3,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            1,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 3,
+          "indices": [
+            1
+          ],
+          "pointer": "front",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "highlight",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 3,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            2,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 3,
+          "indices": [
+            2
+          ],
+          "pointer": "front",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "highlight",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 3,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            3,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 3,
+          "indices": [
+            3
+          ],
+          "pointer": "front",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "highlight",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "range",
+          "line": 3,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            4,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 3,
+          "indices": [
+            4
+          ],
+          "pointer": "front",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        }
+      ],
+      "target": null,
+      "inactive_state": "consumed",
+      "defined_prefix": null
+    },
+    "offset_frames": [
+      0,
+      153,
+      198,
+      304,
+      338,
+      383,
+      488,
+      522,
+      567,
+      674,
+      708,
+      753,
+      859
+    ]
+  },
+  "arithmetic": {
+    "unresolved": "Unresolved requirements: sequence method and visualization required"
+  },
+  "doubling": {
+    "id": "doubling",
+    "frames": 1201,
+    "fps": 15,
+    "seconds": 80.06666666666666,
+    "sha256": "335b2f3b1f57af923c55b02bd8a8c2e5bcf398a4dcb7ebeab56a3d8f35fe0e23",
+    "validation": {
+      "states_checked": 13,
+      "pixel_checks": 156,
+      "scope": "identity, active range, source highlight, pointer, comparison and found markers"
+    },
+    "semantic_plan": {
+      "understanding": {
+        "intent": "content",
+        "category": "definition",
+        "concepts": [
+          "In an idealized doubling model each step multiplies the previous quantity by two, so starting with 2 gives 4 next."
+        ],
+        "misconceptions": [],
+        "unresolved": []
+      },
+      "pedagogy": [
+        {
+          "concept": 0,
+          "outcome": "Observe the sequence: 2 \u2192 4 \u2192 8 \u2192 16 \u2192 32; each transition doubles the prior value due to multiplicative growth by 2",
+          "method": "sequence",
+          "visual": "sequence",
+          "prerequisites": [],
+          "capabilities": [
+            "screen_content"
+          ],
+          "example": null
+        }
+      ]
+    },
+    "semantic_checks": [
+      {
+        "criterion": "instruction_repetition",
+        "state": "partial",
+        "evidence": [
+          "Exact instruction overlap only."
+        ]
+      },
+      {
+        "criterion": "objective_coverage",
+        "state": "partial",
+        "evidence": [
+          "Unlinked source fragments: 0; sentence linkage does not establish semantic completeness."
+        ]
+      },
+      {
+        "criterion": "capabilities",
+        "state": "partial",
+        "evidence": [
+          "Missing requested: none; runtime preparation still required."
+        ]
+      },
+      {
+        "criterion": "prerequisites",
+        "state": "passed",
+        "evidence": [
+          "Compiler enforces earlier references and acyclic graph."
+        ]
+      },
+      {
+        "criterion": "worked_examples",
+        "state": "unverified",
+        "evidence": [
+          "Exact source evidence only."
+        ]
+      },
+      {
+        "criterion": "contradictions",
+        "state": "unverified",
+        "evidence": [
+          "Only direct simple oppositions are checked."
+        ]
+      },
+      {
+        "criterion": "factual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Source linkage does not establish factual truth."
+        ]
+      },
+      {
+        "criterion": "visual_correctness",
+        "state": "unverified",
+        "evidence": [
+          "Requires prepared and independently decoded state evidence."
+        ]
+      },
+      {
+        "criterion": "educational_effectiveness",
+        "state": "unverified",
+        "evidence": [
+          "Requires independent learner evaluation."
+        ]
+      }
+    ],
+    "objective_evidence": [
+      {
+        "id": "obj_0",
+        "outcome": "Observe the sequence: 2 \u2192 4 \u2192 8 \u2192 16 \u2192 32; each transition doubles the prior value due to multiplicative growth by 2",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 114,
+            "kind": "content"
+          }
+        ],
+        "method": "sequence",
+        "visualization": "sequence",
+        "animation": "unknown",
+        "worked_example": null,
+        "prerequisites": [],
+        "required_capabilities": [
+          "screen_content"
+        ],
+        "correctness_evidence": [],
+        "confidence": "low"
+      }
+    ],
+    "objective_coverage": [
+      {
+        "objective": "obj_0",
+        "method": "sequence",
+        "sequence_state_evidence": true,
+        "event_boundaries_checked": 13,
+        "semantic_outcome_verified": false
+      }
+    ],
+    "narration": [
+      "Follow the sequence of changes. In an idealized doubling model each step multiplies the previous quantity by two, so starting with 2 gives 4 next. Start with the supplied values.",
+      "Move i to position 1.",
+      "Multiply the value at position 0 by 2 to obtain 4 at position 1.",
+      "The active range is now positions 0 to 2 (end excluded). Only these positions are currently available for the next step.",
+      "Move i to position 2.",
+      "Multiply the value at position 1 by 2 to obtain 8 at position 2.",
+      "The active range is now positions 0 to 3 (end excluded). Only these positions are currently available for the next step.",
+      "Move i to position 3.",
+      "Multiply the value at position 2 by 2 to obtain 16 at position 3.",
+      "The active range is now positions 0 to 4 (end excluded). Only these positions are currently available for the next step.",
+      "Move i to position 4.",
+      "Multiply the value at position 3 by 2 to obtain 32 at position 4.",
+      "The active range is now positions 0 to 5 (end excluded). Only these positions are currently available for the next step. The final values are 2, 4, 8, 16, 32."
+    ],
+    "trace": {
+      "version": "1.0.0",
+      "title": "Multiplicative Sequence",
+      "elements": [
+        {
+          "id": "item_0",
+          "value": 2
+        },
+        {
+          "id": "item_1",
+          "value": 0
+        },
+        {
+          "id": "item_2",
+          "value": 0
+        },
+        {
+          "id": "item_3",
+          "value": 0
+        },
+        {
+          "id": "item_4",
+          "value": 0
+        }
+      ],
+      "pointers": {
+        "i": 0
+      },
+      "source_lines": [
+        "values[0] = seed",
+        "for i in range(1, terms):",
+        "    values[i] = values[i-1] * 2"
+      ],
+      "steps": [
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            1
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "derive",
+          "line": 2,
+          "indices": [
+            1,
+            0
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": "multiply",
+          "operand": 2
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            0,
+            2
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            2
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "derive",
+          "line": 2,
+          "indices": [
+            2,
+            1
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": "multiply",
+          "operand": 2
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            0,
+            3
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            3
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "derive",
+          "line": 2,
+          "indices": [
+            3,
+            2
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": "multiply",
+          "operand": 2
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            0,
+            4
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "move",
+          "line": 1,
+          "indices": [
+            4
+          ],
+          "pointer": "i",
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        },
+        {
+          "op": "derive",
+          "line": 2,
+          "indices": [
+            4,
+            3
+          ],
+          "pointer": null,
+          "bounds": null,
+          "result": null,
+          "external": false,
+          "arithmetic": "multiply",
+          "operand": 2
+        },
+        {
+          "op": "range",
+          "line": 2,
+          "indices": [],
+          "pointer": null,
+          "bounds": [
+            0,
+            5
+          ],
+          "result": null,
+          "external": false,
+          "arithmetic": null,
+          "operand": null
+        }
+      ],
+      "target": null,
+      "inactive_state": "inactive",
+      "defined_prefix": 1
+    },
+    "offset_frames": [
+      0,
+      184,
+      216,
+      294,
+      419,
+      450,
+      526,
+      652,
+      684,
+      764,
+      890,
+      920,
+      1000
+    ]
+  }
+}

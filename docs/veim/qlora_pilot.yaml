@@ -1,0 +1,22 @@
+# Draft only. No training is authorized. The data path deliberately does not exist.
+model: storage/veim/models/qwen3-4b-2507-4bit
+data: storage/veim/INDEPENDENTLY_REVIEWED_DATA_REQUIRED
+train: false
+fine_tune_type: lora
+seed: 42
+num_layers: 4
+batch_size: 1
+max_seq_length: 1024
+grad_checkpoint: true
+mask_prompt: true
+learning_rate: 0.00001
+iters: 100
+steps_per_eval: 25
+save_every: 25
+adapter_path: storage/veim/pilot_new_adapter
+trust_remote_code: false
+lora_parameters:
+  rank: 8
+  dropout: 0.0
+  scale: 20.0
+  keys: [self_attn.q_proj, self_attn.v_proj]

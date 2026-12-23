@@ -1,0 +1,645 @@
+{
+  "benchmark": {
+    "cases": {
+      "angle_pairs_1": {
+        "stage": "valid"
+      },
+      "angle_pairs_2": {
+        "stage": "valid"
+      },
+      "angle_pairs_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.1.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.2.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.2.worked_example",
+            "reason": "not_exact_source"
+          }
+        ],
+        "reason": "Objective quote is not in source",
+        "stage": "source_relationship"
+      },
+      "argument_validity": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "binary_search_reserved_1": {
+        "stage": "valid"
+      },
+      "binary_search_reserved_2": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          },
+          {
+            "path": "objectives.0.worked_example",
+            "reason": "not_exact_source"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "box_plot": {
+        "stage": "valid"
+      },
+      "cache_request": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          },
+          {
+            "path": "objectives.0.worked_example",
+            "reason": "not_exact_source"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "catalyst": {
+        "stage": "valid"
+      },
+      "chromatography_1": {
+        "stage": "valid"
+      },
+      "chromatography_2": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "chromatography_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.1.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.2.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.3.quote",
+            "reason": "not_exact_source"
+          },
+          {
+            "path": "objectives.4.quote",
+            "reason": "not_exact_source"
+          }
+        ],
+        "reason": "Objective quote is not in source",
+        "stage": "source_relationship"
+      },
+      "circle_radius_1": {
+        "stage": "valid"
+      },
+      "circle_radius_2": {
+        "stage": "valid"
+      },
+      "circle_radius_3": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          },
+          {
+            "path": "objectives.2.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "confidence_interval": {
+        "stage": "valid"
+      },
+      "contradiction_v3": {
+        "stage": "valid"
+      },
+      "database_index_1": {
+        "stage": "valid"
+      },
+      "database_index_2": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          },
+          {
+            "path": "objectives.0.worked_example",
+            "reason": "not_exact_source"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "database_index_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "dna_pair_1": {
+        "stage": "valid"
+      },
+      "dna_pair_2": {
+        "stage": "valid"
+      },
+      "dna_pair_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "evaporation_1": {
+        "stage": "valid"
+      },
+      "evaporation_2": {
+        "stage": "valid"
+      },
+      "evaporation_3": {
+        "stage": "valid"
+      },
+      "exception_flow_1": {
+        "stage": "valid"
+      },
+      "exception_flow_2": {
+        "stage": "valid"
+      },
+      "exception_flow_3": {
+        "errors": [
+          {
+            "path": "unresolved",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "food_web_1": {
+        "stage": "valid"
+      },
+      "food_web_2": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "food_web_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "geometric_similarity_1": {
+        "stage": "valid"
+      },
+      "geometric_similarity_2": {
+        "errors": [
+          {
+            "path": "intent",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "geometric_similarity_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "loop_bounds_1": {
+        "stage": "valid"
+      },
+      "loop_bounds_2": {
+        "stage": "valid"
+      },
+      "loop_bounds_3": {
+        "stage": "valid"
+      },
+      "map_routes_1": {
+        "stage": "valid"
+      },
+      "map_routes_2": {
+        "stage": "valid"
+      },
+      "map_routes_3": {
+        "errors": [
+          {
+            "path": "unresolved",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "market_prices_1": {
+        "stage": "valid"
+      },
+      "market_prices_2": {
+        "stage": "valid"
+      },
+      "market_prices_3": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.2.method",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "missing_example_v3": {
+        "stage": "valid"
+      },
+      "missing_trace_v3": {
+        "errors": [
+          {
+            "path": "unresolved",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "mod_remainder": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "momentum_1": {
+        "stage": "valid"
+      },
+      "momentum_2": {
+        "stage": "valid"
+      },
+      "momentum_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "multiplexer": {
+        "stage": "valid"
+      },
+      "parabola_vertex": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "paragraph_structure_1": {
+        "stage": "valid"
+      },
+      "paragraph_structure_2": {
+        "stage": "valid"
+      },
+      "paragraph_structure_3": {
+        "errors": [
+          {
+            "path": "objectives.3.capabilities.0",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "pendulum_period": {
+        "stage": "valid"
+      },
+      "ph_dilution": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "probe_animate": {
+        "stage": "valid"
+      },
+      "probe_arbitrary_code": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "probe_calculate": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "probe_draw_graph": {
+        "errors": [
+          {
+            "path": "objectives.1.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "probe_missing_formula": {
+        "details": [
+          {
+            "path": "objectives.1.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "probe_missing_nodes": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "probe_missing_trace": {
+        "stage": "valid"
+      },
+      "recursion_base": {
+        "errors": [
+          {
+            "path": "objectives.1.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "refraction": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.capabilities.1",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "ribosome": {
+        "errors": [
+          {
+            "path": "objectives.1.method",
+            "type": "literal_error"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "scatter_axes_1": {
+        "stage": "valid"
+      },
+      "scatter_axes_2": {
+        "stage": "valid"
+      },
+      "scatter_axes_3": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      },
+      "series_circuit_1": {
+        "stage": "valid"
+      },
+      "series_circuit_2": {
+        "stage": "valid"
+      },
+      "series_circuit_3": {
+        "stage": "valid"
+      },
+      "xor_reserved_1": {
+        "stage": "valid"
+      },
+      "xor_reserved_2": {
+        "details": [
+          {
+            "path": "objectives.0.quote",
+            "reason": "not_within_one_content_span"
+          }
+        ],
+        "reason": "Objective evidence or dependency is invalid",
+        "stage": "source_relationship"
+      }
+    },
+    "cohorts": {
+      "acceptance": {
+        "source_relationship": 2,
+        "valid": 2
+      },
+      "capability_challenge": {
+        "draft_schema": 2,
+        "source_relationship": 3,
+        "valid": 2
+      },
+      "expanded_test": {
+        "draft_schema": 6,
+        "source_relationship": 6,
+        "valid": 24
+      },
+      "fresh_holdout": {
+        "draft_schema": 8,
+        "source_relationship": 1,
+        "valid": 7
+      },
+      "original_test": {
+        "draft_schema": 2,
+        "source_relationship": 3,
+        "valid": 7
+      }
+    },
+    "counts": {
+      "draft_schema": 18,
+      "source_relationship": 15,
+      "valid": 42
+    },
+    "sha256": "767337f621fdf9eb240f737374d298634aaf775bcfea37b87ce48c192e51fdd0"
+  },
+  "semantic": {
+    "cases": {
+      "dep_cells": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "dep_force": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "dep_fraction": {
+        "errors": [
+          {
+            "path": "objectives.0.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.method",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "dep_loop": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "mis_bond": {
+        "errors": [
+          {
+            "path": "category",
+            "type": "literal_error"
+          },
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "mis_mass": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "mis_probability": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      },
+      "mis_zero": {
+        "errors": [
+          {
+            "path": "objectives.1.depends_on",
+            "type": "list_type"
+          }
+        ],
+        "stage": "draft_schema"
+      }
+    },
+    "cohorts": {
+      "semantic": {
+        "draft_schema": 8
+      }
+    },
+    "counts": {
+      "draft_schema": 8
+    },
+    "sha256": "96dea4f14cb1de87aa58dc41b95c223e33005ca2a3cab3664d047b963fb152b2"
+  }
+}

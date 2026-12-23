@@ -1,0 +1,62 @@
+{
+  "train": false,
+  "training_started": false,
+  "lengths": {
+    "train": {
+      "rows": 99,
+      "min": 307,
+      "median": 362,
+      "p95": 390,
+      "max": 406,
+      "over_1024": 0,
+      "no_completion_tokens": 0,
+      "prompt_prefix_mismatch": 0
+    },
+    "valid": {
+      "rows": 40,
+      "min": 306,
+      "median": 367,
+      "p95": 388,
+      "max": 394,
+      "over_1024": 0,
+      "no_completion_tokens": 0,
+      "prompt_prefix_mismatch": 0
+    }
+  },
+  "semantic_preview_lengths_mapping_clean": {
+    "rows": 139,
+    "min": 402,
+    "median": 462,
+    "p95": 478,
+    "max": 484,
+    "over_1024": 0,
+    "no_completion_tokens": 0,
+    "prompt_prefix_mismatch": 0
+  },
+  "untrained_adapter": {
+    "tensors": 16,
+    "parameters": 327680,
+    "bytes": 1310720,
+    "peak_mlx_gb": 2.26600468,
+    "keys": [
+      "model.layers.32.self_attn.q_proj.lora_a",
+      "model.layers.32.self_attn.q_proj.lora_b",
+      "model.layers.32.self_attn.v_proj.lora_a",
+      "model.layers.32.self_attn.v_proj.lora_b",
+      "model.layers.33.self_attn.q_proj.lora_a",
+      "model.layers.33.self_attn.q_proj.lora_b",
+      "model.layers.33.self_attn.v_proj.lora_a",
+      "model.layers.33.self_attn.v_proj.lora_b",
+      "model.layers.34.self_attn.q_proj.lora_a",
+      "model.layers.34.self_attn.q_proj.lora_b",
+      "model.layers.34.self_attn.v_proj.lora_a",
+      "model.layers.34.self_attn.v_proj.lora_b",
+      "model.layers.35.self_attn.q_proj.lora_a",
+      "model.layers.35.self_attn.q_proj.lora_b",
+      "model.layers.35.self_attn.v_proj.lora_a",
+      "model.layers.35.self_attn.v_proj.lora_b"
+    ],
+    "saved": false
+  },
+  "scope": "CPU token lengths and prompt masks for final preview; separate untrained in-memory MLX attachment. Training peak memory unmeasured."
+}
