@@ -112,3 +112,4 @@ class IntelligencePlan(Model):
     review_passed: bool
     execution_ready: bool = False
     limitations: list[str] = Field(default_factory=list)
+    visual_planning: list[dict] = Field(default_factory=list)

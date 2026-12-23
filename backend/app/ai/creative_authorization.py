@@ -21,7 +21,7 @@ class CreativeGrant(Model):
     request_digest: str = Field(pattern=r"^[a-f0-9]{64}$")
     approval_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     max_request_nanos: int = Field(strict=True, gt=0, le=20_000_000)
-    variant: Literal["brief", "indexed", "universal"] = "brief"
+    variant: Literal["brief", "indexed", "universal", "generative"] = "brief"
 
 
 def source_digest(explanation, instructions):
@@ -51,7 +51,14 @@ def authorized_direction(data, snapshot):
                                                  direction_request, indexed_direction_request, universal_direction_request)
     from ..intelligence.general_direction import DirectorBrief, IndexedDirectorBrief
     from ..intelligence.universal_planner import UniversalDirectorBrief
-    if grant.variant == "universal":
+    if grant.variant == "generative":
+        from ..intelligence.creative_service import generative_direction_request
+        from ..intelligence.visual_intelligence import GenerativeDirectorBrief
+        if not grant.approval_id.startswith("universal_visual_") or grant.max_request_nanos > 5_000_000:
+            raise ValueError("Generative grant exceeds the proposed scope")
+        request, instructions = generative_direction_request(data, snapshot)
+        contract = GenerativeDirectorBrief
+    elif grant.variant == "universal":
         if not grant.approval_id.startswith("universal_visual_"):
             raise ValueError("Universal grant requires a phase scoped approval")
         request, contract, instructions = universal_direction_request(data, snapshot), UniversalDirectorBrief, UNIVERSAL_INSTRUCTIONS
@@ -70,6 +77,6 @@ def authorized_direction(data, snapshot):
     auth = SpendAuthorization(scope="cinematic_upgrade", approval_id=grant.approval_id,
         request_digest=grant.request_digest, max_request_nanos=grant.max_request_nanos)
     ledger = (Ledger(ledger_path, phase_budget=(("product_first_", "creative_closure_", "universal_visual_"), 20_000_000))
-              if grant.variant in ("indexed", "universal") else Ledger(ledger_path))
+              if grant.variant in ("indexed", "universal", "generative") else Ledger(ledger_path))
     service = SemanticService(ledger, live_enabled=True)
     return (service, auth, grant.variant) if grant.variant != "brief" else (service, auth)

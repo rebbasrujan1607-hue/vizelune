@@ -1,0 +1,118 @@
+{
+  "kind": "synthetic offline fixture, not model output",
+  "source": "A reservoir holds water. Water flows into a pipe.",
+  "plans": [
+    {
+      "proposal": {
+        "mode": "visual",
+        "required": true,
+        "reason": "demonstration",
+        "objects": [
+          {
+            "shape": "rectangle",
+            "label": "reservoir",
+            "x": 25,
+            "y": 42,
+            "w": 15,
+            "h": 15
+          },
+          {
+            "shape": "circle",
+            "label": "water",
+            "x": 72,
+            "y": 42,
+            "w": 12,
+            "h": 12
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1,
+            "directed": false,
+            "evidence": "A reservoir holds water."
+          }
+        ],
+        "actions": [
+          {
+            "target": 0,
+            "kind": "create",
+            "start": 0,
+            "end": 0.2
+          }
+        ],
+        "anchors": [
+          "A reservoir holds water."
+        ]
+      },
+      "preview": {
+        "preview_samples": 5,
+        "preview_size": [
+          480,
+          270
+        ],
+        "preview_corrections": 0,
+        "preview_issues": [],
+        "preview_scope": "geometry_only"
+      },
+      "frame": 80,
+      "image": "storage/visual_intelligence/offline-fixture/plan-1.png"
+    },
+    {
+      "proposal": {
+        "mode": "visual",
+        "required": true,
+        "reason": "demonstration",
+        "objects": [
+          {
+            "shape": "rectangle",
+            "label": "reservoir",
+            "x": 25,
+            "y": 42,
+            "w": 15,
+            "h": 15
+          },
+          {
+            "shape": "diamond",
+            "label": "water",
+            "x": 60,
+            "y": 68,
+            "w": 12,
+            "h": 12
+          }
+        ],
+        "links": [
+          {
+            "a": 0,
+            "b": 1,
+            "directed": false,
+            "evidence": "A reservoir holds water."
+          }
+        ],
+        "actions": [
+          {
+            "target": 0,
+            "kind": "create",
+            "start": 0,
+            "end": 0.2
+          }
+        ],
+        "anchors": [
+          "A reservoir holds water."
+        ]
+      },
+      "preview": {
+        "preview_samples": 5,
+        "preview_size": [
+          480,
+          270
+        ],
+        "preview_corrections": 0,
+        "preview_issues": [],
+        "preview_scope": "geometry_only"
+      },
+      "frame": 80,
+      "image": "storage/visual_intelligence/offline-fixture/plan-2.png"
+    }
+  ]
+}

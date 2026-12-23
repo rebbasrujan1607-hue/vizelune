@@ -24,7 +24,7 @@ async def generate(job_id, explanation, instructions, supporting, storage, cance
     await progress("planning", 5)
     plan, execution, renders, validations = await asyncio.to_thread(
         build, UUID(job_id), explanation, instructions, supporting, snapshot, images, creative_advice,
-        creative_direction, general_direction, recovery_direction)
+        creative_direction, general_direction, recovery_direction, cancel)
     stages["planning"] = time.monotonic() - tick
     if cancel.is_set():
         raise asyncio.CancelledError()

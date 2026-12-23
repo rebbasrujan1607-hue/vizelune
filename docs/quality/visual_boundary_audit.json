@@ -1,0 +1,418 @@
+[
+  {
+    "case": "astronomy",
+    "scene_id": "scene_dd43a46bbb6fb4d17126",
+    "source": "# Lunar eclipses\n\nA lunar eclipse occurs when the Moon passes through Earth's shadow. The Sun, Earth and Moon must be close to alignment for this to happen.\n",
+    "required_visual_review": "Sun, Earth and Moon alignment and shadow",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000000_c1350371341f1459"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "astronomy",
+    "scene_id": "scene_4f2235c245bdc4d6cc2b",
+    "source": "\nEarth blocks direct sunlight from reaching part of the Moon. The umbra contains the darkest part of the shadow. A partial eclipse occurs when only part of the Moon enters the umbra.\n",
+    "required_visual_review": "Shadow regions and partial passage",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000157_178a23b530f06e3d"
+    ],
+    "entities": [
+      "The umbra",
+      "the darkest part of the shadow"
+    ],
+    "relations": [
+      "contains"
+    ],
+    "unrepresented": 2,
+    "available_layouts": [
+      "containment",
+      "cluster"
+    ],
+    "director": "deterministic",
+    "plan_attempt": "accepted_by_compiler",
+    "director_decision": "universal",
+    "compiler_result": "accepted_by_compiler",
+    "adopted": true,
+    "fallback_reason": "accepted"
+  },
+  {
+    "case": "computing",
+    "scene_id": "scene_471c6ba1ced8646de240",
+    "source": "# Cache locality\n\nA cache stores recently used data near the processor. Temporal locality means that recently used data is likely to be used again.\n",
+    "required_visual_review": "Reuse of recently accessed data",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000000_575bd1f26e5d1d23"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "computing",
+    "scene_id": "scene_7752bb63d93bf1e4b57d",
+    "source": "\nSpatial locality means that nearby addresses are likely to be used soon. Reading consecutive elements of an array often benefits from a cache line. Random access may bring in data that is never used.\n",
+    "required_visual_review": "Nearby versus scattered accesses",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000148_ffc6335779c19e26"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 3,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "language",
+    "scene_id": "scene_6f6b5e14930141a1cca9",
+    "source": "# Word morphology\n\nA morpheme is a small unit of meaning or grammatical function. A word can contain several morphemes.\n",
+    "required_visual_review": "Word and meaningful parts",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000000_9d699e82a43a8b6b"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "language",
+    "scene_id": "scene_59a56853739bcbd7048a",
+    "source": "\nThe word replayed contains the prefix re, the root play and the suffix ed. The prefix adds a sense of repetition, while the suffix marks past tense. Not every word has all three parts.\n",
+    "required_visual_review": "Segmentation of the example word",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000120_cdbc973e86e15c79"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 3,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "mathematics",
+    "scene_id": "scene_f938bfb22bd126edeaf8",
+    "source": "# Area of a trapezoid\n\nA trapezoid has a pair of parallel sides called bases. The area is the average of the base lengths multiplied by the perpendicular height.\n",
+    "required_visual_review": "Parallel bases and perpendicular height",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000000_d026fc1e668877a1"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "mathematics",
+    "scene_id": "scene_36e22793e05220ed81f6",
+    "source": "\nTwo matching trapezoids can form a parallelogram. For bases of three and five units and a height of two units, the area is eight square units.\n",
+    "required_visual_review": "Matching shapes and area calculation",
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000162_5755b57c83849efa"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  }
+]

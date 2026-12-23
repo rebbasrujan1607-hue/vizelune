@@ -1,0 +1,5 @@
+# Opportunity cost
+
+When a choice rules out another option, its opportunity cost is the value of the best alternative forgone. It is not necessarily the money spent.
+
+Suppose an afternoon can be spent either studying or working for pay. If paid work is the best alternative to studying, the pay forgone is the opportunity cost of studying. The choice can still be worthwhile.

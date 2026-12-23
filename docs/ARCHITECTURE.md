@@ -113,6 +113,13 @@ existing exact-source grant and budget controls. The source extractor does not
 establish factual truth, and no new verified knowledge service is provided.
 See the [vertical slice and evaluation](quality/universal_visual.md).
 
+The optional local visual planner extends E04/E06 with bounded, source-linked
+object and action proposals. E12 compiles them into the existing universal
+storyboard; E07 and the existing rendering and validation paths remain in use.
+Specialized checked adapters retain priority. Geometry validation is separate
+from educational or scientific verification. See the
+[activation audit](quality/visual_intelligence.md) for controls and limitations.
+
 ## Deployment
 
 Local-first modular monolith with a bounded in-process generation worker. React/TypeScript/Vite, Python/FastAPI, SQLite, local storage and programmatic rendering. Keep provider credentials and user assets out of Git. Do not run arbitrary untrusted code until adequate sandboxing is implemented.

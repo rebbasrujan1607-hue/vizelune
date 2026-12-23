@@ -63,7 +63,8 @@ def prepare(request, authorization=None, image=None, output_type=SemanticOutput,
     if image is not None and (not isinstance(image, ImageEvidence) or request.task != "quality_review"
                               or decision.model != "gpt-6-luna"):
         raise AIError("image_not_authorized")
-    schema = output_type.model_json_schema()
+    schema = (output_type.provider_schema() if hasattr(output_type, "provider_schema")
+              else output_type.model_json_schema())
     content = json.dumps({
         "task": request.task, "engine": decision.engine, "justification": request.justification,
         "required_objective_ids": request.required_objective_ids,

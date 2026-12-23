@@ -31,6 +31,7 @@ def plan_summary(plan):
         return {"objectives": [], "scenes": [], "unresolved": [f.category for f in plan.findings]}
     bundle = decision.bundle
     return {
+        "visual_planning": plan.visual_planning,
         "objectives": [{"id": o.objective_id, "description": o.description, "concept_id": c.concept_id,
             "sources": [r.model_dump(mode="json") for r in c.source_references],
             "coverage": sorted({r.state for r in decision.coverage if r.objective_id == o.objective_id})}
@@ -103,7 +104,7 @@ def reframe_groups(plan, groups, purposes):
 
 
 def build(job_id, explanation, instructions, supporting, snapshot, images=(), creative_advice=None,
-          creative_direction=None, general_direction=None, recovery_direction=False):
+          creative_direction=None, general_direction=None, recovery_direction=False, cancel=None):
     plan = plan_intelligence(IntelligenceInput(job_id=job_id, explanation=explanation,
         instructions=instructions or "", supporting=supporting, language="en-US"), snapshot=snapshot, block_chars=240)
     if re.search(r"(?im)^\s*(?:objective\s*:\s*)?(?:simulate|animate|execute code|run code)\s*:", explanation):
@@ -179,6 +180,33 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
     linear_context, linear_remaining = None, 0
     signal_names, signal_remaining = None, 0
     previous_visual = {}
+    from ..intelligence.local_visual import local_visual_enabled, request_visuals
+    local_results = {}
+    if (local_visual_enabled() and not any((supporting, images, creative_advice, creative_direction, general_direction))
+            and not teaching):
+        candidates = []
+        for s in scenes:
+            if len(s.concept_ids) != 1:
+                continue
+            block = blocks[s.concept_ids[0]]
+            display, _, structured = presentation(block, lesson, inferred)
+            if (block.kind in ("code", "calculation") or structured or
+                    direct_scene(display if structured or lesson else block.text, structured, block.kind == "code")):
+                continue
+            candidates.append({"id": s.scene_id, "source": block.text, "narration": narration_text(block.text),
+                "objectives": [o.description for c in plan.decision.bundle.concepts
+                               if c.concept_id in s.concept_ids for o in c.learning_objectives]})
+        local_results = request_visuals(candidates[:8], cancel)
+        for item in candidates[8:]:
+            local_results[item["id"]] = {"error": "scene_budget"}
+        # Record every attempt before compiling: a failure in the first scene
+        # must not hide the remaining model decisions from the job report.
+        for sid, item in local_results.items():
+            plan.visual_planning.append({"scene_id": sid, "attempts": item.get("attempts", []),
+                "state": item.get("error", "invalid_proposal"),
+                **({"model": item["model"], "revision": item["revision"]} if "model" in item and "revision" in item else {}), **(
+                    {"mode": item["proposal"]["mode"], "required": item["proposal"]["required"],
+                     "proposal": item["proposal"]} if item.get("proposal") else {})})
     for scene_index, scene in enumerate(scenes):
         next_visual = {}
         teaching_scene = teaching_by_scene.get(scene.concept_ids[0])
@@ -271,7 +299,7 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
         else:
             linear_context, linear_remaining = None, 0
         direction = directed.get(scene.concept_ids[0]) if not authored else None
-        if direction and direction.universal and motion:
+        if direction and (direction.universal or direction.visual_proposal) and motion:
             raise GenerationError("A contextual domain adapter conflicts with the universal composition.",
                                   report=plan_summary(plan))
         if direction and not teaching_scene:
@@ -352,23 +380,82 @@ def build(job_id, explanation, instructions, supporting, snapshot, images=(), cr
             from ..intelligence.universal_planner import universal_board, visual_positions
             source_text = blocks[scene.concept_ids[0]].text
             choice = getattr(direction, "universal", None) if direction else None
-            if re.search(r"(?i)\b(?:must (?:show|animate|simulate|visualize)|(?:animation|simulation|diagram|visual demonstration) (?:is )?required)\b", source_text):
-                raise GenerationError("A required visual capability is unresolved.", report=plan_summary(plan))
-            if not direction or choice:
+            proposal = getattr(direction, "visual_proposal", None) if direction else None
+            required_visual = bool(re.search(r"(?i)\b(?:must (?:show|animate|simulate|visualize)|(?:animation|simulation|diagram|visual demonstration) (?:is )?required)\b", source_text))
+            local = local_results.get(scene.scene_id)
+            diagnostic = None
+            if proposal:
+                from ..intelligence.visual_intelligence import compile_proposal, rejection_reason
+                from ..engines.cinematic_render import universal_preview
+                diagnostic = {"scene_id": scene.scene_id, "mode": proposal.mode, "required": proposal.required,
+                              "state": "authorized_model", "proposal": proposal.model_dump(mode="json")}
+                plan.visual_planning.append(diagnostic)
+                try:
+                    result = compile_proposal(proposal, source_text, script, scene.concept_ids, scene.objective_ids)
+                    if result:
+                        cinema, preview = universal_preview(result[0])
+                        diagnostic.update(state="model_visual", preview=preview)
+                    elif proposal.mode == "unresolved":
+                        diagnostic["state"] = "model_unresolved"
+                except (ValueError, TypeError, IndexError) as exc:
+                    diagnostic["state"] = "compiler_or_preview_rejected"
+                    diagnostic["reason"] = rejection_reason(exc)
+            if local:
+                from ..intelligence.visual_intelligence import compile_proposal, rejection_reason
+                from ..engines.cinematic_render import universal_preview
+                proposal = local.get("proposal")
+                diagnostic = next(d for d in plan.visual_planning if d["scene_id"] == scene.scene_id)
+                if proposal:
+                    diagnostic["mode"] = proposal["mode"]
+                    diagnostic["required"] = proposal["required"]
+                    diagnostic["proposal"] = proposal
+                    try:
+                        result = compile_proposal(proposal, source_text, script, scene.concept_ids, scene.objective_ids)
+                        if result:
+                            candidate, _ = result
+                            cinema, preview = universal_preview(candidate)
+                            diagnostic.update(state="model_visual", preview=preview)
+                        else:
+                            diagnostic["state"] = ("model_text_unverified" if proposal["mode"] == "text"
+                                                   else "model_unresolved")
+                    except (ValueError, TypeError, IndexError) as exc:
+                        diagnostic["state"] = "compiler_or_preview_rejected"
+                        diagnostic["reason"] = rejection_reason(exc)
+            if not cinema and (not direction or choice or proposal):
                 try:
                     result = universal_board(source_text, script, scene.concept_ids, scene.objective_ids, choice,
                                              previous=previous_visual)
                     if result:
+                        if (required_visual or diagnostic and diagnostic.get("required")) and result[1].unrepresented_count:
+                            if diagnostic:
+                                diagnostic["fallback"] = "unresolved_partial_source"
+                            raise GenerationError("A required visual could not be planned safely.", report=plan_summary(plan))
                         cinema = result[0]
                         next_visual = visual_positions(result[2])
                 except ValueError:
                     raise GenerationError("A source relationship could not be composed safely.",
                                           report=plan_summary(plan)) from None
+                if diagnostic and cinema:
+                    diagnostic["fallback"] = "deterministic_visual"
+            if diagnostic and not cinema and (diagnostic["state"] != "model_text_unverified"):
+                diagnostic["fallback"] = "unresolved"
+                raise GenerationError("A required visual could not be planned safely.", report=plan_summary(plan))
             if not cinema:
-                generic = direction or automatic_scene(scene.concept_ids[0], source_text,
-                                                       profiles[scene.concept_ids[0]])
+                if required_visual:
+                    raise GenerationError("A required visual capability is unresolved.", report=plan_summary(plan))
+                if diagnostic:
+                    if diagnostic["state"] != "model_text_unverified":
+                        diagnostic["fallback"] = "unresolved"
+                        raise GenerationError("A required visual could not be planned safely.", report=plan_summary(plan))
+                    diagnostic["fallback"] = "legacy_text_unverified"
+                generic = (direction if direction and not proposal else
+                           automatic_scene(scene.concept_ids[0], source_text, profiles[scene.concept_ids[0]]))
                 if generic:
                     cinema = compose_teaching_scene(generic, scene.concept_ids, scene.objective_ids, script)
+            if not diagnostic:
+                plan.visual_planning.append({"scene_id": scene.scene_id,
+                    "state": "deterministic_visual" if cinema and cinema.universal_evidence else "legacy_text_unverified",
+                    "reason": "source_relationships" if cinema and cinema.universal_evidence else "no_supported_composition"})
             if cinema:
                 motion = cinema.motion
         if direction and not cinema:

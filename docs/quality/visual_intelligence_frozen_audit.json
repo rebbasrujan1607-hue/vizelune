@@ -1,0 +1,206 @@
+[
+  {
+    "case": "opportunity-cost",
+    "scene_id": "scene_98f15aa5234df57bcb02",
+    "source": "# Opportunity cost\n\nWhen a choice rules out another option, its opportunity cost is the value of the best alternative forgone. It is not necessarily the money spent.\n",
+    "required_visual_review": null,
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000000_0522084d40c589de"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "opportunity-cost",
+    "scene_id": "scene_3bd58e6b69fdc8b2a7ef",
+    "source": "\nSuppose an afternoon can be spent either studying or working for pay. If paid work is the best alternative to studying, the pay forgone is the opportunity cost of studying. The choice can still be worthwhile.\n",
+    "required_visual_review": null,
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000166_1cebdc8739489fb8"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 3,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "surface-tension",
+    "scene_id": "scene_e30c30e29b09d76c9c27",
+    "source": "# Surface tension\n\nAt a water surface, molecules attract one another. The interface tends to resist an increase in surface area. This effect is called surface tension.\n",
+    "required_visual_review": null,
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000000_27a46efbc7370a40"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 3,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  },
+  {
+    "case": "surface-tension",
+    "scene_id": "scene_da603a722b1d1f61684f",
+    "source": "\nA carefully placed needle can depress the water surface without immediately sinking. The surface force around the needle can help balance its weight; wetting or disturbing the surface can change the outcome.\n",
+    "required_visual_review": null,
+    "available_capabilities": {
+      "shapes": [
+        "group",
+        "point",
+        "circle",
+        "rectangle",
+        "polygon",
+        "path",
+        "arrow",
+        "text",
+        "math"
+      ],
+      "actions": [
+        "create",
+        "remove",
+        "move",
+        "rotate",
+        "scale",
+        "transform",
+        "fade",
+        "highlight",
+        "connect",
+        "disconnect",
+        "duplicate",
+        "rearrange",
+        "fill",
+        "drain",
+        "color",
+        "state",
+        "reveal"
+      ]
+    },
+    "objectives": [
+      "obj_p0000168_01c7503f97db8d43"
+    ],
+    "entities": [],
+    "relations": [],
+    "unrepresented": 2,
+    "available_layouts": [],
+    "director": "deterministic",
+    "plan_attempt": "not_attempted",
+    "director_decision": "legacy_text",
+    "compiler_result": "not_attempted",
+    "adopted": false,
+    "fallback_reason": "no_explicit_relationship"
+  }
+]

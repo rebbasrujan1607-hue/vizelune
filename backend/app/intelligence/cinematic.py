@@ -105,6 +105,7 @@ class UniversalEvidence(Model):
     unrepresented_count: int = Field(default=0, ge=0)
     object_ids: list[str] = Field(max_length=60)
     scope: Literal["source_asserted_conceptual"] = "source_asserted_conceptual"
+    planner: Literal["deterministic", "local_or_authorized_model"] = "deterministic"
 
 
 class CreativeAdvice(Model):

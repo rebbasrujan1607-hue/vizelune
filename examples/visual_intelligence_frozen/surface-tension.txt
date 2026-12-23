@@ -1,0 +1,5 @@
+# Surface tension
+
+At a water surface, molecules attract one another. The interface tends to resist an increase in surface area. This effect is called surface tension.
+
+A carefully placed needle can depress the water surface without immediately sinking. The surface force around the needle can help balance its weight; wetting or disturbing the surface can change the outcome.

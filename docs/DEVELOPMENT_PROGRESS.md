@@ -256,6 +256,14 @@ Binary Search Test 2 remains paused.
 
 ## Universal visual composition
 
+### General intelligence activation
+
+Added a source bound local Qwen proposal path and a private, budgeted generative
+direction contract for the existing universal compositor. The local path is
+opt-in and uses the pinned model without training or downloads. The eight scene
+boundary audit, frozen evaluation and remaining semantic limitations are recorded
+in the [activation report](quality/visual_intelligence.md).
+
 Added a bounded declarative visual language, source-linked relationship
 planning, reusable component constructors and a private typed director path.
 The normal job workflow uses the local planner without a grant. The

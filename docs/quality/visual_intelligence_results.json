@@ -1,0 +1,374 @@
+{
+  "scope": "Frozen local comparison; no live provider calls. Visual fulfillment is a manual sample review, not a full semantic proof.",
+  "inputs": {
+    "opportunity-cost.txt": "fa5b0e84ccc39fe3028000495a0c2ab7b0cd1a18b455645b61312ebe3d2f8432",
+    "surface-tension.txt": "79d89f2d9988664efd3be611f722c01e48669253eb1bf10b50691e46db014636"
+  },
+  "runs": {
+    "deterministic-opportunity-cost": {
+      "status": "completed",
+      "wall_seconds": 32.33,
+      "visual_planning": [
+        {
+          "scene_id": "scene_4394575e197bed1a22f4",
+          "state": "legacy_text_unverified",
+          "reason": "no_supported_composition"
+        },
+        {
+          "scene_id": "scene_e928ff34892dfe9fddfe",
+          "state": "legacy_text_unverified",
+          "reason": "no_supported_composition"
+        }
+      ],
+      "error": null,
+      "media": {
+        "video": {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration": "25.000000"
+        },
+        "audio": {
+          "codec_name": "aac",
+          "duration": "25.000000",
+          "sample_rate": "24000"
+        },
+        "scenes": 2,
+        "matched_rows": 2,
+        "source_script_caption_rows": 2
+      },
+      "video": "storage/visual_intelligence/be298553-0bc0-40c7-9b4d-a81e9dcad3e0/deterministic-opportunity-cost.mp4",
+      "contact": "storage/visual_intelligence/be298553-0bc0-40c7-9b4d-a81e9dcad3e0/deterministic-opportunity-cost-contact.png",
+      "stage_seconds": {
+        "intake": 0.0022,
+        "planning": 0.0491,
+        "execution": 30.1614,
+        "quality_audit": 0.0053,
+        "delivery": 2.0612
+      }
+    },
+    "deterministic-surface-tension": {
+      "status": "completed",
+      "wall_seconds": 30.26,
+      "visual_planning": [
+        {
+          "scene_id": "scene_cda872650efa6d61d308",
+          "state": "legacy_text_unverified",
+          "reason": "no_supported_composition"
+        },
+        {
+          "scene_id": "scene_68ab18722493f76fcce7",
+          "state": "legacy_text_unverified",
+          "reason": "no_supported_composition"
+        }
+      ],
+      "error": null,
+      "media": {
+        "video": {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration": "24.466667"
+        },
+        "audio": {
+          "codec_name": "aac",
+          "duration": "24.466667",
+          "sample_rate": "24000"
+        },
+        "scenes": 2,
+        "matched_rows": 2,
+        "source_script_caption_rows": 2
+      },
+      "video": "storage/visual_intelligence/be298553-0bc0-40c7-9b4d-a81e9dcad3e0/deterministic-surface-tension.mp4",
+      "contact": "storage/visual_intelligence/be298553-0bc0-40c7-9b4d-a81e9dcad3e0/deterministic-surface-tension-contact.png",
+      "stage_seconds": {
+        "intake": 0.0018,
+        "planning": 0.0089,
+        "execution": 27.3567,
+        "quality_audit": 0.0005,
+        "delivery": 1.9825
+      }
+    },
+    "qwen-opportunity-cost": {
+      "status": "failed",
+      "wall_seconds": 74.69,
+      "visual_planning": [
+        {
+          "scene_id": "scene_dfa94f4b93206946cb52",
+          "attempts": [
+            {
+              "state": "invalid_proposal",
+              "tokens": 455,
+              "prompt_tokens": 846,
+              "reason": "schema_or_geometry"
+            },
+            {
+              "state": "invalid_proposal",
+              "tokens": 455,
+              "prompt_tokens": 860,
+              "reason": "schema_or_geometry"
+            }
+          ],
+          "state": "invalid_proposal",
+          "model": "Qwen3-4B-Instruct-2507-4bit",
+          "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+          "fallback": "unresolved"
+        },
+        {
+          "scene_id": "scene_4a55be9ccf582b1f76f3",
+          "attempts": [
+            {
+              "state": "invalid_proposal",
+              "tokens": 454,
+              "prompt_tokens": 963,
+              "reason": "source_span"
+            },
+            {
+              "state": "invalid_proposal",
+              "tokens": 255,
+              "prompt_tokens": 976,
+              "reason": "schema_or_geometry"
+            }
+          ],
+          "state": "invalid_proposal",
+          "model": "Qwen3-4B-Instruct-2507-4bit",
+          "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
+        }
+      ],
+      "error": "A required visual could not be planned safely."
+    },
+    "qwen-surface-tension": {
+      "status": "failed",
+      "wall_seconds": 84.82,
+      "visual_planning": [
+        {
+          "scene_id": "scene_aac8617d8b957e4482e7",
+          "attempts": [
+            {
+              "state": "invalid_proposal",
+              "tokens": 478,
+              "prompt_tokens": 837,
+              "reason": "source_span"
+            },
+            {
+              "state": "invalid_proposal",
+              "tokens": 400,
+              "prompt_tokens": 850,
+              "reason": "source_span"
+            }
+          ],
+          "state": "invalid_proposal",
+          "model": "Qwen3-4B-Instruct-2507-4bit",
+          "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+          "fallback": "unresolved"
+        },
+        {
+          "scene_id": "scene_67dec7223ae8fca99803",
+          "attempts": [
+            {
+              "state": "invalid_proposal",
+              "tokens": 526,
+              "prompt_tokens": 912,
+              "reason": "schema_or_geometry"
+            },
+            {
+              "state": "invalid_proposal",
+              "tokens": 436,
+              "prompt_tokens": 926,
+              "reason": "schema_or_geometry"
+            }
+          ],
+          "state": "invalid_proposal",
+          "model": "Qwen3-4B-Instruct-2507-4bit",
+          "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
+        }
+      ],
+      "error": "A required visual could not be planned safely."
+    }
+  },
+  "local_generation_usage": {
+    "attempts": 8,
+    "prompt_tokens": 7170,
+    "generated_tokens": 3459
+  },
+  "pre_freeze_development_only": {
+    "note": "Earlier prompt/compiler iteration, not a frozen evaluation result. The sample showed weak source labels and a generic diagram; geometry passed but semantic teaching was not established.",
+    "video": "storage/visual_intelligence/340024a7-50c3-42c6-81d3-bc763b6f5023/qwen-astronomy.mp4",
+    "contact": "storage/visual_intelligence/340024a7-50c3-42c6-81d3-bc763b6f5023/qwen-astronomy-contact.png",
+    "visual_planning": [
+      {
+        "scene_id": "scene_24e217adb1ad87ee3037",
+        "attempts": [
+          {
+            "state": "accepted",
+            "tokens": 150,
+            "prompt_tokens": 568,
+            "reason": "none"
+          }
+        ],
+        "state": "model_visual",
+        "mode": "visual",
+        "required": true,
+        "proposal": {
+          "mode": "visual",
+          "required": true,
+          "reason": "demonstration",
+          "objects": [
+            {
+              "shape": "circle",
+              "label": "Moon passes",
+              "x": 25.0,
+              "y": 45.0,
+              "w": 15.0,
+              "h": 15.0
+            },
+            {
+              "shape": "circle",
+              "label": "Earth's shadow",
+              "x": 70.0,
+              "y": 45.0,
+              "w": 15.0,
+              "h": 15.0
+            },
+            {
+              "shape": "rectangle",
+              "label": "Moon must",
+              "x": 50.0,
+              "y": 60.0,
+              "w": 20.0,
+              "h": 10.0
+            }
+          ],
+          "links": [
+            {
+              "a": 0,
+              "b": 1,
+              "directed": false,
+              "evidence": "Moon passes through Earth's shadow"
+            }
+          ],
+          "actions": [
+            {
+              "target": 0,
+              "kind": "highlight",
+              "start": 0.0,
+              "end": 0.3,
+              "dx": 0.0,
+              "dy": 0.0,
+              "amount": 1.0,
+              "degrees": 0.0,
+              "target_shape": null
+            }
+          ],
+          "anchors": []
+        },
+        "preview": {
+          "preview_samples": 5,
+          "preview_size": [
+            480,
+            270
+          ],
+          "preview_corrections": 0,
+          "preview_issues": [],
+          "preview_scope": "geometry_only"
+        }
+      },
+      {
+        "scene_id": "scene_82b753f7e6656eb97588",
+        "attempts": [
+          {
+            "state": "invalid_proposal",
+            "tokens": 118,
+            "prompt_tokens": 618,
+            "reason": "source_span"
+          },
+          {
+            "state": "accepted",
+            "tokens": 168,
+            "prompt_tokens": 631,
+            "reason": "none"
+          }
+        ],
+        "state": "model_visual",
+        "mode": "visual",
+        "required": true,
+        "proposal": {
+          "mode": "visual",
+          "required": true,
+          "reason": "demonstration",
+          "objects": [
+            {
+              "shape": "circle",
+              "label": "Earth",
+              "x": 25.0,
+              "y": 45.0,
+              "w": 15.0,
+              "h": 15.0
+            },
+            {
+              "shape": "circle",
+              "label": "Moon",
+              "x": 70.0,
+              "y": 45.0,
+              "w": 15.0,
+              "h": 15.0
+            },
+            {
+              "shape": "rectangle",
+              "label": "umbra",
+              "x": 50.0,
+              "y": 60.0,
+              "w": 20.0,
+              "h": 10.0
+            }
+          ],
+          "links": [
+            {
+              "a": 0,
+              "b": 1,
+              "directed": false,
+              "evidence": "Earth blocks direct sunlight from reaching part of the Moon"
+            }
+          ],
+          "actions": [
+            {
+              "target": 0,
+              "kind": "highlight",
+              "start": 0.0,
+              "end": 0.3,
+              "dx": 0.0,
+              "dy": 0.0,
+              "amount": 1.0,
+              "degrees": 0.0,
+              "target_shape": null
+            },
+            {
+              "target": 1,
+              "kind": "highlight",
+              "start": 0.3,
+              "end": 0.6,
+              "dx": 0.0,
+              "dy": 0.0,
+              "amount": 1.0,
+              "degrees": 0.0,
+              "target_shape": null
+            }
+          ],
+          "anchors": []
+        },
+        "preview": {
+          "preview_samples": 5,
+          "preview_size": [
+            480,
+            270
+          ],
+          "preview_corrections": 0,
+          "preview_issues": [],
+          "preview_scope": "geometry_only"
+        }
+      }
+    ]
+  }
+}
