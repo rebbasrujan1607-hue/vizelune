@@ -1,0 +1,70 @@
+{
+  "scope": "Offline trusted controls only; no autonomous agent or live research evaluated",
+  "environment": {
+    "system": "Darwin arm64",
+    "logical_cpus_reported": 8,
+    "python": "3.12.16",
+    "manim": "0.22.1",
+    "pycairo": "1.29.2",
+    "manimpango": "0.7.1"
+  },
+  "control": {
+    "origin": "manually scripted tool calls",
+    "preview": "storage/v4_feasibility/control_contact.png",
+    "video": "storage/v4_feasibility/control_vector.mp4",
+    "video_seconds": 2,
+    "video_codec": "h264",
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "audio": false,
+    "planning_seconds": 0.069,
+    "total_seconds": 0.905,
+    "tool_calls": 13,
+    "placement_revisions": 1,
+    "rejected_draft": "geometry:objects_overlap",
+    "validation": "sampled geometry and source checks only"
+  },
+  "renderer_runs": [
+    {"scene": "circuit", "backend": "vector", "seconds": 1.263, "child_peak_rss_bytes": 237699072},
+    {"scene": "circuit", "backend": "manim", "seconds": 6.841, "child_peak_rss_bytes": 715898880},
+    {"scene": "linear", "backend": "vector", "seconds": 1.333, "child_peak_rss_bytes": 227885056},
+    {"scene": "linear", "backend": "manim", "seconds": 3.811, "child_peak_rss_bytes": 712179712},
+    {"scene": "stack", "backend": "vector", "seconds": 1.554, "child_peak_rss_bytes": 227540992},
+    {"scene": "stack", "backend": "manim", "seconds": 7.519, "child_peak_rss_bytes": 673628160}
+  ],
+  "renderer_media": {
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "duration_seconds": 3,
+    "codec": "h264",
+    "contact_sheet": "storage/v4_feasibility/renderers/contact.png",
+    "all_six_decoded": true,
+    "control_decoded": true
+  },
+  "verification": {
+    "backend_passed": 564,
+    "backend_skipped": 3,
+    "backend_warnings": ["Starlette TestClient HTTPX deprecation"],
+    "offline_control_tests_passed": 13,
+    "frontend_passed": 12,
+    "eslint": "passed",
+    "typescript_and_build": "passed",
+    "schema_check": "passed",
+    "pip_check": "passed; cache directory not writable",
+    "python_compile": "passed"
+  },
+  "financial": {
+    "new_paid_requests": 0,
+    "new_usd": "0",
+    "upgrade_settled_usd": "0.03371631",
+    "upgrade_reported_headroom_usd": "0.06628369",
+    "separate_uncertain_usd": "0.00151125",
+    "ledger": "read-only"
+  },
+  "limitations": [
+    "Single local run per renderer and scene; timings are not guaranteed.",
+    "No live research, model-directed autonomy, independent educational review or OS sandbox test.",
+    "The existing Manim worker runs trusted code on the host.",
+    "The offline research fixture has synthetic, unreviewed claims."
+  ]
+}

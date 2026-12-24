@@ -211,3 +211,10 @@ indexed direction contract at the same private authorization boundary. E06
 expands only catalog selections; E12 and E21 retain responsibility for trusted
 geometry and validation. Source-bound composition and named signal indicators
 also work without a model. No public paid route or new engine is introduced.
+
+## V4.0 feasibility
+
+The [V4 feasibility design](architecture/V4_FEASIBILITY.md) documents an isolated
+offline tool boundary, research and security proposals, and trusted renderer
+comparisons. It does not replace the V3.3 workflow or authorize live research,
+untrusted code execution or paid inference.
