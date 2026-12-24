@@ -218,3 +218,7 @@ The [V4 feasibility design](architecture/V4_FEASIBILITY.md) documents an isolate
 offline tool boundary, research and security proposals, and trusted renderer
 comparisons. It does not replace the V3.3 workflow or authorize live research,
 untrusted code execution or paid inference.
+
+The [V4 agent foundation](architecture/V4_AGENT_FOUNDATION.md) adds an opt-in
+local tool loop. Its development diagnostic stalled; autonomous composition and
+frozen cross-domain acceptance remain unverified.

@@ -1,0 +1,66 @@
+{
+  "acceptance": "not_met",
+  "baseline": "f740f77818bad678185a3defb527baa879b18a3b",
+  "development": {
+    "model": "Qwen3-4B-Instruct-2507 4-bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "invocations_dispatched": 30,
+    "responses_recorded": 29,
+    "interrupted_invocations": 1,
+    "recorded_prompt_tokens": 19315,
+    "recorded_generated_tokens": 852,
+    "recorded_generation_seconds": 128.168,
+    "accepted_inspections": 14,
+    "invalid_envelopes": 15,
+    "attempted_entity_calls": 7,
+    "scene_mutations": 0,
+    "model_corrections": 0,
+    "finalized": false,
+    "peak_mlx_bytes": 2941538428,
+    "peak_process_rss_bytes": 1648721920,
+    "minimum_sampled_memory_free_percent": 36,
+    "sampled_swapout_growth_bytes": 0,
+    "termination": "Operator stopped repeated inspection and invalid envelopes",
+    "transcript": "v4_agent_development_transcript.json"
+  },
+  "post_diagnostic_changes": {
+    "host_attaches_snapshot_version": true,
+    "stalled_turn_limit": 5,
+    "model_retest": "not_run",
+    "reason": "Development stopped under the unreliable-operation rule"
+  },
+  "frozen_evaluation": "not_eligible",
+  "model_generated_media": [],
+  "scripted_host_control": {
+    "preview": "storage/v4_agent/host_control/preview.mp4",
+    "scope": "manually scripted control, not model output",
+    "codec": "h264",
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "seconds": 2,
+    "audio": false
+  },
+  "renderer_timing": {
+    "focused_regression": "passed",
+    "trusted_vector_seconds": 1.129,
+    "trusted_manim_seconds": 5.053,
+    "decoded_comparison": "storage/v4_agent/timing/frame45.png",
+    "scope": "frame clock and sampled boundary, not pixel equivalence"
+  },
+  "verification": {
+    "backend_passed": 572,
+    "backend_skipped": 3,
+    "backend_warnings": ["Starlette TestClient HTTPX deprecation"],
+    "frontend_passed": 12,
+    "eslint": "passed",
+    "typescript_and_build": "passed",
+    "schema_check": "passed",
+    "pip_check": "passed; cache directory not writable",
+    "python_compile": "passed"
+  },
+  "financial": {
+    "paid_requests": 0,
+    "new_usd": "0",
+    "ledger_modified": false
+  }
+}

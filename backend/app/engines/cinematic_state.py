@@ -9,6 +9,13 @@ FIELDS = ("x", "y", "scale", "opacity", "reveal", "morph", "travel", "rotation",
           "stretch_x", "stretch_y", "tint")
 
 
+def frame_at_animation_alpha(alpha, frames):
+    """Map Manim's elapsed-time fraction to the vector renderer's frame clock."""
+    if frames < 1 or not math.isfinite(alpha):
+        raise ValueError("Invalid frame clock")
+    return min(frames - 1, max(0, round(alpha * frames)))
+
+
 def mix_color(a, b, t):
     if not a or not b:
         return a

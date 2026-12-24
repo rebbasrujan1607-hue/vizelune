@@ -11,7 +11,7 @@ from manim import (Circle, Group, ImageMobject, ManimColor, Rectangle, Scene, Te
 import numpy as np
 
 from ..intelligence.cinematic import Storyboard
-from .cinematic_state import evaluate
+from .cinematic_state import evaluate, frame_at_animation_alpha
 
 
 def point(x, y):
@@ -61,7 +61,7 @@ def main():
             self.backdrop, self.visuals = bg, group
             self.add(bg,group)
             def update(mob, alpha):
-                frame = min(frames-1, round(alpha*(frames-1)))
+                frame = frame_at_animation_alpha(alpha, frames)
                 parts = [object_for(i) for i in evaluate(board,frame,frames,events,anchors)]
                 caption = next((c["text"] for c in cues if c["start"] <= frame < c["end"]), "")
                 if caption:

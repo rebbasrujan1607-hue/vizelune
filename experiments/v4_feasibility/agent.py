@@ -62,6 +62,12 @@ class ToolDenied(ValueError):
 
 class FeasibilitySession:
     """One isolated source and a bounded draft → preview → finalize lifecycle."""
+    @classmethod
+    def model_driven(cls, source, source_id, **limits):
+        """Open the incremental model interface over the same trusted compiler."""
+        from .runtime import Runtime
+        return Runtime(source, source_id, **limits)
+
     def __init__(self, source: str, research: FixtureResearch, *, max_calls=40, max_revisions=2):
         if not source.strip() or len(source) > 1200:
             raise ValueError("source_outside_control_bounds")
