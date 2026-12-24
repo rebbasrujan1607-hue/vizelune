@@ -1,0 +1,78 @@
+{
+  "kind": "offline_mock_transport",
+  "sdk_version": "2.54.0",
+  "historical_replay": [
+    {
+      "ok": true,
+      "version": 0,
+      "proxy": 14210
+    },
+    {
+      "ok": true,
+      "version": 0,
+      "proxy": 14339
+    },
+    {
+      "ok": true,
+      "version": 0,
+      "proxy": 14339
+    },
+    {
+      "ok": true,
+      "version": 0,
+      "proxy": 14339
+    },
+    {
+      "ok": true,
+      "version": 0,
+      "proxy": 14339
+    }
+  ],
+  "scripted_progression": [
+    {
+      "ok": true,
+      "version": 0,
+      "proxy": 14210
+    },
+    {
+      "ok": true,
+      "version": 1,
+      "proxy": 14339
+    },
+    {
+      "ok": true,
+      "version": 2,
+      "proxy": 14418
+    },
+    {
+      "ok": true,
+      "version": 3,
+      "proxy": 14599
+    },
+    {
+      "ok": true,
+      "version": 4,
+      "proxy": 14714
+    },
+    {
+      "ok": true,
+      "version": 5,
+      "proxy": 14893
+    }
+  ],
+  "scripted_final_counts": {
+    "actions": 0,
+    "connections": 0,
+    "entities": 2,
+    "groups": 0,
+    "narration": 0,
+    "objectives": 0,
+    "objects": 2,
+    "relationships": 1
+  },
+  "previous_response_id": false,
+  "conversation": false,
+  "function_call_output": false,
+  "mock_call_ids_returned_in_next_request": false,
+  "network_requests": 0
+}

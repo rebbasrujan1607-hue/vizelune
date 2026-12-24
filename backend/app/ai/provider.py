@@ -28,6 +28,7 @@ class Reply:
     refused: bool
     text: str = field(repr=False)
     usage: Usage | None = None
+    output_items: tuple[dict, ...] = field(default=(), repr=False)
 
 
 class ProviderFailure(AIError):
@@ -79,6 +80,8 @@ class OpenAIProvider:
         if not isinstance(permit, _LivePermit):
             raise ProviderFailure("live_not_authorized", rejected=True)
         permit.consume(model, instructions, content, schema, max_output_tokens, image, reasoning_effort)
+        if isinstance(content, list) and image is not None:
+            raise ProviderFailure("conversation_image_not_supported", rejected=True)
         input_data = content
         if image is not None:
             url = "data:image/png;base64," + base64.b64encode(image.png).decode("ascii")
@@ -88,7 +91,9 @@ class OpenAIProvider:
 
         try:
             factory = self._client_factory or openai.AsyncOpenAI
-            timeout = 165.0 if max_output_tokens > 8192 else 120.0 if reasoning_effort in ("high", "xhigh", "max") else 30.0
+            timeout = (165.0 if max_output_tokens > 8192 else
+                       120.0 if reasoning_effort in ("high", "xhigh", "max")
+                       or (isinstance(content, list) and reasoning_effort == "medium") else 30.0)
             client = factory(base_url="https://api.openai.com/v1", max_retries=0, timeout=timeout)
         except openai.OpenAIError as exc:
             raise ProviderFailure("credentials_unavailable", rejected=True,
@@ -97,13 +102,14 @@ class OpenAIProvider:
             # No SDK retries: an ambiguous retry could incur a second charge.
             async with client:
                 reasoning = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else {}
+                continuity = {"include": ["reasoning.encrypted_content"]} if isinstance(content, list) else {}
                 output_format = ({"tools": schema, "tool_choice": "required", "parallel_tool_calls": False}
                     if self._function_tools else {"text": {"format": {"type": "json_schema",
                         "name": "semantic_output", "strict": True, "schema": schema}}})
                 response = await client.responses.create(
                     model=model, instructions=instructions, input=input_data,
                     max_output_tokens=max_output_tokens, store=False, service_tier="default", **reasoning,
-                    **output_format,
+                    **output_format, **continuity,
                 )
         except openai.APITimeoutError as exc:
             raise ProviderFailure("provider_timeout", diagnostics=from_sdk_exception(exc)) from None
@@ -154,4 +160,9 @@ class OpenAIProvider:
                 text = ""  # The service still accounts for usage before rejecting the output.
         else:
             text = response.output_text or ""
-        return Reply(response.model, response.status, refused, text, usage)
+        items = ()
+        if isinstance(content, list):
+            # Keep every output item, including encrypted reasoning and function call IDs.
+            # The caller owns the in-memory history; never include it in logs or repr.
+            items = tuple(item.model_dump(mode="json", exclude_none=True) for item in response.output)
+        return Reply(response.model, response.status, refused, text, usage, items)

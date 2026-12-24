@@ -28,11 +28,12 @@ class Ceilings:
 
 
 class Ledger:
-    def __init__(self, path: Path, ceilings=Ceilings(), clock=lambda: datetime.now(timezone.utc), phase_budget=None):
+    def __init__(self, path: Path, ceilings=Ceilings(), clock=lambda: datetime.now(timezone.utc),
+                 phase_budget=None, additional_phase_budgets=()):
         self.path, self.ceilings, self.clock = Path(path), ceilings, clock
         self.phase_budget = phase_budget
-        if phase_budget is not None:
-            prefixes, limit = phase_budget
+        self.phase_budgets = ((phase_budget,) if phase_budget is not None else ()) + tuple(additional_phase_budgets)
+        for prefixes, limit in self.phase_budgets:
             if (not prefixes or any(not isinstance(p, str) or not p for p in prefixes)
                     or type(limit) is not int or not 0 < limit <= 20_000_000):
                 raise ValueError("Invalid phase budget")
@@ -89,12 +90,12 @@ class Ledger:
                     raise AIError("approval_limit_exceeded")
                 rows = db.execute("""SELECT month, scope, CASE WHEN status='settled' THEN cost ELSE reserved END
                     FROM reservations WHERE status IN ('reserved','uncertain','settled')""").fetchall()
-                if self.phase_budget:
-                    prefixes, limit = self.phase_budget
+                if self.phase_budgets:
                     phase_rows = db.execute("""SELECT approval_id, CASE WHEN status='settled' THEN cost ELSE reserved END
                         FROM reservations WHERE status IN ('reserved','uncertain','settled')""").fetchall()
-                    if sum(n for key, n in phase_rows if key.startswith(tuple(prefixes))) + amount > limit:
-                        raise AIError("budget_exhausted")
+                    for prefixes, limit in self.phase_budgets:
+                        if sum(n for key, n in phase_rows if key.startswith(tuple(prefixes))) + amount > limit:
+                            raise AIError("budget_exhausted")
                 total = sum(r[2] for r in rows)
                 live = sum(r[2] for r in rows if r[1] == "live_test")
                 cinematic = sum(r[2] for r in rows if r[1] == "cinematic_upgrade")

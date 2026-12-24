@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .contracts import SemanticOutput, SemanticRequest, SemanticResult, SpendAuthorization
 from .errors import AIError, ReferenceError
@@ -56,8 +56,42 @@ class Quote:
     request_digest: str
 
 
+def validate_conversation(items):
+    """Accept only client-managed tool history with exactly matched call outputs."""
+    if not isinstance(items, list) or len(items) > 128:
+        raise AIError("invalid_conversation")
+    calls, answered = set(), set()
+    for item in items:
+        if not isinstance(item, dict):
+            raise AIError("invalid_conversation")
+        kind, role = item.get("type"), item.get("role")
+        if role in ("system", "developer"):
+            raise AIError("invalid_conversation")
+        if kind == "function_call":
+            cid = item.get("call_id")
+            if (not isinstance(cid, str) or not cid or cid in calls
+                    or not isinstance(item.get("name"), str) or not isinstance(item.get("arguments"), str)):
+                raise AIError("invalid_conversation")
+            calls.add(cid)
+        elif kind == "function_call_output":
+            cid = item.get("call_id")
+            if not isinstance(cid, str) or cid not in calls or cid in answered or not isinstance(item.get("output"), str):
+                raise AIError("invalid_conversation")
+            answered.add(cid)
+        elif kind == "reasoning":
+            continue
+        elif role == "user" and kind in (None, "message") and isinstance(item.get("content"), str):
+            continue
+        elif kind == "message" and role == "assistant" and isinstance(item.get("content"), list):
+            continue
+        else:
+            raise AIError("invalid_conversation")
+    if calls != answered or len(json.dumps(items, ensure_ascii=False).encode("utf-8")) > 160_000:
+        raise AIError("invalid_conversation")
+
+
 def prepare(request, authorization=None, image=None, output_type=SemanticOutput, instructions=INSTRUCTIONS,
-            runtime_context=None):
+            runtime_context=None, conversation=None):
     decision = route(request, authorization)
     if decision.model is None:
         raise AIError("use_local_engine")
@@ -76,7 +110,15 @@ def prepare(request, authorization=None, image=None, output_type=SemanticOutput,
             raise AIError("context_limit")
         payload["runtime_context"] = runtime_context  # Untrusted data, bound into the request digest.
     content = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    estimate = estimate_input(instructions + content, json.dumps(schema, separators=(",", ":")))
+    if conversation is not None:
+        if image is not None:
+            raise AIError("invalid_conversation")
+        validate_conversation(conversation)
+        content = [{"role": "user", "content": content}, *conversation]
+        estimate_content = json.dumps(content, ensure_ascii=False, separators=(",", ":"))
+    else:
+        estimate_content = content
+    estimate = estimate_input(instructions + estimate_content, json.dumps(schema, separators=(",", ":")))
     if image is not None:
         estimate += IMAGE_INPUT_ALLOWANCE
     if estimate > MAX_INPUT_TOKENS:
@@ -100,6 +142,7 @@ class TypedSemanticResult:
     model: str
     reservation_id: str
     estimated_cost_nanos: int
+    response_items: tuple[dict, ...] = field(default=(), repr=False)
 
 
 class SemanticService:
@@ -109,11 +152,13 @@ class SemanticService:
         self.live_enabled = live_enabled_from_environment() if live_enabled is None else live_enabled
 
     async def execute(self, request: SemanticRequest, authorization: SpendAuthorization | None = None, image=None,
-                      output_type=SemanticOutput, instructions=INSTRUCTIONS, capture_output=None, runtime_context=None):
+                      output_type=SemanticOutput, instructions=INSTRUCTIONS, capture_output=None, runtime_context=None,
+                      conversation=None):
         request = SemanticRequest.model_validate(request.model_dump())
         if authorization is not None:
             authorization = SpendAuthorization.model_validate(authorization.model_dump())
-        quote, content, schema = prepare(request, authorization, image, output_type, instructions, runtime_context)
+        quote, content, schema = prepare(request, authorization, image, output_type, instructions, runtime_context,
+                                         conversation)
         if not self.live_enabled or authorization is None:
             raise AIError("live_not_authorized")
         if authorization.request_digest != quote.request_digest:
@@ -126,7 +171,9 @@ class SemanticService:
                                request.reasoning_effort)
         try:
             async with asyncio.timeout(180 if request.max_output_tokens > 8192 else
-                                       130 if request.reasoning_effort in ("high", "xhigh", "max") else 35):
+                                       130 if request.reasoning_effort in ("high", "xhigh", "max")
+                                       or (conversation is not None and request.reasoning_effort == "medium")
+                                       else 35):
                 image_arg = {"image": image} if image is not None else {}
                 if request.reasoning_effort is not None:
                     image_arg["reasoning_effort"] = request.reasoning_effort
@@ -181,6 +228,7 @@ class SemanticService:
             raise AIError("invalid_structured_output", diagnostic) from None
         except ValueError:
             raise AIError("invalid_structured_output", {"stage": "references", "reason": "invalid_reference"}) from None
-        result_type = SemanticResult if output_type is SemanticOutput else TypedSemanticResult
+        result_type = SemanticResult if output_type is SemanticOutput and conversation is None else TypedSemanticResult
+        extra = {"response_items": reply.output_items} if conversation is not None else {}
         return result_type(output=output, model=quote.model, reservation_id=reservation,
-                              estimated_cost_nanos=cost)
+                           estimated_cost_nanos=cost, **extra)
