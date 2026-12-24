@@ -56,7 +56,8 @@ class Quote:
     request_digest: str
 
 
-def prepare(request, authorization=None, image=None, output_type=SemanticOutput, instructions=INSTRUCTIONS):
+def prepare(request, authorization=None, image=None, output_type=SemanticOutput, instructions=INSTRUCTIONS,
+            runtime_context=None):
     decision = route(request, authorization)
     if decision.model is None:
         raise AIError("use_local_engine")
@@ -65,11 +66,16 @@ def prepare(request, authorization=None, image=None, output_type=SemanticOutput,
         raise AIError("image_not_authorized")
     schema = (output_type.provider_schema() if hasattr(output_type, "provider_schema")
               else output_type.model_json_schema())
-    content = json.dumps({
+    payload = {
         "task": request.task, "engine": decision.engine, "justification": request.justification,
         "required_objective_ids": request.required_objective_ids,
         "excerpts": [e.model_dump() for e in request.excerpts],
-    }, ensure_ascii=False, separators=(",", ":"))
+    }
+    if runtime_context is not None:
+        if not isinstance(runtime_context, str) or len(runtime_context.encode("utf-8")) > 16_000:
+            raise AIError("context_limit")
+        payload["runtime_context"] = runtime_context  # Untrusted data, bound into the request digest.
+    content = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     estimate = estimate_input(instructions + content, json.dumps(schema, separators=(",", ":")))
     if image is not None:
         estimate += IMAGE_INPUT_ALLOWANCE
@@ -103,11 +109,11 @@ class SemanticService:
         self.live_enabled = live_enabled_from_environment() if live_enabled is None else live_enabled
 
     async def execute(self, request: SemanticRequest, authorization: SpendAuthorization | None = None, image=None,
-                      output_type=SemanticOutput, instructions=INSTRUCTIONS, capture_output=None):
+                      output_type=SemanticOutput, instructions=INSTRUCTIONS, capture_output=None, runtime_context=None):
         request = SemanticRequest.model_validate(request.model_dump())
         if authorization is not None:
             authorization = SpendAuthorization.model_validate(authorization.model_dump())
-        quote, content, schema = prepare(request, authorization, image, output_type, instructions)
+        quote, content, schema = prepare(request, authorization, image, output_type, instructions, runtime_context)
         if not self.live_enabled or authorization is None:
             raise AIError("live_not_authorized")
         if authorization.request_digest != quote.request_digest:

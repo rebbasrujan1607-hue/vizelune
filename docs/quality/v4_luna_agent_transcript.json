@@ -1,0 +1,219 @@
+{
+  "source": "Heat causes expansion.",
+  "source_id": "agent_dev",
+  "turns": [
+    {
+      "turn": 1,
+      "version_before": 0,
+      "quote_nanos": 3712500,
+      "input_proxy": 14210,
+      "model_call": "{\"tool\": \"inspect\", \"args\": {\"section\": \"source\"}}",
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ],
+        "version": 0
+      }
+    },
+    {
+      "turn": 2,
+      "version_before": 0,
+      "quote_nanos": 3744750,
+      "input_proxy": 14339,
+      "model_call": "{\"tool\": \"inspect\", \"args\": {\"section\": \"source\"}}",
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ],
+        "version": 0
+      }
+    },
+    {
+      "turn": 3,
+      "version_before": 0,
+      "quote_nanos": 3744750,
+      "input_proxy": 14339,
+      "model_call": "{\"tool\": \"inspect\", \"args\": {\"section\": \"source\"}}",
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ],
+        "version": 0
+      }
+    },
+    {
+      "turn": 4,
+      "version_before": 0,
+      "quote_nanos": 3744750,
+      "input_proxy": 14339,
+      "model_call": "{\"tool\": \"inspect\", \"args\": {\"section\": \"source\"}}",
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ],
+        "version": 0
+      }
+    },
+    {
+      "turn": 5,
+      "version_before": 0,
+      "quote_nanos": 3744750,
+      "input_proxy": 14339,
+      "model_call": "{\"tool\": \"inspect\", \"args\": {\"section\": \"source\"}}",
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ],
+        "version": 0
+      }
+    }
+  ],
+  "trace": [
+    {
+      "attempt": 1,
+      "version_before": 0,
+      "call": {
+        "tool": "inspect",
+        "args": {
+          "section": "source"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ]
+      },
+      "version_after": 0
+    },
+    {
+      "attempt": 2,
+      "version_before": 0,
+      "call": {
+        "tool": "inspect",
+        "args": {
+          "section": "source"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ]
+      },
+      "version_after": 0
+    },
+    {
+      "attempt": 3,
+      "version_before": 0,
+      "call": {
+        "tool": "inspect",
+        "args": {
+          "section": "source"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ]
+      },
+      "version_after": 0
+    },
+    {
+      "attempt": 4,
+      "version_before": 0,
+      "call": {
+        "tool": "inspect",
+        "args": {
+          "section": "source"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ]
+      },
+      "version_after": 0
+    },
+    {
+      "attempt": 5,
+      "version_before": 0,
+      "call": {
+        "tool": "inspect",
+        "args": {
+          "section": "source"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": true,
+        "passages": [
+          {
+            "id": "p_ca26deaafdd9b59c",
+            "start": 0,
+            "end": 22,
+            "text": "Heat causes expansion."
+          }
+        ]
+      },
+      "version_after": 0
+    }
+  ],
+  "corrections": []
+}

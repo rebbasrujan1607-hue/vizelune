@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6-luna",
+  "cap_nanos": 17000000,
+  "limits": {
+    "turns": 24,
+    "tokens": 320,
+    "seconds": 600,
+    "calls": 40,
+    "revisions": 2,
+    "stalled_turns": 5
+  },
+  "ledger_before": {
+    "frozen": 0,
+    "experiment": 0,
+    "phase": 2681220,
+    "upgrade": 33716310,
+    "uncertain": 1511250
+  },
+  "first_reservation_nanos": 3712500
+}

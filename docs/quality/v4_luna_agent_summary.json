@@ -1,0 +1,93 @@
+{
+  "outcome": "stalled_without_scene_changes",
+  "model": "gpt-6-luna",
+  "model_invocations": 5,
+  "accepted": 5,
+  "rejected": 0,
+  "scene_version": 0,
+  "revisions": 0,
+  "seconds": 10.565,
+  "ledger_before": {
+    "frozen": 0,
+    "experiment": 0,
+    "phase": 2681220,
+    "upgrade": 33716310,
+    "uncertain": 1511250
+  },
+  "ledger_after": {
+    "frozen": 0,
+    "experiment": 768400,
+    "phase": 3449620,
+    "upgrade": 34484710,
+    "uncertain": 1511250
+  },
+  "ledger_requests": [
+    {
+      "approval_id": "universal_visual_v4agent_1",
+      "status": "settled",
+      "reserved": 3712500,
+      "cost": 411600,
+      "input_tokens": 1688,
+      "cached_tokens": 0,
+      "write_tokens": 1562,
+      "output_tokens": 17,
+      "reasoning_tokens": 0,
+      "provider_status": null,
+      "provider_error_code": null
+    },
+    {
+      "approval_id": "universal_visual_v4agent_2",
+      "status": "settled",
+      "reserved": 3744750,
+      "cost": 89200,
+      "input_tokens": 1728,
+      "cached_tokens": 1385,
+      "write_tokens": 217,
+      "output_tokens": 17,
+      "reasoning_tokens": 0,
+      "provider_status": null,
+      "provider_error_code": null
+    },
+    {
+      "approval_id": "universal_visual_v4agent_3",
+      "status": "settled",
+      "reserved": 3744750,
+      "cost": 89200,
+      "input_tokens": 1728,
+      "cached_tokens": 1385,
+      "write_tokens": 217,
+      "output_tokens": 17,
+      "reasoning_tokens": 0,
+      "provider_status": null,
+      "provider_error_code": null
+    },
+    {
+      "approval_id": "universal_visual_v4agent_4",
+      "status": "settled",
+      "reserved": 3744750,
+      "cost": 89200,
+      "input_tokens": 1728,
+      "cached_tokens": 1385,
+      "write_tokens": 217,
+      "output_tokens": 17,
+      "reasoning_tokens": 0,
+      "provider_status": null,
+      "provider_error_code": null
+    },
+    {
+      "approval_id": "universal_visual_v4agent_5",
+      "status": "settled",
+      "reserved": 3744750,
+      "cost": 89200,
+      "input_tokens": 1728,
+      "cached_tokens": 1385,
+      "write_tokens": 217,
+      "output_tokens": 17,
+      "reasoning_tokens": 0,
+      "provider_status": null,
+      "provider_error_code": null
+    }
+  ],
+  "peak_host_rss_bytes": 115720192,
+  "media": null
+}

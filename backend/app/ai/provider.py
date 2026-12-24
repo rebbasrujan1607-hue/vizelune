@@ -70,9 +70,10 @@ class Provider(Protocol):
 
 
 class OpenAIProvider:
-    def __init__(self, client_factory=None):
+    def __init__(self, client_factory=None, *, function_tools=False):
         # Dependency injection permits offline SDK boundary tests with no network client.
         self._client_factory = client_factory
+        self._function_tools = function_tools
 
     async def generate(self, *, model, instructions, content, schema, max_output_tokens, permit=None, image=None, reasoning_effort=None):
         if not isinstance(permit, _LivePermit):
@@ -96,11 +97,13 @@ class OpenAIProvider:
             # No SDK retries: an ambiguous retry could incur a second charge.
             async with client:
                 reasoning = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else {}
+                output_format = ({"tools": schema, "tool_choice": "required", "parallel_tool_calls": False}
+                    if self._function_tools else {"text": {"format": {"type": "json_schema",
+                        "name": "semantic_output", "strict": True, "schema": schema}}})
                 response = await client.responses.create(
                     model=model, instructions=instructions, input=input_data,
-                    text={"format": {"type": "json_schema", "name": "semantic_output",
-                                     "strict": True, "schema": schema}},
                     max_output_tokens=max_output_tokens, store=False, service_tier="default", **reasoning,
+                    **output_format,
                 )
         except openai.APITimeoutError as exc:
             raise ProviderFailure("provider_timeout", diagnostics=from_sdk_exception(exc)) from None
@@ -138,4 +141,17 @@ class OpenAIProvider:
         refused = any(getattr(c, "type", None) == "refusal"
                       for item in response.output if getattr(item, "type", None) == "message"
                       for c in item.content)
-        return Reply(response.model, response.status, refused, response.output_text or "", usage)
+        if self._function_tools:
+            calls = [item for item in response.output if getattr(item, "type", None) == "function_call"]
+            try:
+                if len(calls) != 1 or calls[0].name not in {t["name"] for t in schema}:
+                    raise ValueError("invalid_function_call")
+                arguments = json.loads(calls[0].arguments)
+                if not isinstance(arguments, dict):
+                    raise ValueError("invalid_function_arguments")
+                text = json.dumps({"tool": calls[0].name, "args": arguments}, ensure_ascii=False)
+            except (ValueError, TypeError, KeyError, AttributeError):
+                text = ""  # The service still accounts for usage before rejecting the output.
+        else:
+            text = response.output_text or ""
+        return Reply(response.model, response.status, refused, text, usage)
