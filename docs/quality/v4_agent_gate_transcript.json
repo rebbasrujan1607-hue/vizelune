@@ -1,0 +1,415 @@
+{
+  "source": "Heat causes expansion.",
+  "source_id": "agent_dev",
+  "turns": [
+    {
+      "turn": 1,
+      "raw": "{\"tool\":\"object\",\"args\":{\"entity\":\"p_ca26deaafdd9b59c\",\"shape\":\"text\",\"placement\":{\"zone\":\"center\"}}}",
+      "response": {
+        "ok": false,
+        "error": "unknown_entity",
+        "hint": "Create the entity first.",
+        "version": 0
+      },
+      "generated_tokens": 34,
+      "prompt_tokens": 637,
+      "seconds": 4.943,
+      "metrics": {
+        "time": 1798128071.583491,
+        "disk_free_bytes": 17797529600,
+        "memory_free_percent": 39,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2913044116
+      }
+    },
+    {
+      "turn": 2,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaafdd9b59c\",\"kind\":\"concept\",\"role\":\"subject\",\"text\":\"heat\"}}",
+      "response": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "text"
+        ],
+        "hint": "Check the tool argument types.",
+        "version": 0
+      },
+      "generated_tokens": 36,
+      "prompt_tokens": 662,
+      "seconds": 4.497,
+      "metrics": {
+        "time": 1798128076.083702,
+        "disk_free_bytes": 17797558272,
+        "memory_free_percent": 40,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    },
+    {
+      "turn": 3,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaafdd9b59c\",\"term\":\"heat\",\"kind\":\"process\",\"role\":\"subject\"}}",
+      "response": {
+        "ok": true,
+        "id": "e1",
+        "version": 1
+      },
+      "generated_tokens": 36,
+      "prompt_tokens": 672,
+      "seconds": 4.432,
+      "metrics": {
+        "time": 1798128080.5184078,
+        "disk_free_bytes": 17797414912,
+        "memory_free_percent": 42,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    },
+    {
+      "turn": 4,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaafcdd9b59c\",\"kind\":\"object\",\"label\":\"expansion\",\"role\":\"result\",\"term\":{\"occurrence\":null,\"passage_id\":\"p_ca26deaafdd9b59c\",\"quote\":\"expansion\"}}}",
+      "response": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types.",
+        "version": 1
+      },
+      "generated_tokens": 68,
+      "prompt_tokens": 716,
+      "seconds": 5.788,
+      "metrics": {
+        "time": 1798128086.310155,
+        "disk_free_bytes": 17797320704,
+        "memory_free_percent": 39,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    },
+    {
+      "turn": 5,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaaf9b59c\",\"kind\":\"process\",\"label\":\"heat\",\"role\":\"subject\",\"term\":{\"passage_id\":\"p_ca26deaafdd9b59c\",\"quote\":\"heat\"}}}",
+      "response": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types.",
+        "version": 1
+      },
+      "generated_tokens": 59,
+      "prompt_tokens": 735,
+      "seconds": 5.602,
+      "metrics": {
+        "time": 1798128091.913166,
+        "disk_free_bytes": 17795952640,
+        "memory_free_percent": 39,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    },
+    {
+      "turn": 6,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaaf9b59c\",\"kind\":\"process\",\"label\":\"heat\",\"role\":\"subject\",\"term\":{\"occurrence\":null,\"passage_id\":\"p_ca26deaafdd9b59c\",\"quote\":\"heat\"}}}",
+      "response": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types.",
+        "version": 1
+      },
+      "generated_tokens": 64,
+      "prompt_tokens": 735,
+      "seconds": 5.817,
+      "metrics": {
+        "time": 1798128097.730994,
+        "disk_free_bytes": 17798070272,
+        "memory_free_percent": 37,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    },
+    {
+      "turn": 7,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaaf9b59c\",\"kind\":\"process\",\"label\":\"heat\",\"role\":\"subject\",\"term\":{\"passage_id\":\"p_ca26deaafdd9b59c\",\"quote\":\"heat\"}}}",
+      "response": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types.",
+        "version": 1
+      },
+      "generated_tokens": 59,
+      "prompt_tokens": 735,
+      "seconds": 5.744,
+      "metrics": {
+        "time": 1798128103.476095,
+        "disk_free_bytes": 17797808128,
+        "memory_free_percent": 40,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    },
+    {
+      "turn": 8,
+      "raw": "{\"tool\":\"entity\",\"args\":{\"passage\":\"p_ca26deaaf9b59c\",\"kind\":\"process\",\"label\":\"heat\",\"role\":\"subject\",\"term\":{\"occurrence\":null,\"passage_id\":\"p_ca26deaafdd9b59c\",\"quote\":\"heat\"}}}",
+      "response": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types.",
+        "version": 1
+      },
+      "generated_tokens": 64,
+      "prompt_tokens": 735,
+      "seconds": 5.964,
+      "metrics": {
+        "time": 1798128109.4418728,
+        "disk_free_bytes": 17796657152,
+        "memory_free_percent": 41,
+        "swapout_bytes": 9827647488,
+        "peak_rss_bytes": 1329872896,
+        "mlx_active_bytes": 2265005064,
+        "mlx_peak_bytes": 2944356476
+      }
+    }
+  ],
+  "tool_trace": [
+    {
+      "attempt": 1,
+      "version_before": 0,
+      "call": {
+        "tool": "object",
+        "args": {
+          "entity": "p_ca26deaafdd9b59c",
+          "shape": "text",
+          "placement": {
+            "zone": "center"
+          }
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": false,
+        "error": "unknown_entity",
+        "hint": "Create the entity first."
+      },
+      "version_after": 0
+    },
+    {
+      "attempt": 2,
+      "version_before": 0,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaafdd9b59c",
+          "kind": "concept",
+          "role": "subject",
+          "text": "heat"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "text"
+        ],
+        "hint": "Check the tool argument types."
+      },
+      "version_after": 0
+    },
+    {
+      "attempt": 3,
+      "version_before": 0,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaafdd9b59c",
+          "term": "heat",
+          "kind": "process",
+          "role": "subject"
+        },
+        "version": 0
+      },
+      "reply": {
+        "ok": true,
+        "id": "e1"
+      },
+      "version_after": 1
+    },
+    {
+      "attempt": 4,
+      "version_before": 1,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaafcdd9b59c",
+          "kind": "object",
+          "label": "expansion",
+          "role": "result",
+          "term": {
+            "occurrence": null,
+            "passage_id": "p_ca26deaafdd9b59c",
+            "quote": "expansion"
+          }
+        },
+        "version": 1
+      },
+      "reply": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types."
+      },
+      "version_after": 1
+    },
+    {
+      "attempt": 5,
+      "version_before": 1,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaaf9b59c",
+          "kind": "process",
+          "label": "heat",
+          "role": "subject",
+          "term": {
+            "passage_id": "p_ca26deaafdd9b59c",
+            "quote": "heat"
+          }
+        },
+        "version": 1
+      },
+      "reply": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types."
+      },
+      "version_after": 1
+    },
+    {
+      "attempt": 6,
+      "version_before": 1,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaaf9b59c",
+          "kind": "process",
+          "label": "heat",
+          "role": "subject",
+          "term": {
+            "occurrence": null,
+            "passage_id": "p_ca26deaafdd9b59c",
+            "quote": "heat"
+          }
+        },
+        "version": 1
+      },
+      "reply": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types."
+      },
+      "version_after": 1
+    },
+    {
+      "attempt": 7,
+      "version_before": 1,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaaf9b59c",
+          "kind": "process",
+          "label": "heat",
+          "role": "subject",
+          "term": {
+            "passage_id": "p_ca26deaafdd9b59c",
+            "quote": "heat"
+          }
+        },
+        "version": 1
+      },
+      "reply": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types."
+      },
+      "version_after": 1
+    },
+    {
+      "attempt": 8,
+      "version_before": 1,
+      "call": {
+        "tool": "entity",
+        "args": {
+          "passage": "p_ca26deaaf9b59c",
+          "kind": "process",
+          "label": "heat",
+          "role": "subject",
+          "term": {
+            "occurrence": null,
+            "passage_id": "p_ca26deaafdd9b59c",
+            "quote": "heat"
+          }
+        },
+        "version": 1
+      },
+      "reply": {
+        "ok": false,
+        "error": "invalid_arguments",
+        "fields": [
+          "term",
+          "label"
+        ],
+        "hint": "Check the tool argument types."
+      },
+      "version_after": 1
+    }
+  ],
+  "corrections": []
+}

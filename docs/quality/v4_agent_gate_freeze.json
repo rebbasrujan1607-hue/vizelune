@@ -1,0 +1,36 @@
+{
+  "commit": "e4e32e8846e00762aedb82005c8a9352ee492727",
+  "implementation_sha256": "64541c5ffb724da1d238c4ed22cd4aeee7bde464574883800706965ae5c93339",
+  "files": {
+    "experiments/v4_feasibility/agent.py": "28164ff59506bc2375a308d84ee6046c30dc0a92716e4c71383d96a3afbf7495",
+    "experiments/v4_feasibility/runtime.py": "89531232031ec5d0e5bdbdeb5eb55e92abd3e22081249403d36aa3209501a98d",
+    "experiments/v4_feasibility/qwen_worker.py": "dc288eceeb8dd4756007fe1d2c0b13111e420ad78b6f614fc9febdb83692c05a",
+    "experiments/v4_feasibility/run_agent.py": "b0f6944fa556b7381f965597780da9408d7c52b6bcca993bcc24dd5bf57d5353",
+    "backend/app/intelligence/semantic_visual_intent.py": "1fb12929058a8f27408c14b81f37db6687c84b8881314d2b0dd5e88b67d9023c",
+    "experiments/v4_feasibility/render_worker.py": "955abdc4f9b05bd4e9eb0a87634d8283035407f2d3eebe24d2ea5856babf90d9",
+    "backend/app/intelligence/semantic_world.py": "bcb94862dfa281a08f449778d12974d4d5402088f66c160663985105e27dd129",
+    "backend/app/intelligence/cinematic.py": "2d65357f90b9f55d8149d23b29757ce4fb2d206de0f7056a5fc91631a88d2a58",
+    "backend/app/veim/pretrained.py": "24d43573e07872b4180d01345b78d7e8072d0366ae7180769aca43ae5af79762",
+    "backend/app/veim/v5_resources.py": "303df58cf947d8e841346661ac99d9204b0ae9c71a0fc820ab09a3674f63c356",
+    "scripts/veim_fetch_model.py": "afe1c1c5eab68b9353c314bd4efd11d5a544773542c1a7dbd2e653abf1ddfe33",
+    "backend/app/intelligence/universal_visual.py": "0eaaf758d4aa832df534662a3872cdbd772171b5f1a1e54a70ce5ecc8f792ce2",
+    "backend/app/engines/cinematic_state.py": "20fe12ad4529333c25294a3dd30eb033babe53443ff38250773bf7c74df89716",
+    "backend/app/engines/cinematic_render.py": "5b2ea4c347ad9c435f2fffb44a26cb570dfb41aa4aab230e8079893900c01f5c"
+  },
+  "prompt_sha256": "149508453ca7fa5fbd53d3bae8b8c25e55043a85f6742d71ac647e8f014ebc86",
+  "source_sha256": "85cdff4936d8d147880c02f277570e500eda2055bdc46aee793c7c4924857576",
+  "source_id": "agent_dev",
+  "source": "Heat causes expansion.",
+  "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "limits": {
+    "turns": 32,
+    "tokens_per_turn": 320,
+    "seconds": 600,
+    "calls": 40,
+    "revisions": 2,
+    "stalled_turns": 5
+  },
+  "temperature": 0,
+  "thinking": false,
+  "live_requests": 0
+}
